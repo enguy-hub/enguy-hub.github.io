@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Olympia Wanderers Logo Vote</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Work+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    /* Layout idea: cream poster feel, teal header band, terracotta action colour, six crest cards in a responsive grid. */
+    :root {
+      --cream: #F2E3B3;
+      --pale: #FAF1D6;
+      --teal: #1F5666;
+      --terra: #D4693F;
+      --ink: #1A1A1A;
+      --bg: #F6EBC8;
+      --surface: #FFFBEA;
+      --text: #25302F;
+      --muted: #5B6560;
+      --line: #E3D49E;
+      --accent: #B8522B;
+      --accentText: #FFFFFF;
+      --display: "Oswald", "Arial Narrow", Impact, sans-serif;
+      --body: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #102A31;
+        --surface: #173740;
+        --text: #F2E3B3;
+        --muted: #B7C4BE;
+        --line: #2A5560;
+        --accent: #E07A4F;
+        --accentText: #1A1A1A;
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #102A31;
+      --surface: #173740;
+      --text: #F2E3B3;
+      --muted: #B7C4BE;
+      --line: #2A5560;
+      --accent: #E07A4F;
+      --accentText: #1A1A1A;
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 17px;
+      line-height: 1.55
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--display);
+      font-weight: 700;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin: 0;
+      text-wrap: balance
+    }
+
+    p {
+      margin: 0 0 .8em;
+      max-width: 65ch
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="top">
+    <style>
+      .top {
+        background: var(--teal);
+        color: var(--cream);
+        padding: 44px 0 40px;
+        border-bottom: 6px solid var(--terra)
+      }
+
+      .top .wrap {
+        display: grid;
+        gap: 14px
+      }
+
+      .top .eyebrow {
+        font-family: var(--display);
+        letter-spacing: .28em;
+        font-size: 14px;
+        color: #EDA77C;
+        text-transform: uppercase
+      }
+
+      .top h1 {
+        font-size: clamp(38px, 7vw, 68px)
+      }
+
+      .top p {
+        color: #EFE4BE;
+        font-size: 19px
+      }
+    </style>
+    <div class="wrap">
+      <div class="eyebrow" data-edit="eyebrow">Munich · Olympia Wanderers</div>
+      <h1>Pick our logo</h1>
+      <p data-edit="intro">Here are six options. Look through them and read what each one means,
+        then cast your vote in our WhatsApp group.</p>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="why">
+      <style>
+        .why {
+          padding: 36px 0 40px;
+          background: var(--surface);
+          border-bottom: 1px solid var(--line)
+        }
+
+        .why .wrap {
+          display: grid;
+          gap: 22px
+        }
+
+        .why h2 {
+          font-size: 30px;
+          color: var(--accent)
+        }
+
+        .cols {
+          display: grid;
+          gap: 22px;
+          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))
+        }
+
+        .sw {
+          display: grid;
+          gap: 16px;
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr))
+        }
+
+        .pc {
+          display: grid;
+          gap: 4px
+        }
+
+        .pcrow {
+          position: relative;
+          margin: 0 0 10px;
+          padding-left: 34px;
+          max-width: 78ch;
+          font-size: 16.5px
+        }
+
+        .pcrow::before {
+          content: "";
+          position: absolute;
+          left: 0;
+          top: .3em;
+          width: 20px;
+          height: 20px;
+          border-radius: 50%;
+          background: var(--c);
+          border: 1px solid rgba(0, 0, 0, .25)
+        }
+
+        .chip {
+          display: grid;
+          grid-template-columns: 56px 1fr;
+          gap: 14px;
+          align-items: start
+        }
+
+        .chip b {
+          display: block;
+          width: 56px;
+          height: 56px;
+          border-radius: 12px;
+          border: 1px solid rgba(0, 0, 0, .18)
+        }
+
+        .chip strong {
+          font-family: var(--display);
+          text-transform: uppercase;
+          letter-spacing: .04em;
+          font-size: 19px;
+          font-weight: 500
+        }
+
+        .chip span {
+          display: block;
+          color: var(--muted);
+          font-size: 15.5px
+        }
+
+        .skip {
+          display: grid;
+          gap: 10px
+        }
+
+        .skip .row {
+          display: grid;
+          grid-template-columns: 22px 1fr;
+          gap: 12px;
+          align-items: center;
+          font-size: 16px
+        }
+
+        .skip .row i {
+          width: 22px;
+          height: 22px;
+          border-radius: 50%;
+          border: 1px solid rgba(0, 0, 0, .25)
+        }
+
+        .note {
+          font-size: 15.5px;
+          color: var(--muted)
+        }
+      </style>
+      <div class="wrap">
+        <h2 data-edit="why-h">Why cream, teal and terracotta</h2>
+        <p data-edit="why-p1">The obvious colours for a Munich team are the ones tied directly to our home: black and
+          yellow for Munich, blue and white for Bavaria, and red for Bayern Munich. However, they are also the most
+          mainstream and basic choices, and nearly every team around here already uses one of them.</p>
+        <div class="pc">
+          <h3 data-edit="big-h" style="font-size:21px;margin-bottom:10px">The four big colours, and their catch</h3>
+          <p class="pcrow" style="--c:#D3202F" data-edit="pc-red">Red is Bayern Munich, Man U, Arsenal, etc. Pro: FC
+            Bayern is the biggest club in Munich and all of Bavaria, so red says "Munich" straight away. Con: it is so
+            strongly Bayern that we would look like a copy.</p>
+          <p class="pcrow" style="--c:#6DB3E0" data-edit="pc-blue">Blue is 1860 München, Inter, Chelsea, etc. Pro: it is
+            the colour of 1860 and, with white, one of Bavaria's colours. Con: it reads as 1860, Inter or Chelsea, so it
+            would not make us stand out.</p>
+          <p class="pcrow" style="--c:#FDE100" data-edit="pc-yellow">Yellow is Dortmund. Pro: it is one of Munich's city
+            colours, with black, and still more unusual than red or blue. Con: many people link it to Dortmund first.
+          </p>
+          <p class="pcrow" style="--c:#1A1A1A" data-edit="pc-black">Black is the other Munich city colour. Pro: it is
+            open as an alternative kit colour, and it already appears in our logos as a small accent on the tower and
+            the ball. Con: on its own it is plain and not very distinctive.</p>
+        </div>
+        <p data-edit="why-p3">To stand out, we should choose a colour scheme of our own instead: cream, teal and
+          terracotta. Logos 1 to 4 use it.</p>
+        <h3 data-edit="use-h" style="font-size:21px">What we use instead</h3>
+        <div class="cols">
+          <div class="sw">
+            <div class="chip"><b style="background:#F2E3B3"></b>
+              <div><strong data-edit="chip-cream-h">Cream</strong><span data-edit="chip-cream-p">A warm base colour that
+                  is easy to spot, and a nod to the cream of Universitario in Lima. It also echoes the pale Alpine
+                  sky.</span></div>
+            </div>
+            <div class="chip"><b style="background:#1F5666"></b>
+              <div><strong data-edit="chip-teal-h">Teal</strong><span data-edit="chip-teal-p">A mountain-lake
+                  blue-green. It is calm, is not a Munich club colour, and gives the cream and terracotta a dark colour
+                  to sit on.</span></div>
+            </div>
+            <div class="chip"><b style="background:#D4693F"></b>
+              <div><strong data-edit="chip-terra-h">Terracotta</strong><span data-edit="chip-terra-p">The orange-red of
+                  alpenglow, the sunset light on the Alps. It adds the warmth and energy of red without being Bayern
+                  red.</span></div>
+            </div>
+          </div>
+        </div>
+        <p data-edit="why-p2">Together they are a middle ground: warm, easy to read at a distance, and different from
+          every team we are likely to play against.</p>
+      </div>
+    </section>
+
+    <section class="name">
+      <style>
+        .name {
+          padding: 44px 0 8px
+        }
+
+        .name .wrap {
+          display: grid;
+          gap: 10px
+        }
+
+        .name h2 {
+          font-size: 30px;
+          color: var(--accent)
+        }
+      </style>
+      <div class="wrap">
+        <h2 data-edit="name-h">The name</h2>
+        <p data-edit="name-p">We live in Munich, but not all of us come from here, and many of us are not even from
+          Germany. We met and play at the Olympiapark, so Olympia is the place. Wanderers stands for all of us who
+          wandered here from somewhere else. It also nods to wandern, the German word for hiking, which matches the
+          mountains on the horizon.</p>
+      </div>
+    </section>
+
+    <section class="grid-sec">
+      <style>
+        .grid-sec {
+          padding: 28px 0 20px
+        }
+
+        .grid {
+          display: grid;
+          gap: 22px;
+          grid-template-columns: repeat(auto-fill, minmax(310px, 1fr))
+        }
+
+        .card {
+          background: var(--surface);
+          border: 1px solid var(--line);
+          border-radius: 16px;
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+          min-width: 0;
+          transition: box-shadow .2s, border-color .2s
+        }
+
+        .art {
+          position: relative;
+          background: var(--cream);
+          padding: 18px;
+          display: flex;
+          justify-content: center
+        }
+
+        .art img {
+          display: block;
+          width: 100%;
+          max-width: 340px;
+          height: auto;
+          aspect-ratio: 1/1;
+          object-fit: contain;
+          border-radius: 50%
+        }
+
+        .art img[src$=".jpg"] {
+          border-radius: 12px
+        }
+
+        .num {
+          position: absolute;
+          top: 14px;
+          left: 14px;
+          width: 44px;
+          height: 44px;
+          border-radius: 50%;
+          background: var(--teal);
+          color: var(--cream);
+          display: grid;
+          place-items: center;
+          font-family: var(--display);
+          font-size: 24px;
+          font-weight: 700
+        }
+
+        .body {
+          padding: 18px 20px 22px;
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+          flex: 1
+        }
+
+        .meta {
+          margin-bottom: 6px
+        }
+
+        .tag {
+          font-size: 12px;
+          letter-spacing: .14em;
+          text-transform: uppercase;
+          font-weight: 600;
+          color: var(--muted)
+        }
+
+        .body h3 {
+          font-size: 25px
+        }
+
+        .short {
+          font-weight: 600;
+          margin: 8px 0 .5em
+        }
+      </style>
+      <div class="wrap">
+        <div class="grid" id="grid">
+          <article class="card" id="logo-1" data-n="1">
+            <div class="art"><img src="img/logo-1.svg" alt="Logo 1: A compass rose with the ball at its centre."
+                width="480" height="480" loading="eager"><span class="num">1</span></div>
+            <div class="body">
+              <div class="meta"><span class="tag" data-edit="c1-tag">Ours</span></div>
+              <h3 data-edit="c1-t">Compass</h3>
+              <p class="short" data-edit="c1-s">A compass rose with the ball at its centre.</p>
+              <p data-edit="c1-d">Our team comes from every direction, so the compass points everywhere at once. The
+                ball in the middle is the one thing we all share. The round badge shape is the classic football crest.
+              </p>
+            </div>
+          </article>
+          <article class="card" id="logo-2" data-n="2">
+            <div class="art"><img src="img/logo-2.svg"
+                alt="Logo 2: Alpenglow over the Alps, with a compass star, the tower and the tents." width="480"
+                height="480" loading="eager"><span class="num">2</span></div>
+            <div class="body">
+              <div class="meta"><span class="tag" data-edit="c2-tag">Ours</span></div>
+              <h3 data-edit="c2-t">Alpenglow Compass</h3>
+              <p class="short" data-edit="c2-s">Alpenglow over the Alps, with a compass star, the tower and the tents.
+              </p>
+              <p data-edit="c2-d">Alpenglow is the orange light on the mountains at sunset, so the terracotta carries
+                that glow. The compass star with N, W and E has the ball at its heart. Tower, tents and the trail tie it
+                to Munich and to the hikes that give us our name.</p>
+            </div>
+          </article>
+          <article class="card" id="logo-3" data-n="3">
+            <div class="art"><img src="img/logo-3.svg"
+                alt="Logo 3: The Olympic Tower and the tent roofs on a teal hill." width="480" height="480"
+                loading="eager"><span class="num">3</span></div>
+            <div class="body">
+              <div class="meta"><span class="tag" data-edit="c3-tag">Ours</span></div>
+              <h3 data-edit="c3-t">Tower and Tents</h3>
+              <p class="short" data-edit="c3-s">The Olympic Tower and the tent roofs on a teal hill.</p>
+              <p data-edit="c3-d">This is the Olympiapark skyline where we first met, with the tower in the middle and a
+                tent roof on each side. The ball sits at the foot of the tower, where we actually play.</p>
+            </div>
+          </article>
+          <article class="card" id="logo-4" data-n="4">
+            <div class="art"><img src="img/logo-4.svg"
+                alt="Logo 4: The same scene as logo 2, with two hikers on the ridge." width="480" height="480"
+                loading="eager"><span class="num">4</span></div>
+            <div class="body">
+              <div class="meta"><span class="tag" data-edit="c4-tag">Ours</span></div>
+              <h3 data-edit="c4-t">Alpenglow with Hikers</h3>
+              <p class="short" data-edit="c4-s">The same scene as logo 2, with two hikers on the ridge.</p>
+              <p data-edit="c4-d">It has the same alpenglow, compass ball, tower and tents, plus two hikers walking the
+                ridge together. &#x27;Wanderers&#x27; means people on the move, and &#x27;wandern&#x27; is also the
+                German word for hiking. Friends on one path: that is our team.</p>
+            </div>
+          </article>
+          <article class="card" id="logo-5" data-n="5">
+            <div class="art"><img src="img/logo-5.png"
+                alt="Logo 5: A blue and gold crest with the Olympiapark roof, a hiker, a star and a ball." width="480"
+                height="480" loading="eager"><span class="num">5</span></div>
+            <div class="body">
+              <div class="meta"><span class="tag" data-edit="c5-tag">From Chris</span></div>
+              <h3 data-edit="c5-t">Chris&#x27;s suggestion</h3>
+              <p class="short" data-edit="c5-s">A blue and gold crest with the Olympiapark roof, a hiker, a star and a
+                ball.</p>
+              <p data-edit="c5-d">It has gold lettering on a blue crest, set over Bavaria&#x27;s blue and white
+                diamonds. It shows the Olympiapark tent roof, a hiker silhouette, a star and a football. Chris can add
+                his own note on what it means to him.</p>
+            </div>
+          </article>
+          <article class="card" id="logo-6" data-n="6">
+            <div class="art"><img src="img/logo-6.png"
+                alt="Logo 6: A blue roundel with the Olympic Tower, a ball on top and two hikers." width="480"
+                height="480" loading="eager"><span class="num">6</span></div>
+            <div class="body">
+              <div class="meta"><span class="tag" data-edit="c6-tag">From Lukas</span></div>
+              <h3 data-edit="c6-t">Lukas&#x27;s suggestion</h3>
+              <p class="short" data-edit="c6-s">A blue roundel with the Olympic Tower, a ball on top and two hikers.</p>
+              <p data-edit="c6-d">The blue badge, the sky and the white Alps stand for Bavaria. The Olympic Tower
+                carries a football on top, with two hikers walking the ridge below it.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+</body>
+
+</html>
