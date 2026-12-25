@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101815">
+  <title>Factory 56 Solar Yield Explorer</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://tile.openstreetmap.org">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101815;
+      --panel: #17211d;
+      --panel-soft: #1c2923;
+      --line: #2c3932;
+      --text: #f0f3e9;
+      --muted: #99a89d;
+      --lime: #c7f36b;
+      --mint: #73d8ad;
+      --blue: #8eb4ff;
+      --orange: #f2b66d;
+      --red: #f17d71;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); min-width: 320px; }
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    .shell { max-width: 1440px; margin: 0 auto; padding: 0 36px 42px; }
+    header { height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; }
+    .brand-mark { width: 31px; height: 31px; border: 1px solid #71964c; border-radius: 10px; display: grid; place-items: center; color: var(--lime); font-size: 17px; }
+    .brand-name { font-weight: 700; letter-spacing: -.04em; font-size: 16px; }
+    .brand-name span { color: var(--muted); font-weight: 450; }
+    .header-right { color: var(--muted); font-size: 11px; display: flex; align-items: center; gap: 9px; }
+    .live-dot { width: 7px; height: 7px; background: var(--mint); border-radius: 50%; }
+    main { padding-top: 34px; }
+    .intro { max-width: 850px; margin-bottom: 25px; }
+    .eyebrow { color: var(--lime); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; margin: 0 0 12px; }
+    h1 { margin: 0; font-size: clamp(28px, 4vw, 42px); letter-spacing: -.055em; font-weight: 580; line-height: 1.08; }
+    .intro p:last-child { color: var(--muted); line-height: 1.6; margin: 12px 0 0; font-size: 14px; max-width: 800px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .section { margin-top: 18px; }
+    .map-card { min-height: 640px; display: flex; flex-direction: column; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; padding: 16px 19px; min-height: 58px; border-bottom: 1px solid var(--line); gap: 12px; }
+    .card-title { font-size: 13px; font-weight: 620; }
+    .card-meta { font-size: 10px; color: var(--muted); text-align: right; }
+    .map-wrap { position: relative; flex: 1; min-height: 500px; background: #d8ded5; }
+    #map { position: absolute; inset: 0; }
+    .map-legend { position: absolute; z-index: 400; left: 14px; bottom: 14px; display: grid; gap: 7px; background: #17211deF; border: 1px solid #415148; border-radius: 8px; padding: 10px 12px; font-size: 10px; color: #e8ede4; }
+    .map-legend-item { display: flex; align-items: center; }
+    .legend-dot { display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px #c7f36b30; }
+    .boundary-line-key { display: inline-block; width: 13px; height: 3px; margin-right: 7px; border-radius: 2px; background: var(--orange); }
+    .map-foot { padding: 11px 15px; color: var(--muted); font-size: 10px; line-height: 1.5; border-top: 1px solid var(--line); }
+    .map-boundary-status.error { color: var(--orange); }
+    a { color: var(--lime); }
+    .site-source { display: inline-block; margin-top: 10px; font-size: 10px; text-decoration: none; }
+    .site-source:hover, .source-chip:hover { text-decoration: underline; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 17px 19px; border-bottom: 1px solid var(--line); }
+    .section-head h2 { font-size: 15px; margin: 0; }
+    .section-head span { color: var(--muted); font-size: 10px; }
+    .scope-grid { display: grid; grid-template-columns: minmax(280px, .8fr) minmax(0, 1.7fr); gap: 12px; padding: 14px; }
+    .scope-card { background: #1b2721; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+    .scope-head { padding: 13px 15px; border-bottom: 1px solid var(--line); }
+    .scope-head h3 { margin: 0; font-size: 12px; }
+    .scope-head p { margin: 5px 0 0; color: var(--muted); font-size: 10px; line-height: 1.45; }
+    .factory-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); }
+    .factory-metric { background: #1b2721; padding: 14px 15px; min-height: 91px; }
+    .factory-value { font-size: 21px; letter-spacing: -.04em; margin-bottom: 5px; }
+    .factory-label { color: var(--muted); font-size: 10px; line-height: 1.45; }
+    .factory-metric-battery { border-top: 3px solid var(--blue); background: linear-gradient(145deg, #202d38, #1b2721 78%); }
+    .factory-metric-battery .factory-value { color: var(--blue); font-size: 25px; font-weight: 750; }
+    .factory-metric-battery .metric-unit { font-size: 13px; }
+    .factory-metric-battery .factory-label { color: var(--text); font-size: 11px; }
+    .scope-note { padding: 11px 15px; color: var(--muted); font-size: 10px; line-height: 1.55; }
+    .scope-note strong { color: var(--text); }
+    .metric-unit { font-size: 10px; color: var(--muted); font-weight: 450; letter-spacing: 0; }
+    .estimate-section .section-head h2 { font-size: 17px; }
+    .estimate-section .section-head span { color: var(--lime); font-size: 11px; font-weight: 650; }
+    .estimate-content { padding: 20px; }
+    .estimate-lede { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 0 0 18px; }
+    .static-data-note { margin: 0 0 18px; padding: 12px 14px; border: 1px solid #71964c66; border-left: 3px solid var(--lime); border-radius: 7px; background: #1b2721; color: #c4d0c4; font-size: 11px; line-height: 1.55; }
+    .static-data-note strong { color: var(--text); }
+    .estimate-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr); gap: 14px; align-items: start; }
+    .calc-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .calc-step { padding: 14px; border: 1px solid var(--line); border-top: 2px solid #526c40; border-radius: 8px; background: #1b2721; }
+    .calc-step strong { display: block; color: var(--lime); font-size: 12px; margin-bottom: 7px; }
+    .calc-step p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .formula-box { margin-top: 12px; padding: 16px; border: 1px solid #526c40; border-left: 5px solid var(--lime); border-radius: 9px; background: linear-gradient(120deg, #263323, #1b2721 72%); }
+    .formula-title { display: block; color: var(--lime); font-size: 13px; font-weight: 750; margin-bottom: 10px; }
+    .formula-equation { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .formula-term { display: flex; flex-direction: column; gap: 4px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 7px; background: #17211d; }
+    .formula-term span { color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .formula-term strong { font-size: 13px; white-space: nowrap; }
+    .formula-yield strong { color: var(--blue); }
+    .formula-capacity strong { color: var(--mint); }
+    .formula-output strong { color: var(--lime); }
+    .formula-operator { color: var(--text); font-size: 16px; font-weight: 750; white-space: nowrap; }
+    .formula-explain { margin: 10px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .formula-example { margin-top: 12px; padding: 11px 12px; border-radius: 7px; background: #17211d; color: var(--text); font-size: 13px; line-height: 1.6; }
+    .formula-example strong { font-weight: 750; }
+    .formula-example .example-yield { color: var(--blue); }
+    .formula-example .example-capacity { color: var(--mint); }
+    .formula-example .example-output { color: var(--lime); }
+    .control-panel { padding: 16px; border: 1px solid var(--line); border-radius: 9px; background: #1b2721; }
+    .control-panel h3 { margin: 0 0 12px; font-size: 13px; }
+    .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; align-items: end; }
+    .control-label { display: block; color: var(--muted); font-size: 11px; margin-bottom: 6px; }
+    input, select { width: 100%; color: var(--text); background: #1b2721; border: 1px solid var(--line); border-radius: 7px; padding: 9px 10px; outline: none; font-size: 11px; }
+    input:focus, select:focus { border-color: #71964c; }
+    button.primary { width: 100%; border: 1px solid #8bb04d; border-radius: 7px; padding: 10px 12px; background: #293b25; color: var(--lime); cursor: pointer; font-size: 11px; font-weight: 650; white-space: nowrap; }
+    button.primary:hover { background: #344a2d; }
+    button:disabled { opacity: .6; cursor: wait; }
+    .peak-power-note { margin-top: 12px; padding: 11px 12px; border-left: 3px solid var(--blue); border-radius: 0 7px 7px 0; background: #17211d; font-size: 12px; line-height: 1.5; }
+    .peak-power-note strong { display: block; color: var(--blue); font-size: 13px; margin-bottom: 3px; }
+    .peak-power-note span { color: var(--muted); }
+    .control-hint { margin: 10px 0 0; color: #99a89d; font-size: 11px; line-height: 1.55; }
+    .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .metrics .metric { display: flex; flex-direction: column; min-height: 150px; padding: 17px 18px; }
+    .annual-energy-result { display: flex; flex-direction: column; min-height: 125px; margin: 0 0 12px; padding: 17px 18px; }
+    .metric-specific-yield { border-top: 3px solid var(--blue); }
+    .metric-annual-energy { border: 1px solid #526c40; border-top: 4px solid var(--lime); background: linear-gradient(145deg, #263323, var(--panel) 75%); }
+    .metric-yield-range { border-top: 3px solid var(--orange); }
+    .metric-label { color: var(--muted); font-size: 12px; line-height: 1.4; font-weight: 650; }
+    .metric-value { margin-top: 11px; font-size: clamp(23px, 2vw, 29px); line-height: 1.15; letter-spacing: -.045em; font-weight: 650; }
+    .metric-specific-yield .metric-value { color: var(--blue); }
+    .metric-annual-energy .metric-value { color: var(--lime); font-size: clamp(25px, 2.2vw, 31px); }
+    .metric-yield-range .metric-value { color: var(--orange); font-size: clamp(22px, 1.9vw, 26px); }
+    .metrics .metric-unit, .annual-energy-result .metric-unit { font-size: 12px; color: var(--muted); font-weight: 500; letter-spacing: 0; }
+    .metrics .metric-sub, .annual-energy-result .metric-sub { margin-top: auto; padding-top: 10px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .green { color: var(--lime); }
+    .chart-card { padding: 17px 18px 12px; }
+    .chart-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .chart-subtitle { margin: 5px 0 0; color: var(--muted); font-size: 11px; line-height: 1.45; }
+    .chart-legend { display: flex; gap: 12px; color: var(--muted); font-size: 10px; flex-wrap: wrap; }
+    .line-key { display: inline-block; width: 12px; height: 2px; margin-right: 4px; vertical-align: middle; background: var(--lime); }
+    .line-key.ref { background: var(--blue); }
+    #yield-chart { display: block; width: 100%; height: 190px; margin-top: 12px; }
+    .chart-note { font-size: 11px; line-height: 1.55; color: var(--muted); margin: 7px 0; }
+    .chart-note strong { color: var(--text); }
+    .model-note { font-size: 10px; line-height: 1.5; color: var(--muted); margin: 4px 0; }
+    .model-note.error { color: var(--orange); }
+    .report-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); }
+    .report-metric { background: var(--panel); padding: 16px 18px; min-height: 104px; }
+    .report-metric-pv { border-top: 4px solid var(--lime); background: linear-gradient(145deg, #263323, var(--panel) 78%); }
+    .report-label { color: var(--muted); font-size: 10px; line-height: 1.4; }
+    .report-value { margin-top: 8px; font-size: 19px; letter-spacing: -.04em; }
+    .report-value .metric-unit { font-size: 12px; white-space: nowrap; }
+    .report-metric-pv .report-label { color: var(--text); font-size: 11px; font-weight: 700; }
+    .report-metric-pv .report-value { color: var(--lime); font-size: 22px; font-weight: 750; }
+    .report-metric-pv .report-value .metric-unit { font-size: 12px; }
+    .report-sub { margin-top: 4px; color: var(--muted); font-size: 10px; line-height: 1.4; }
+    .report-note { padding: 12px 15px; color: var(--muted); font-size: 10px; line-height: 1.55; }
+    .report-note + .report-note { padding-top: 0; }
+    .compare-content { padding: 15px 19px; }
+    .compare-banner { margin: 0; padding: 16px 18px; border-left: 3px solid var(--blue); border-radius: 0 8px 8px 0; background: #1b2721; color: var(--text); font-size: 15px; line-height: 1.65; }
+    .compare-value { font-size: 1.1em; font-weight: 750; white-space: nowrap; }
+    .compare-capacity { color: var(--blue); }
+    .compare-output { color: var(--lime); }
+    .compare-pv-share { color: var(--mint); }
+    .compare-energy-share { color: var(--orange); }
+    .compare-note { margin: 10px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .explain-card { padding: 18px 20px; }
+    .explain-card h2 { margin: 0 0 13px; font-size: 16px; }
+    .explain-lede { margin: -5px 0 14px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .explain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .evidence-card { padding: 13px 14px; border: 1px solid var(--line); border-top-width: 3px; border-radius: 8px; background: #1b2721; }
+    .evidence-claim { border-top-color: var(--blue); }
+    .evidence-reported { border-top-color: var(--mint); }
+    .evidence-modeled { border-top-color: var(--lime); }
+    .evidence-tag { color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .evidence-card h3 { margin: 7px 0 6px; font-size: 13px; }
+    .evidence-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .boundary-note { margin-top: 14px; padding: 18px 20px; border: 1px solid #645d3d; border-left: 5px solid var(--orange); border-radius: 10px; background: linear-gradient(120deg, #302e20, #1b2721 70%); color: var(--text); font-size: 13px; line-height: 1.55; }
+    .boundary-title { font-size: 16px; font-weight: 750; line-height: 1.4; }
+    .area-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 13px; }
+    .area-stat { padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: #17211d; }
+    .area-stat strong { display: block; color: var(--lime); font-size: 21px; letter-spacing: -.03em; }
+    .area-stat span { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+    .area-share { display: grid; grid-template-columns: minmax(200px, .65fr) minmax(0, 1.35fr); gap: 14px; align-items: center; margin-top: 12px; }
+    .area-share strong { display: block; color: var(--orange); font-size: 22px; }
+    .area-share span { color: var(--muted); font-size: 11px; }
+    .area-track { height: 15px; overflow: hidden; border-radius: 99px; background: #39443d; }
+    .area-track span { display: block; width: 9.8%; min-width: 7px; height: 100%; border-radius: inherit; background: var(--lime); }
+    .boundary-detail { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid #495044; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .boundary-detail strong { color: var(--text); }
+    .boundary-sources { margin-top: 8px; color: var(--muted); font-size: 10px; }
+    .boundary-sources a { margin-left: 4px; }
+    .unit-heading { margin: 15px 0 8px; font-size: 12px; font-weight: 650; }
+    .value-guide { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .guide-item { padding: 12px; background: #1b2721; border-radius: 8px; }
+    .guide-item strong { display: block; color: var(--lime); font-size: 11px; margin-bottom: 5px; }
+    .guide-item p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .data-strip { margin-top: 18px; display: flex; justify-content: space-between; gap: 14px; align-items: center; color: var(--muted); font-size: 10px; }
+    .source-list { display: flex; gap: 8px; flex-wrap: wrap; }
+    .source-chip { border: 1px solid var(--line); color: #bdc9bf; border-radius: 20px; padding: 6px 9px; text-decoration: none; font-size: 9px; }
+    #status { min-height: 15px; color: var(--muted); font-size: 10px; }
+    #status.error { color: var(--orange); }
+    .leaflet-container { font-family: inherit; }
+    .leaflet-control-attribution { font-size: 9px !important; }
+    .leaflet-control-layers { border: 1px solid #415148; border-radius: 8px; background: #17211d; color: #f0f3e9; box-shadow: 0 1px 5px #0006; font-size: 11px; }
+    .leaflet-control-layers-separator { border-top: 1px solid #415148; }
+    .leaflet-control-layers-selector { accent-color: var(--lime); }
+    .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #17211d; color: #f0f3e9; }
+    .leaflet-popup-content { font-size: 11px; line-height: 1.5; margin: 10px 13px; }
+    .site-pin { width: 16px; height: 16px; border: 3px solid white; border-radius: 50%; background: #9dcf4e; box-shadow: 0 1px 9px #17211d9c; }
+    @media (max-width: 970px) {
+      .shell { padding-left: 22px; padding-right: 22px; }
+      .scope-grid { grid-template-columns: 1fr; }
+      .report-grid { grid-template-columns: repeat(2, 1fr); }
+      .estimate-grid { grid-template-columns: 1fr; }
+      .estimate-grid > .control-panel { grid-row: 1; }
+      .estimate-grid > .calculation-column { grid-row: 2; }
+    }
+    @media (max-width: 720px) {
+      .shell { padding: 0 15px 28px; }
+      header { height: 66px; }
+      main { padding-top: 25px; }
+      .map-card { min-height: 500px; }
+      .map-wrap { min-height: 390px; }
+      .report-value { font-size: 15px; white-space: nowrap; }
+      .report-value .metric-unit { font-size: 10px; }
+      .metrics, .factory-metrics, .calc-steps, .value-guide { grid-template-columns: 1fr; }
+      .yield-metrics { grid-template-columns: 1fr; }
+      .controls, .explain-grid { grid-template-columns: 1fr; }
+      .area-comparison, .area-share { grid-template-columns: 1fr; }
+      .data-strip { align-items: start; flex-direction: column; }
+      .header-right { font-size: 0; }
+      .section-head { align-items: start; flex-direction: column; gap: 5px; }
+    }
+    @media (max-width: 420px) {
+      .report-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a class="brand" href="#" aria-label="Factory 56 Solar Yield Explorer home">
+        <span class="brand-mark">⌁</span>
+        <span class="brand-name">Factory 56 Solar Yield Explorer</span>
+      </a>
+      <div class="header-right"><span class="live-dot"></span><span>PUBLIC DATA · MODELED YIELD</span></div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">Mercedes-Benz Factory 56 · Sindelfingen, Germany</p>
+        <h1>What might Factory 56’s<br>rooftop solar produce?</h1>
+        <p>Estimate long-term PV output for the real factory using public European solar-resource data. Compare it with Mercedes-Benz’s published energy figures for the wider Mercedes-Benz Werk Sindelfingen site—without treating those site totals as Factory 56 meter data.</p>
+      </section>
+
+      <section class="card explain-card section" aria-labelledby="read-title">
+        <h2 id="read-title">How to read this demo</h2>
+        <p class="explain-lede">The page combines company statements, reported site totals, and a solar model. These describe different things.</p>
+        <div class="explain-grid">
+          <article class="evidence-card evidence-claim">
+            <div class="evidence-tag">Company statement · building level</div>
+            <h3>Factory 56</h3>
+            <p>Mercedes-Benz reports rooftop PV covers around 30% of Factory 56’s annual electricity demand. It also lists 12,000 PV modules with total rated capacity above 5,000 kWp and a 1,400 kWh battery. Exact capacity and measured output are not published here.</p>
+          </article>
+          <article class="evidence-card evidence-reported">
+            <div class="evidence-tag">EMAS report · whole site · 2024</div>
+            <h3>Mercedes-Benz Werk Sindelfingen</h3>
+            <p>These are reported annual totals for the wider works—not Factory 56 alone. They provide site context, not building-level consumption or solar production.</p>
+          </article>
+          <article class="evidence-card evidence-modeled">
+            <div class="evidence-tag">This demo · hypothetical model</div>
+            <h3>PV energy estimate</h3>
+            <p>ERA5 historical weather and pvlib estimate annual electricity for the PV peak power, tilt, and direction you select. The result is modeled potential—not observed Factory 56 production.</p>
+          </article>
+        </div>
+        <aside class="boundary-note" aria-label="Factory 56 size and data scope">
+          <div class="boundary-title">Factory 56’s published ground area is roughly one-tenth of the land inside the mapped outline of the wider works.</div>
+          <div class="area-comparison">
+            <div class="area-stat"><strong>220,000 m²</strong><span>Factory 56 overall ground area · Mercedes-Benz</span></div>
+            <div class="area-stat"><strong>≈2.24 km²</strong><span>Land inside the OpenStreetMap outline for Mercedes-Benz Werk Sindelfingen</span></div>
+          </div>
+          <div class="area-share">
+            <div><strong>≈9.8%</strong><span>220,000 m² compared with the land inside that outline</span></div>
+            <div class="area-track" role="img" aria-label="Factory 56 ground area is approximately 9.8 percent of the land inside the OpenStreetMap works-area outline"><span></span></div>
+          </div>
+          <p class="boundary-detail">The 2.24 km² is the area enclosed by the OpenStreetMap outline for Mercedes-Benz Werk Sindelfingen (way 431028336). This community-mapped outline is not an official, surveyed property boundary, so 9.8% is only a rough comparison of ground-area figures. It does not mean Factory 56 is 9.8% of the site’s floor space, production, energy use, or PV generation.</p>
+          <p class="boundary-detail"><strong>Keep the energy figures separate:</strong> the ~30% is a Factory 56 demand-coverage claim; EMAS figures cover the whole works in 2024; the solar model estimates output for selected system settings.</p>
+          <div class="boundary-sources">Area sources:
+            <a href="https://group.mercedes-benz.com/company/production/production-network/opening-factory-56.html" target="_blank" rel="noreferrer">Mercedes-Benz Factory 56 facts ↗</a> ·
+            <a href="https://www.openstreetmap.org/way/431028336" target="_blank" rel="noreferrer">OpenStreetMap works-area outline ↗</a>
+          </div>
+        </aside>
+        <div class="unit-heading">Understanding the PV energy units</div>
+        <div class="value-guide">
+          <div class="guide-item"><strong>kWp · PV peak power</strong><p>The hypothetical PV system’s rated peak power—not energy produced over a year.</p></div>
+          <div class="guide-item"><strong>kWh/kWp/year · specific yield</strong><p>Modeled annual electricity per installed kWp for the selected panel settings.</p></div>
+          <div class="guide-item"><strong>MWh/year · annual PV energy</strong><p>Estimated total annual electricity for the selected system—not factory demand or measured generation.</p></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="map-title">
+        <article class="card map-card">
+          <div class="card-top">
+            <div class="card-title" id="map-title">Mercedes-Benz Werk Sindelfingen · mapped works area</div>
+            <div class="card-meta">Site marker · OpenStreetMap works-area centroid</div>
+          </div>
+          <div class="map-wrap">
+            <div id="map" role="img" aria-label="Map showing the mapped works area of Mercedes-Benz Werk Sindelfingen"></div>
+            <div class="map-legend">
+              <div class="map-legend-item"><i class="legend-dot"></i> Mercedes-Benz Werk Sindelfingen</div>
+              <div class="map-legend-item"><i class="boundary-line-key"></i> Mercedes-Benz Werk Sindelfingen · mapped site outline</div>
+            </div>
+          </div>
+          <div class="map-foot">
+            <span class="map-boundary-status" id="site-boundary-status" role="status" aria-live="polite">Loading the OpenStreetMap works-area outline…</span>
+            The marker is the mapped area centroid—not a verified Factory 56 rooftop coordinate or PV-panel footprint.
+          </div>
+        </article>
+      </section>
+
+      <section class="card section" aria-labelledby="report-title">
+        <div class="section-head">
+          <h2 id="report-title">What we know about the energy data</h2>
+          <span>Two different boundaries: Factory 56 vs. Mercedes-Benz Werk Sindelfingen</span>
+        </div>
+        <div class="scope-grid">
+          <article class="scope-card" aria-labelledby="factory-scope-title">
+            <div class="scope-head">
+              <h3 id="factory-scope-title">Factory 56 · one assembly hall of Mercedes-Benz Werk Sindelfingen</h3>
+              <p>Mercedes-Benz public statements · facility-level claims, not meter readings</p>
+            </div>
+            <div class="factory-metrics">
+              <div class="factory-metric">
+                <div class="factory-value green">~30%</div>
+                <div class="factory-label">of Factory 56’s annual electricity demand is reported as covered by rooftop PV</div>
+              </div>
+              <div class="factory-metric factory-metric-battery">
+                <div class="factory-value">1,400 <span class="metric-unit">kWh</span></div>
+                <div class="factory-label">published capacity of the stationary battery</div>
+              </div>
+            </div>
+            <div class="scope-note">Mercedes-Benz reports 12,000 PV modules with total rated capacity above 5,000 kWp, but not the exact installed capacity, Factory 56’s annual electricity use in MWh/year, or a measured PV generation time series. The ~30% claim therefore cannot be independently checked with this demo.</div>
+            <div class="scope-note">
+              <a class="site-source" href="https://group.mercedes-benz.com/company/mercedes-benz-energy/news/factory-56.html" target="_blank" rel="noreferrer">Mercedes-Benz · PV and storage at Factory 56 ↗</a><br>
+              <a class="site-source" href="https://group.mercedes-benz.com/company/production/production-network/opening-factory-56.html" target="_blank" rel="noreferrer">Mercedes-Benz · Factory 56 at Sindelfingen ↗</a>
+            </div>
+          </article>
+
+          <article class="scope-card" aria-labelledby="site-scope-title">
+            <div class="scope-head">
+              <h3 id="site-scope-title">Mercedes-Benz Werk Sindelfingen · whole-site data for 2024</h3>
+              <p>Mercedes-Benz EMAS environmental statement · totals cover the wider site, not Factory 56 alone</p>
+            </div>
+            <div class="report-grid">
+              <article class="report-metric">
+                <div class="report-label">Total site energy input</div>
+                <div class="report-value" id="site-energy">— <span class="metric-unit">MWh/year</span></div>
+                <div class="report-sub">Annual electricity, gas, and oil input</div>
+              </article>
+              <article class="report-metric">
+                <div class="report-label">Energy input after heat export</div>
+                <div class="report-value" id="site-energy-adjusted">— <span class="metric-unit">MWh/year</span></div>
+                <div class="report-sub">Adjusted total after heat supplied to the city</div>
+              </article>
+              <article class="report-metric">
+                <div class="report-label">Externally supplied electricity</div>
+                <div class="report-value" id="site-import">— <span class="metric-unit">MWh/year</span></div>
+                <div class="report-sub">Externally procured electricity; reported as 100% renewable</div>
+              </article>
+              <article class="report-metric report-metric-pv">
+                <div class="report-label">PV generation across the site</div>
+                <div class="report-value green" id="site-pv">— <span class="metric-unit">MWh/year</span></div>
+                <div class="report-sub" id="site-pv-share">—</div>
+              </article>
+            </div>
+            <div class="report-note">The EMAS report also says CHP-generated electricity and steam met 61.2% of the works’ electricity demand. This is a separate CHP figure, not the PV share.</div>
+            <div class="scope-note">Whole-site ratios help show scale; they do not measure Factory 56’s solar coverage, self-consumption, or performance.<br>
+              <a class="site-source" href="https://group.mercedes-benz.com/dokumente/nachhaltigkeit/produktion/2026-11-17-uwe-sindelfingen-mb-2025-web.pdf" target="_blank" rel="noreferrer">Mercedes-Benz Werk Sindelfingen · EMAS statement ↗</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="card estimate-section section" aria-labelledby="estimate-title">
+        <div class="section-head">
+          <h2 id="estimate-title">Modeled annual PV energy · how it is calculated</h2>
+          <span>Modeled electricity · not Factory 56 meter data</span>
+        </div>
+        <div class="estimate-content">
+          <p class="estimate-lede">This estimates annual PV electricity for a hypothetical system with selected peak power and panel geometry. Mercedes-Benz reports 12,000 Factory 56 PV modules with total rated capacity above 5,000 kWp, but the exact capacity, panel geometry, and measured generation are not available here. Treat the selected settings as a scenario, not a reconstruction of the actual system.</p>
+          <p class="static-data-note"><strong>Static demo:</strong> this page loads a bundled data file and makes no backend, weather, or PVGIS requests. Model results are precomputed for whole-number panel tilts from 0° to 60° and south, east, or west; capacity is scaled in your browser. The historical data is not live—see the README to regenerate the bundle.</p>
+          <div class="estimate-grid">
+            <div class="calculation-column">
+              <div class="calc-steps" aria-label="Calculation steps">
+                <div class="calc-step"><strong>1 · Weather</strong><p>Historical sunshine and temperature near the factory, from Open-Meteo ERA5 for 2014–2023.</p></div>
+                <div class="calc-step"><strong>2 · PV model</strong><p>pvlib estimates electricity from that weather for the chosen tilt and direction, including modeled system losses.</p></div>
+                <div class="calc-step"><strong>3 · Convert to annual energy</strong><p>Multiply specific yield (kWh/kWp/year) by the chosen peak power (kWp). Divide by 1,000 to convert to MWh/year.</p></div>
+              </div>
+              <div class="metrics yield-metrics" aria-live="polite">
+                <article class="card metric metric-yield-range">
+                  <div class="metric-label">Specific-yield range · 2014–2023</div>
+                  <div class="metric-value" id="yield-range">— <span class="metric-unit">kWh/kWp/year</span></div>
+                  <div class="metric-sub">Lowest to highest modeled annual yield per kWp among complete weather years; not a confidence interval.</div>
+                </article>
+                <article class="card metric metric-specific-yield">
+                  <div class="metric-label">Average modeled specific yield</div>
+                  <div class="metric-value" id="specific-yield">— <span class="metric-unit">kWh/kWp/year</span></div>
+                  <div class="metric-sub" id="specific-yield-explanation">This is annual electricity per 1 kWp of PV capacity—not the whole system’s total. Multiply by the system’s kWp to estimate total annual energy.</div>
+                </article>
+              </div>
+              <div class="formula-box">
+                <span class="formula-title">The calculation · turn PV peak power into annual energy</span>
+                <div class="formula-equation">
+                  <span class="formula-term formula-yield"><span>Specific yield</span><strong>kWh/kWp/year</strong></span>
+                  <span class="formula-operator">×</span>
+                  <span class="formula-term formula-capacity"><span>Assumed PV peak power</span><strong>kWp</strong></span>
+                  <span class="formula-operator">÷ 1,000</span>
+                  <span class="formula-term formula-output"><span>Annual PV energy</span><strong>MWh/year</strong></span>
+                </div>
+                <p class="formula-explain">The kWp units cancel, leaving kWh/year; dividing by 1,000 converts kilowatt-hours to megawatt-hours.</p>
+                <div class="formula-example" id="calculation-example">Calculating an example…</div>
+              </div>
+            </div>
+            <div class="control-panel">
+              <h3>Choose hypothetical system settings</h3>
+              <article class="card metric metric-annual-energy annual-energy-result" aria-live="polite">
+                <div class="metric-label">Estimated annual PV energy</div>
+                <div class="metric-value" id="scenario-output">— <span class="metric-unit">MWh/year</span></div>
+                <div class="metric-sub" id="scenario-capacity-label">At assumed PV peak power: 1,000 kWp</div>
+              </article>
+              <div class="controls">
+                <label>
+                  <span class="control-label">Assumed PV peak power (kWp)</span>
+                  <input id="capacity" type="number" min="1" max="100000" step="100" value="1000">
+                </label>
+                <label>
+                  <span class="control-label">Panel tilt (degrees)</span>
+                  <input id="tilt" type="number" min="0" max="60" step="1" value="20">
+                </label>
+                <label>
+                  <span class="control-label">Panel direction</span>
+                  <select id="aspect">
+                    <option value="0">South</option>
+                    <option value="-90">East</option>
+                    <option value="90">West</option>
+                  </select>
+                </label>
+                <div><button class="primary" id="run-estimate" type="button" disabled>Update estimate</button></div>
+              </div>
+              <div class="peak-power-note"><strong>kWp is power, not yearly energy.</strong><span>It is the PV array’s rated peak output. The annual energy estimate is shown separately in MWh/year.</span></div>
+              <p class="control-hint">Mercedes-Benz reports more than 5,000 kWp at Factory 56, but not the exact capacity or panel geometry; 5,000 kWp is the published lower-bound scale. Tilt and direction are assumptions. Changing capacity rescales the model; changing tilt or direction recalculates it. Direction convention: 0° south, −90° east, +90° west.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card section" aria-labelledby="comparison-title">
+        <div class="section-head">
+          <h2 id="comparison-title">Scale comparison only · modeled Factory 56 PV estimate vs. whole-site 2024 totals</h2>
+          <span>Different boundaries and time bases · not a like-for-like comparison</span>
+        </div>
+        <div class="compare-content">
+          <div class="compare-banner" id="scenario-comparison" aria-live="polite">Waiting for the modeled PV estimate and published site data.</div>
+          <p class="compare-note">This compares modeled annual PV energy for a hypothetical Factory 56 system with actual annual totals for Mercedes-Benz Werk Sindelfingen. It provides scale context only; it does not show Factory 56’s actual solar coverage, self-consumption, or performance.</p>
+        </div>
+      </section>
+
+      <article class="card chart-card section">
+        <div class="chart-header">
+          <div>
+            <div class="card-title">Modeled solar generation by month</div>
+            <p class="chart-subtitle">Average modeled kWh per calendar month for the selected PV system · 2014–2023 weather</p>
+          </div>
+          <div class="chart-legend"><span><i class="line-key"></i>Precomputed main estimate · ERA5 + pvlib</span></div>
+        </div>
+        <svg id="yield-chart" viewBox="0 0 800 190" preserveAspectRatio="none" role="img" aria-label="Monthly modeled Factory 56 PV energy estimate"></svg>
+        <p class="chart-note"><strong>How to read it:</strong> The horizontal axis lists the months; the vertical axis is energy generated during that month, in kWh. Each green bar is the average total for that calendar month across 2014–2023, scaled to the selected capacity. For example, January shows the average January total—not a daily value or actual Factory 56 meter data.</p>
+        <p class="chart-note"><strong>Static model:</strong> the bars use bundled Open-Meteo ERA5 + pvlib results. A PVGIS comparison is not included in this static build.</p>
+        <p id="model-note" class="model-note">Loading bundled model data…</p>
+      </article>
+
+      <div class="data-strip">
+        <div id="status" role="status" aria-live="polite">Loading bundled static data…</div>
+        <nav class="source-list" aria-label="Data sources">
+          <a class="source-chip" href="https://group.mercedes-benz.com/dokumente/nachhaltigkeit/produktion/2026-11-17-uwe-sindelfingen-mb-2025-web.pdf" target="_blank" rel="noreferrer">Mercedes-Benz Werk Sindelfingen · EMAS 2024</a>
+          <a class="source-chip" href="https://re.jrc.ec.europa.eu/api/v5_3/" target="_blank" rel="noreferrer">PVGIS · SARAH-3</a>
+          <a class="source-chip" href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noreferrer">Weather · Open-Meteo</a>
+          <a class="source-chip" href="https://goto.arcgisonline.com/maps/World_Imagery" target="_blank" rel="noreferrer">Satellite imagery · Esri World Imagery</a>
+          <a class="source-chip" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">Street map · OpenStreetMap</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    const site = { name: "Mercedes-Benz Werk Sindelfingen", lat: 48.6980728, lon: 8.9893654 };
+    const map = L.map("map", { zoomControl: true }).setView([site.lat, site.lon], 13);
+    const streetLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    });
+    const satelliteLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 19,
+      attribution: '&copy; Esri — Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community · <a href="https://goto.arcgisonline.com/maps/World_Imagery">Terms of use</a>'
+    }).addTo(map);
+    const siteBoundaryLayer = L.geoJSON(null, {
+      attribution: '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>',
+      style: {
+        color: "#f2b66d",
+        weight: 3,
+        opacity: 0.95,
+        fillColor: "#f2b66d",
+        fillOpacity: 0.06
+      },
+      onEachFeature: (_feature, layer) => layer.bindPopup(
+        '<strong>Mercedes-Benz Werk Sindelfingen</strong><br>Community-mapped OpenStreetMap outline (way 431028336), not an official surveyed property boundary.'
+      )
+    }).addTo(map);
+    L.control.layers({
+      "Satellite imagery": satelliteLayer,
+      "OpenStreetMap": streetLayer
+    }, {
+      "Mercedes-Benz Werk Sindelfingen · mapped site outline": siteBoundaryLayer
+    }, { collapsed: false }).addTo(map);
+    const siteIcon = L.divIcon({ className: "", html: '<div class="site-pin"></div>', iconSize: [16, 16], iconAnchor: [8, 8] });
+    L.marker([site.lat, site.lon], { icon: siteIcon }).addTo(map)
+      .bindPopup("<strong>Mercedes-Benz Werk Sindelfingen</strong><br>Factory 56 is within the mapped site; the exact rooftop coordinate is not verified.<br><a href=\"https://www.openstreetmap.org/way/431028336\" target=\"_blank\" rel=\"noreferrer\">View mapped works feature</a>");
+
+    const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const number = value => new Intl.NumberFormat("en-GB", { maximumFractionDigits: 0 }).format(value);
+    const oneDecimal = value => new Intl.NumberFormat("en-GB", { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(value);
+    const mwhPerYear = value => `${number(value)} <span class="metric-unit">MWh/year</span>`;
+    let lastEstimate = null;
+    let siteReport = null;
+    let demoData = null;
+
+    function setStatus(message, isError = false) {
+      const element = document.getElementById("status");
+      element.textContent = message;
+      element.classList.toggle("error", isError);
+    }
+
+    function renderReport(report) {
+      siteReport = report;
+      const year = report.latest;
+      document.getElementById("site-energy").innerHTML = mwhPerYear(year.total_energy_input_mwh);
+      document.getElementById("site-energy-adjusted").innerHTML = mwhPerYear(year.energy_after_heat_supply_mwh);
+      document.getElementById("site-import").innerHTML = mwhPerYear(year.external_electricity_mwh);
+      document.getElementById("site-pv").innerHTML = mwhPerYear(year.pv_generation_mwh);
+      document.getElementById("site-pv-share").textContent =
+        `Equals ${oneDecimal(year.pv_pct_total_energy)}% of total site energy input and ${oneDecimal(year.pv_pct_external_electricity)}% of external electricity totals · scale ratios only, not self-consumption shares`;
+      renderScenarioComparison();
+    }
+
+    function renderEstimate(result) {
+      lastEstimate = result;
+      const capacity = Number(document.getElementById("capacity").value);
+      const modeledAnnualMwh = result.annual_kwh_per_kwp * capacity / 1000;
+      document.getElementById("specific-yield").innerHTML =
+        `${number(result.annual_kwh_per_kwp)} <span class="metric-unit">kWh/kWp/year</span>`;
+      document.getElementById("specific-yield-explanation").textContent =
+        `On average, each 1 kWp of PV capacity is modeled to generate ${number(result.annual_kwh_per_kwp)} kWh/year with these panel settings (2014–2023). Multiply by the system’s kWp to estimate total annual energy.`;
+      document.getElementById("scenario-output").innerHTML =
+        `${oneDecimal(modeledAnnualMwh)} <span class="metric-unit">MWh/year</span>`;
+      document.getElementById("scenario-capacity-label").textContent = `At assumed PV peak power: ${number(capacity)} kWp`;
+      document.getElementById("calculation-example").innerHTML =
+        `Example: <strong class="example-yield">${number(result.annual_kwh_per_kwp)} kWh/kWp/year</strong> × <strong class="example-capacity">${number(capacity)} kWp</strong> ÷ 1,000 = <strong class="example-output">${oneDecimal(modeledAnnualMwh)} MWh/year</strong>.`;
+      document.getElementById("yield-range").innerHTML =
+        `${number(result.annual_yield_range_kwh_per_kwp.min)}–${number(result.annual_yield_range_kwh_per_kwp.max)} <span class="metric-unit">kWh/kWp/year</span>`;
+      drawYieldChart(result.monthly_kwh_per_kwp, result.pvgis?.monthly_kwh_per_kwp, capacity);
+      renderScenarioComparison();
+
+      const note = document.getElementById("model-note");
+      note.classList.remove("error");
+      note.textContent =
+        `ERA5 + pvlib · weather years ${result.weather.valid_years.join(", ")} · ` +
+        `grid ${result.weather.grid_latitude.toFixed(3)}, ${result.weather.grid_longitude.toFixed(3)}. ` +
+        `Bundle generated ${demoData.generated_at_utc}. No live weather or PVGIS request was made.`;
+    }
+
+    function renderScenarioComparison() {
+      if (!lastEstimate || !siteReport) return;
+      const capacity = Number(document.getElementById("capacity").value);
+      const annualMwh = lastEstimate.annual_kwh_per_kwp * capacity / 1000;
+      const latest = siteReport.latest;
+      const shareOfSitePv = annualMwh / latest.pv_generation_mwh * 100;
+      const shareOfSiteEnergy = annualMwh / latest.total_energy_input_mwh * 100;
+      document.getElementById("scenario-comparison").innerHTML =
+        `At the selected PV peak power of <strong class="compare-value compare-capacity">${number(capacity)} kWp</strong>, the modeled Factory 56 estimate is <strong class="compare-value compare-output">${oneDecimal(annualMwh)} MWh/year</strong>—<strong class="compare-value compare-pv-share">${oneDecimal(shareOfSitePv)}%</strong> of Mercedes-Benz Werk Sindelfingen’s reported 2024 PV generation and <strong class="compare-value compare-energy-share">${oneDecimal(shareOfSiteEnergy)}%</strong> of its site energy input.`;
+    }
+
+    function drawYieldChart(monthlyPerKwp, pvgisMonthly, capacity) {
+      const svg = document.getElementById("yield-chart");
+      const width = 800, height = 190, left = 42, right = 12, top = 12, bottom = 28;
+      const plotWidth = width - left - right, plotHeight = height - top - bottom;
+      const model = monthlyPerKwp.map(value => value * capacity);
+      const reference = Array.isArray(pvgisMonthly) ? pvgisMonthly.map(value => value * capacity) : [];
+      const max = Math.max(1, ...model, ...reference) * 1.15;
+      const y = value => top + plotHeight - value / max * plotHeight;
+      const barWidth = plotWidth / 12 * .52;
+      const bars = model.map((value, i) => {
+        const x = left + (i + .24) * plotWidth / 12;
+        return `<rect x="${x.toFixed(1)}" y="${y(value).toFixed(1)}" width="${barWidth.toFixed(1)}" height="${(top + plotHeight - y(value)).toFixed(1)}" rx="3" fill="#c7f36b" opacity=".82"><title>${monthNames[i]}: ${number(value)} kWh</title></rect>`;
+      }).join("");
+      const points = reference.map((value, i) => `${(left + (i + .5) * plotWidth / 12).toFixed(1)},${y(value).toFixed(1)}`).join(" ");
+      const line = reference.length === 12
+        ? `<polyline points="${points}" fill="none" stroke="#8eb4ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`
+        : "";
+      const grid = [0, .5, 1].map(fraction => {
+        const yy = top + plotHeight * fraction;
+        return `<line x1="${left}" y1="${yy}" x2="${width-right}" y2="${yy}" stroke="#2c3932"/><text x="${left-7}" y="${yy+3}" fill="#819086" font-size="9" text-anchor="end">${number(max * (1-fraction))}</text>`;
+      }).join("");
+      const labels = monthNames.map((month, i) =>
+        `<text x="${(left + (i + .5) * plotWidth / 12).toFixed(1)}" y="${height-7}" fill="#819086" font-size="9" text-anchor="middle">${month}</text>`
+      ).join("");
+      svg.innerHTML = `${grid}${bars}${line}${labels}`;
+      svg.setAttribute("aria-label", `Average monthly modeled PV energy for a ${number(capacity)} kilowatt-peak scenario`);
+    }
+
+    function updateEstimate() {
+      const button = document.getElementById("run-estimate");
+      const capacity = Number(document.getElementById("capacity").value);
+      const tilt = Number(document.getElementById("tilt").value);
+      const aspect = Number(document.getElementById("aspect").value);
+      if (!Number.isFinite(capacity) || capacity < 1 || capacity > 100000 ||
+          !Number.isInteger(tilt) || tilt < 0 || tilt > 60) {
+        setStatus("Enter a capacity from 1 to 100,000 kWp and a whole-number tilt from 0 to 60 degrees.", true);
+        return;
+      }
+      if (!demoData) {
+        setStatus("The bundled model data is not available yet.", true);
+        return;
+      }
+      const scenario = demoData.scenarios[`${tilt}:${aspect}`];
+      if (!scenario) {
+        setStatus("No precomputed result exists for these panel settings.", true);
+        return;
+      }
+      renderEstimate({
+        ...scenario,
+        model: demoData.model,
+        weather: demoData.weather,
+        pvgis: demoData.pvgis
+      });
+      setStatus(`Static estimate ready · ${demoData.weather.start_year}–${demoData.weather.end_year} historical weather · capacity scaled in your browser.`);
+    }
+
+    async function loadStaticData() {
+      const boundaryStatus = document.getElementById("site-boundary-status");
+      const button = document.getElementById("run-estimate");
+      try {
+        const response = await fetch("./data/demo-data.json");
+        if (!response.ok) throw new Error(`Static data file returned ${response.status}`);
+        const data = await response.json();
+        if (data.schema_version !== 1 || !data.site_report?.latest ||
+            data.boundary?.type !== "Feature" ||
+            data.boundary.geometry?.type !== "Polygon" ||
+            !Array.isArray(data.weather?.valid_years) ||
+            !data.scenarios?.["20:0"]) {
+          throw new Error("The bundled data file has an invalid or unsupported format.");
+        }
+        demoData = data;
+        renderReport(data.site_report);
+        siteBoundaryLayer.addData(data.boundary);
+        boundaryStatus.textContent =
+          "Mapped works-area outline loaded from the bundled OpenStreetMap data; not a surveyed property boundary. ";
+        button.disabled = false;
+        updateEstimate();
+      } catch (error) {
+        boundaryStatus.textContent = `Could not load bundled site data: ${error.message}. `;
+        boundaryStatus.classList.add("error");
+        setStatus(`Could not load the static demo data: ${error.message}`, true);
+      }
+    }
+
+    document.getElementById("run-estimate").addEventListener("click", updateEstimate);
+    document.getElementById("capacity").addEventListener("input", () => {
+      if (!lastEstimate) return;
+      const capacity = Number(document.getElementById("capacity").value);
+      if (!Number.isFinite(capacity) || capacity < 1 || capacity > 100000) {
+        setStatus("Enter a capacity from 1 to 100,000 kWp.", true);
+        return;
+      }
+      renderEstimate(lastEstimate);
+    });
+    loadStaticData();
+  </script>
+</body>
+</html>
