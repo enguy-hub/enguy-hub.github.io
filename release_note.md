@@ -8,6 +8,13 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #25 · 2026-12-26 · Astro 7
+
+**Changed**
+
+- Updated Astro from version 5 to 7, along with its React and MDX integrations. The site looks and works the same.
+- Working on the site now needs Node.js 22.23.4 or newer.
+
 ## #24 · 2026-12-26 · Image classification paper fixes
 
 **Fixed**

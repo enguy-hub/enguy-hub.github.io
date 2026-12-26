@@ -39,7 +39,7 @@ This is a personal website: Astro 5, React 18 islands, MDX content and TypeScrip
 
 ## Content and docs
 
-- Content fields are defined in `src/content/config.ts`. Update the README when you change them.
+- Content fields are defined in `src/content.config.ts`. Update the README when you change them.
 - When a demo changes, update its page in `docs/architecture`, diagrams included, in the same pull request. For a new
   demo, follow "Adding a project" in [docs/architecture/README.md](docs/architecture/README.md).
 - When you move or rename a published page, add a redirect in `astro.config.mjs`.

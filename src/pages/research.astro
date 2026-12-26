@@ -33,7 +33,7 @@ const categorizedPapers = Object.entries(
         </h2>
         <div class="card-grid">
           {entries.map((paper) => {
-            const href = paper.data.link ?? `/papers/${paper.slug}`;
+            const href = paper.data.link ?? `/papers/${paper.id}`;
             const isExternal = href.startsWith("http");
             return (
               <article
