@@ -8,7 +8,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "lint": "eslint .",
-    "postinstall": "patch-package"
+    "postinstall": "patch-package",
+    "typecheck": "astro sync && tsc --noEmit",
+    "test": "playwright test"
   },
   "dependencies": {
     "@deck.gl/core": "9.4.0",
@@ -31,6 +33,7 @@
     "@astrojs/mdx": "^4.3.9",
     "@astrojs/react": "^4.4.2",
     "@astrojs/sitemap": "^3.7.8",
+    "@playwright/test": "^1.66.1",
     "@typescript-eslint/parser": "^8.46.3",
     "eslint": "^9.39.1",
     "eslint-plugin-astro": "^1.4.0",

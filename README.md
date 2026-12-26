@@ -60,8 +60,10 @@ npm run dev
 | ------- | ----------- |
 | `npm run dev` | Start the development server. |
 | `npm run lint` | Run ESLint (Astro, React, MDX rules). |
+| `npm run typecheck` | Check the TypeScript files. |
 | `npm run build` | Generate the production-ready static site in `dist/`. |
 | `npm run preview` | Serve the `dist/` output locally for smoke testing. |
+| `npm test` | Test the built site in a browser. Run `npm run build` first. |
 
 ## Project Layout
 
@@ -78,6 +80,7 @@ src/
 └─ styles/            # Global styles
 docs/
 └─ architecture/      # How each demo is built, with diagrams
+tests/                # Browser tests and the sample data they use
 public/
 ├─ og/                # Preview image for shared links
 └─ robots.txt         # Points search engines to the sitemap
@@ -95,12 +98,14 @@ See [docs/architecture](docs/architecture/README.md) for diagrams and design not
 ## Configuration
 
 - `.github/workflows/deploy.yml` builds and deploys `dist/` to GitHub Pages and now lints before building to fail fast.
-- `.github/workflows/ci.yml` (optional) can run additional checks; keep it updated if you introduce new scripts or test suites.
+- `.github/workflows/ci.yml` runs lint, type check, build and browser tests on every push and pull request.
 
 ## Tooling & Quality
 
 - ESLint configuration lives in `eslint.config.mjs` and covers Astro, JSX/TSX, and accessibility rules.
 - Type safety is enforced through the [Astro content collections](https://docs.astro.build/en/guides/content-collections/) defined in `src/content/config.ts`.
+- Browser tests in `tests/` use [Playwright](https://playwright.dev/). They open each demo and check its results, and check every link within the site. They never use the internet: `tests/satellite.ts` stands in for the satellite archive.
+- Install the test browser once with `npx playwright install --only-shell chromium`.
 - Consider running `npm run lint` before every commit/push for immediate feedback.
 
 ## Deployment

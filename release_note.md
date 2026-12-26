@@ -8,6 +8,16 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+**Added**
+
+- Browser tests for all three demos, the architecture diagrams and every link within the site. They use generated sample
+  data, so an outage of the satellite service cannot fail them.
+- CI also runs the type check and the browser tests.
+
+**Changed**
+
+- Deployment installs the exact package versions from the lockfile.
+
 ## #21 · 2026-12-26 · Link previews, sitemap and 404 page
 
 **Added**

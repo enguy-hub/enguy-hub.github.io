@@ -1,0 +1,34 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { expect, test } from './fixtures';
+
+/** Every built page, except the ones that only redirect. */
+const pages = readdirSync('dist', { recursive: true, encoding: 'utf8' })
+  .filter((file) => file.endsWith('.html'))
+  .map((file) => ({ file, html: readFileSync(`dist/${file}`, 'utf8') }))
+  .filter(({ html }) => !html.includes('http-equiv="refresh"'));
+
+test('every page has a heading and a description', () => {
+  expect(pages.length).toBeGreaterThan(0);
+  for (const { file, html } of pages) {
+    expect.soft(html, file).toMatch(/<h1[\s>]/);
+    expect.soft(html, file).toMatch(/<meta name="description" content="[^"]+"/);
+  }
+});
+
+test('links and files within the site exist', async ({ request }) => {
+  const usedBy = new Map<string, string>();
+  for (const { file, html } of pages) {
+    for (const [, link] of html.matchAll(/\s(?:href|src)="(\/[^"#?]*)/g)) usedBy.set(link, file);
+  }
+  await Promise.all(
+    [...usedBy].map(async ([link, file]) => {
+      expect.soft((await request.get(link)).status(), `${link}, used by ${file}`).toBe(200);
+    })
+  );
+});
+
+test('architecture diagrams are drawn', async ({ page }) => {
+  await page.goto('/architecture/sentinel-2-explorer/');
+  await expect(page.locator('.diagram svg').first()).toBeVisible();
+  await expect(page.locator('code.language-mermaid')).toHaveCount(0);
+});

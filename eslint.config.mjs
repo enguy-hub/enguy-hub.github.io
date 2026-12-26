@@ -32,7 +32,7 @@ const astroConfigs = astro.configs['flat/recommended'].map((config) => {
 
 export default [
   {
-    ignores: ['node_modules', 'dist', '.astro', 'src/content/**/*.mdx']
+    ignores: ['node_modules', 'dist', '.astro', 'test-results', 'playwright-report', 'src/content/**/*.mdx']
   },
   {
     files: ['**/*.{js,jsx,ts,tsx}'],
