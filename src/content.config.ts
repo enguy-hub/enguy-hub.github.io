@@ -1,8 +1,9 @@
-import { defineCollection, reference, z } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 const projects = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
@@ -34,7 +35,7 @@ const projects = defineCollection({
 });
 
 const blogs = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blogs' }),
   schema: z.object({
     title: z.string(),
     summary: z.string(),
@@ -49,7 +50,7 @@ const blogs = defineCollection({
 });
 
 const papers = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/papers' }),
   schema: z.object({
     title: z.string(),
     summary: z.string(),

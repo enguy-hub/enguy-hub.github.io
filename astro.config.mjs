@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
+import { unified } from '@astrojs/markdown-remark';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
@@ -44,6 +45,8 @@ const architectureLinks = () => (tree, file) => {
 export default defineConfig({
   site: 'https://enguy-hub.github.io',
   output: 'static',
+  // Keep the spaces between links, badges and other inline elements.
+  compressHTML: true,
   redirects: {
     '/projects/s2-mosaic': '/projects/forest-change'
   },
@@ -52,10 +55,7 @@ export default defineConfig({
     plugins: [dropBrokenSourcemaps],
     optimizeDeps: {
       exclude: ['@developmentseed/geotiff'],
-      include: ['@deck.gl/geo-layers'],
-      esbuildOptions: {
-        target: 'es2022'
-      }
+      include: ['@deck.gl/geo-layers']
     },
     worker: {
       format: 'es'
@@ -64,16 +64,18 @@ export default defineConfig({
   markdown: {
     // Mermaid blocks are drawn in the browser, so leave their text alone.
     syntaxHighlight: { type: 'shiki', excludeLangs: ['mermaid', 'math'] },
-    rehypePlugins: [
-      architectureLinks,
-      [
-        rehypeExternalLinks,
-        {
-          target: '_blank',
-          rel: ['noopener', 'noreferrer']
-        }
+    processor: unified({
+      rehypePlugins: [
+        architectureLinks,
+        [
+          rehypeExternalLinks,
+          {
+            target: '_blank',
+            rel: ['noopener', 'noreferrer']
+          }
+        ]
       ]
-    ],
+    }),
     shikiConfig: {
       themes: {
         light: 'github-light',

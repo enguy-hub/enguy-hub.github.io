@@ -1,18 +1,18 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
   return projects.map((project) => ({
-    params: { slug: project.slug },
+    params: { slug: project.id },
     props: { project }
   }));
 }
 
 const { project } = Astro.props;
 const relatedPosts = project.data.relatedPosts ?? [];
-const { Content } = await project.render();
+const { Content } = await render(project);
 ---
 
 <BaseLayout
@@ -39,8 +39,8 @@ const { Content } = await project.render();
         <h2>Related blogs</h2>
         <ul>
           {relatedPosts.map((post) => (
-            <li key={post.slug}>
-              <a href={`/blogs/${post.slug}`}>{post.data.title}</a>
+            <li key={post.id}>
+              <a href={`/blogs/${post.id}`}>{post.data.title}</a>
             </li>
           ))}
         </ul>

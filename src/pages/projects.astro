@@ -12,7 +12,7 @@ const categorizedProjects = Object.entries(
   projects.reduce((acc, project) => {
     const category =
       project.data.category ?? project.data.tags?.[0] ?? "Other";
-    const item = { ...project.data, slug: project.slug };
+    const item = { ...project.data, slug: project.id };
     acc[category] = acc[category] ? [...acc[category], item] : [item];
     return acc;
   }, {}),

@@ -19,5 +19,6 @@ export default defineConfig({
     // The maps need WebGL2, which runs in software here.
     launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }
   },
-  webServer: { command: `npm run preview -- --port ${PORT}`, port: PORT }
+  // Without --ignore-lock, Astro moves the server to the background when an AI agent runs the tests, and they fail to start.
+  webServer: { command: `npm run preview -- --port ${PORT} --ignore-lock`, port: PORT }
 });

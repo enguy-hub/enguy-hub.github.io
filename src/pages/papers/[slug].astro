@@ -1,18 +1,18 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import { formatDate } from '../../utils/formatDate';
 
 export async function getStaticPaths() {
   const papers = (await getCollection('papers')).filter((entry) => !entry.data.draft);
   return papers.map((paper) => ({
-    params: { slug: paper.slug },
+    params: { slug: paper.id },
     props: { paper }
   }));
 }
 
 const { paper } = Astro.props;
-const { Content } = await paper.render();
+const { Content } = await render(paper);
 const { title, summary, venue } = paper.data;
 const description = summary || (venue ? `Research paper published in ${venue}.` : undefined);
 ---

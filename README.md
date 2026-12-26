@@ -36,7 +36,7 @@ Astro-powered personal hub that showcases projects, research, and writings. The 
 
 ### Prerequisites
 
-- Node.js 24, the version CI uses (22.19 is the minimum).
+- Node.js 24, the version CI uses (22.23.4 is the minimum).
 - npm, which comes with Node.js.
 
 ### Installation
@@ -70,8 +70,8 @@ npm run dev
 ```
 src/
 ├─ components/        # React islands (Header, ProjectGrid, IntegrationsBadge…)
+├─ content.config.ts  # Typed content collections (projects, blogs, papers)
 ├─ content/
-│  ├─ config.ts       # Typed content collections (projects, blogs, papers)
 │  ├─ projects/*.mdx  # One MDX file per project
 │  ├─ blogs/*.mdx     # Blog posts and notes
 │  └─ papers/*.mdx    # Research publications
@@ -103,7 +103,7 @@ See [docs/architecture](docs/architecture/README.md) for diagrams and design not
 ## Tooling & Quality
 
 - ESLint configuration lives in `eslint.config.mjs` and covers Astro, JSX/TSX, and accessibility rules.
-- Type safety is enforced through the [Astro content collections](https://docs.astro.build/en/guides/content-collections/) defined in `src/content/config.ts`.
+- Type safety is enforced through the [Astro content collections](https://docs.astro.build/en/guides/content-collections/) defined in `src/content.config.ts`.
 - Browser tests in `tests/` use [Playwright](https://playwright.dev/). They open each demo and check its results, and check every link within the site. They never use the internet: `tests/satellite.ts` stands in for the satellite archive.
 - Install the test browser once with `npx playwright install --only-shell chromium`.
 - Consider running `npm run lint` before every commit/push for immediate feedback.

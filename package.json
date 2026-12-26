@@ -18,7 +18,7 @@
     "@deck.gl/layers": "9.4.0",
     "@deck.gl/maplibre": "9.4.0",
     "@developmentseed/deck.gl-geotiff": "0.10.0",
-    "astro": "^5.15.3",
+    "astro": "^7.5.3",
     "chart.js": "4.6.4",
     "maplibre-gl": "6.23.1",
     "mermaid": "11.17.2",
@@ -30,8 +30,9 @@
     "terra-draw-maplibre-gl-adapter": "1.5.0"
   },
   "devDependencies": {
-    "@astrojs/mdx": "^4.3.9",
-    "@astrojs/react": "^4.4.2",
+    "@astrojs/markdown-remark": "^7.3.0",
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/react": "^7.1.11",
     "@astrojs/sitemap": "^3.7.8",
     "@playwright/test": "^1.66.1",
     "@typescript-eslint/parser": "^8.46.3",
