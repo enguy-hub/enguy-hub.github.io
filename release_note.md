@@ -1,0 +1,141 @@
+# Release notes
+
+What changed in each pull request, newest first. Dates are merge dates.
+
+Every pull request adds its entry under **Unreleased**. Once the pull request has a number, turn that heading into
+`## #<number> · <YYYY-MM-DD> · <title>` and leave a new, empty **Unreleased** above it. Use only the groups that apply:
+Added, Changed, Fixed, Removed.
+
+## Unreleased
+
+## #18 · 2026-12-26 · Factory 56 in Astro, release notes and agent rules
+
+**Added**
+
+- `release_note.md` (this file), and `AGENTS.md` with the rules for coding agents. `CLAUDE.md` points to the same rules.
+
+**Changed**
+
+- The Factory 56 demo is now an Astro page in the site's shared layout, with its code in `src/lib/solar`. It was a
+  standalone HTML file.
+- The Factory 56 map uses MapLibre instead of Leaflet, and the estimates still work if the map cannot start.
+- Area drawing moved from `src/lib/s2/map.ts` to `src/lib/s2/drawing.ts`, so Factory 56 can share the base map without it.
+
+## #17 · 2026-12-26 · New satellite demos and architecture pages
+
+**Added**
+
+- Sentinel-2 Explorer: search, view and measure satellite images live in the browser.
+- Forest Change Explorer: build cloud-free images of two years and compare them. It replaces the Sentinel-2 mosaic
+  project, and `/projects/s2-mosaic` redirects to it.
+- Architecture pages for all three demos, in `docs/architecture` and on the site under `/architecture/`.
+- Optional `architecture` and `order` fields for projects.
+- Patches for two `@developmentseed` packages, applied by `patch-package` on install, to read 15-bit GeoTIFFs.
+
+## #16 · 2026-12-25 · Factory 56 solar demo
+
+**Added**
+
+- Factory 56 Solar Yield Explorer: demo page, data file and project card.
+
+**Removed**
+
+- The Olympia Wanderers logo options page from #15.
+
+## #15 · 2026-12-15 · Olympia Wanderers logo options
+
+**Added**
+
+- An unlisted page showing six logo options.
+
+## #14 · 2025-11-19 · Home page wording
+
+**Changed**
+
+- The introduction now says "independent software and data engineer".
+
+## #13 · 2025-11-17 · Environmental focus on the home page
+
+**Changed**
+
+- Rewrote the introduction around environmental, climate, earth observation and ecological data work.
+
+## #12 · 2025-11-16 · Shorter home page introduction
+
+**Changed**
+
+- Shortened the introduction.
+
+## #11 · 2025-11-16 · CI run names
+
+**Changed**
+
+- CI runs show whether a push or a pull request started them, and its title.
+
+## #10 · 2025-11-16 · CI workflow name
+
+**Changed**
+
+- Gave the CI workflow a clearer name.
+
+## #9 · 2025-11-16 · External links in new tabs
+
+**Changed**
+
+- External links in Markdown content and on the Research page open in a new tab.
+
+## #8 · 2025-11-16 · CI workflow name
+
+**Changed**
+
+- Renamed the CI workflow.
+
+## #7 · 2025-11-16 · Fuller README
+
+**Changed**
+
+- Expanded the README with setup, project layout, content, configuration and deployment sections.
+
+## #6 · 2025-11-16 · CI workflow
+
+**Added**
+
+- A GitHub Actions workflow that lints and builds the site.
+
+## #5 · 2025-11-16 · ISO dates
+
+**Changed**
+
+- Dates on the blog and research pages use `YYYY-MM-DD`.
+
+## #4 · 2025-11-13 · Paper summaries
+
+**Changed**
+
+- The "Thematic legend harmonization for central Vietnam" paper moved to the Earth Observation category.
+
+**Removed**
+
+- Placeholder summaries on all five papers.
+
+## #3 · 2025-11-13 · Paper text correction
+
+**Fixed**
+
+- Escaped a `<` in the text of the 2023 camera-trap monitoring paper (`rsec-2023.mdx`).
+
+## #2 · 2025-11-13 · Paper text correction
+
+**Changed**
+
+- Edited one line of statistics in the same paper.
+
+## #1 · 2025-11-13 · Research papers
+
+**Added**
+
+- Five research papers.
+
+**Removed**
+
+- The template paper.

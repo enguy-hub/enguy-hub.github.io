@@ -3,7 +3,7 @@
 Estimates what a rooftop solar system at Mercedes-Benz Factory 56 might produce, using weather from 2014 to 2023. The
 visitor chooses the system size, panel tilt and direction.
 
-[Live demo](https://enguy-hub.github.io/demos/factory-56-solar-yield/index.html) ·
+[Live demo](https://enguy-hub.github.io/demos/factory-56-solar-yield/) ·
 [Project card](../../src/content/projects/factory-56-solar-yield.mdx)
 
 ## Overview
@@ -26,11 +26,11 @@ flowchart TB
   json[("demo-data.json<br/>183 scenarios, 131 kB")]
 
   subgraph browser["In the visitor's browser"]
-    page["index.html<br/>look up, scale, draw"]
-    leaflet["Leaflet map"]
+    page["Astro page and TypeScript<br/>look up, scale, draw"]
+    maplibre["MapLibre map"]
     tiles["Esri and OpenStreetMap tiles"]
-    page --> leaflet
-    tiles --> leaflet
+    page --> maplibre
+    tiles --> maplibre
   end
 
   generator --> json --> page
@@ -74,8 +74,13 @@ means 20° tilt facing south. Directions are `-90` for east, `0` for south and `
 
 | Path | Contents |
 | --- | --- |
-| [`index.html`](../../public/demos/factory-56-solar-yield/index.html) | The whole page: markup, styles and script |
-| [`data/demo-data.json`](../../public/demos/factory-56-solar-yield/data/demo-data.json) | Generated results; do not edit by hand |
+| [`factory-56-solar-yield.astro`](../../src/pages/demos/factory-56-solar-yield.astro) | Page content, inside the site's shared layout |
+| [`solar-yield.css`](../../src/styles/solar-yield.css) | Styles, all limited to this page's content |
+| [`app.ts`](../../src/lib/solar/app.ts) | Reads the controls and writes the results |
+| [`data.ts`](../../src/lib/solar/data.ts) | Loads the data file and checks its format |
+| [`chart.ts`](../../src/lib/solar/chart.ts) | Monthly bar chart |
+| [`map.ts`](../../src/lib/solar/map.ts) | Map layers, pin and popups, on the base map shared with the satellite tools |
+| [`demo-data.json`](../../public/demos/factory-56-solar-yield/data/demo-data.json) | Generated results; do not edit by hand |
 
 The main parts of `demo-data.json`:
 
@@ -91,8 +96,9 @@ The main parts of `demo-data.json`:
 
 - **Calculate in advance.** There are only 183 combinations and the weather period is fixed, so a small file replaces a
   Python server.
-- **Plain HTML instead of an Astro page.** The demo is self-contained, and Astro copies it unchanged from `public/`.
-- **A relative data path.** `./data/demo-data.json` keeps working if the folder moves.
+- **The data file stays in `public/`.** A new run of the generator only has to replace that one file. The page itself is
+  maintained here, not in the generator project.
+- **The map loads separately.** The estimates still work if the map cannot start.
 - **Model and reported figures stay separate.** The published totals cover the whole site, so they give a sense of scale
   and do not check the model.
 
@@ -101,5 +107,4 @@ The main parts of `demo-data.json`:
 - The exact capacity, tilt and shading of the real roof are not published, so results are scenarios, not measurements.
 - The outline is community-mapped, and the pin marks the wider site rather than the Factory 56 roof.
 - New weather years need a rerun of the Python generator and a new commit of the JSON file.
-- The map needs Leaflet (from unpkg) and the tile providers to be reachable. The script creates the map first, so if
-  Leaflet cannot load, the estimates do not appear either.
+- The map needs WebGL2, and its background needs the tile providers to be reachable.
