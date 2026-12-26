@@ -90,7 +90,7 @@ See [docs/architecture](docs/architecture/README.md) for diagrams and design not
 
 ## Writing Content
 
-- **Projects**: add `src/content/projects/your-project.mdx`. Frontmatter enforces `title`, `summary`, `category`, `tags`, `status`, and optional `liveUrl`, `architecture`, `order` (position within its category, lowest first) and `apiKey` (shows an API badge on the card).
+- **Projects**: add `src/content/projects/your-project.mdx`. Frontmatter enforces `title`, `summary`, `category`, `tags`, `status`, and optional `liveUrl`, `architecture`, `order` (position within its category, lowest first), `apiKey` (shows an API badge on the card) and `relatedPosts` (file names of blog posts, without `.mdx`; drafts are not shown).
 - **Blogs**: drop MDX files in `src/content/blogs`. Use `category` for grouping and `publishedAt` for sorting. Set `draft: true` to keep a post hidden. Links to the Blogs page appear once a post is published.
 - **Papers**: add MDX entries in `src/content/papers`. Provide `title`, `summary`, `category`, `venue`, `publishedAt`, and optional `link`. Use drafts for WIP.
 - **Assets**: static files placed in `public/` are copied as-is and available under the same path at runtime.
