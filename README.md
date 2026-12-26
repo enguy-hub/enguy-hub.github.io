@@ -20,7 +20,6 @@ Astro-powered personal hub that showcases projects, research, and writings. The 
 
 - Content-first Astro site with MDX collections for projects, blog posts, and papers.
 - React islands (header, footer, integration badges, project grid) hydrate only where interactivity is needed.
-- Pluggable FastAPI backends configured at runtime through `public/config.json`.
 - Built-in linting for Astro, React/JSX, and MDX to keep the UI accessible and consistent.
 - Automated build & deploy to GitHub Pages via CI workflows.
 
@@ -79,7 +78,6 @@ src/
 docs/
 └─ architecture/      # How each demo is built, with diagrams
 public/
-├─ config.json        # Mapping of project keys to API base URLs
 └─ og/                # Reserved for social share assets
 ```
 
@@ -87,14 +85,13 @@ See [docs/architecture](docs/architecture/README.md) for diagrams and design not
 
 ## Writing Content
 
-- **Projects**: add `src/content/projects/your-project.mdx`. Frontmatter enforces `title`, `summary`, `category`, `tags`, `status`, and optional `liveUrl`, `architecture`, `apiKey` and `order` (position within its category, lowest first).
-- **Blogs**: drop MDX files in `src/content/blogs`. Use `category` for grouping and `publishedAt` for sorting. Set `draft: true` to keep a post hidden.
+- **Projects**: add `src/content/projects/your-project.mdx`. Frontmatter enforces `title`, `summary`, `category`, `tags`, `status`, and optional `liveUrl`, `architecture`, `order` (position within its category, lowest first) and `apiKey` (shows an API badge on the card).
+- **Blogs**: drop MDX files in `src/content/blogs`. Use `category` for grouping and `publishedAt` for sorting. Set `draft: true` to keep a post hidden. Links to the Blogs page appear once a post is published.
 - **Papers**: add MDX entries in `src/content/papers`. Provide `title`, `summary`, `category`, `venue`, `publishedAt`, and optional `link`. Use drafts for WIP.
 - **Assets**: static files placed in `public/` are copied as-is and available under the same path at runtime.
 
 ## Configuration
 
-- `public/config.json` maps project keys to FastAPI base URLs or mock endpoints. Because the file ships verbatim, you can change API targets without rebuilding the site.
 - `.github/workflows/deploy.yml` builds and deploys `dist/` to GitHub Pages and now lints before building to fail fast.
 - `.github/workflows/ci.yml` (optional) can run additional checks; keep it updated if you introduce new scripts or test suites.
 
@@ -120,7 +117,7 @@ npm run preview
 
 ## Roadmap
 
-- Wire project cards to live FastAPI endpoints using the keys declared in `public/config.json`.
+- Connect project cards to live FastAPI endpoints.
 - Add dedicated sub-sites per project (`project-x-web`) as they mature.
 - Extend the content model with changelog entries and release notes.
 - Incorporate automated visual regression tests once the design stabilizes.

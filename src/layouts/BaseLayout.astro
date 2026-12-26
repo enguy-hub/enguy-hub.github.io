@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Footer from '../components/Footer.jsx';
 import Header from '../components/Header.jsx';
+import { getPublishedPosts } from '../utils/blogPosts';
 
 const {
   title = 'HiEN',
@@ -9,6 +10,8 @@ const {
   ogImage,
   bodyClass = 'theme-geospatial'
 } = Astro.props;
+
+const showBlogs = (await getPublishedPosts()).length > 0;
 ---
 
 <!DOCTYPE html>
@@ -29,7 +32,7 @@ const {
     <slot name="head" />
   </head>
   <body class={bodyClass}>
-    <Header />
+    <Header showBlogs={showBlogs} />
     <main>
       <slot />
     </main>

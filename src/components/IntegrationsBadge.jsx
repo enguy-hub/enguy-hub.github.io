@@ -6,7 +6,7 @@ const statusCopy = {
     tone: 'var(--primary)'
   },
   incubating: {
-    label: 'API in progress',
+    label: 'In progress',
     tone: '#f59e0b'
   },
   archived: {
@@ -16,9 +16,8 @@ const statusCopy = {
 };
 
 export default function IntegrationsBadge({ apiKey, status = 'active' }) {
-  if (!apiKey && status === 'active') {
-    status = 'incubating';
-  }
+  // Most projects are finished and need no API, so there is nothing to announce.
+  if (!apiKey && status === 'active') return null;
 
   const copy = statusCopy[status] ?? statusCopy.active;
 
@@ -41,9 +40,7 @@ export default function IntegrationsBadge({ apiKey, status = 'active' }) {
       }}
     >
       <span>{copy.label}</span>
-      <code style={{ fontFamily: 'monospace', fontSize: '0.75rem' }}>
-        {apiKey ?? 'pending'}
-      </code>
+      {apiKey && <code style={{ fontFamily: 'monospace', fontSize: '0.75rem' }}>{apiKey}</code>}
     </div>
   );
 }

@@ -8,6 +8,20 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #19 · 2026-12-26 · Site cleanup
+
+**Changed**
+
+- Links to the Blogs page are hidden until a post is published.
+
+**Fixed**
+
+- Finished projects no longer show an "API in progress" badge.
+
+**Removed**
+
+- `public/config.json`, which only held example addresses, and two unused images.
+
 ## #18 · 2026-12-26 · Factory 56 in Astro, release notes and agent rules
 
 **Added**
