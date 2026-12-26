@@ -8,6 +8,8 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #20 · 2026-12-26 · Dependency updates
+
 **Changed**
 
 - Updated Astro to 5.18, its React integration to version 4, and the build and lint tools. The site looks and works the
