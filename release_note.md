@@ -8,6 +8,8 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #22 · 2026-12-26 · Browser tests and stronger CI
+
 **Added**
 
 - Browser tests for all three demos, the architecture diagrams and every link within the site. They use generated sample
