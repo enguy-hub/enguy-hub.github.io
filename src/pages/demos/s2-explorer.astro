@@ -1,0 +1,108 @@
+---
+import '../../styles/s2-explorer.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Draw an area and compare six clear Sentinel-2 dates in true colour and five spectral indices, processed entirely in the browser."
+    />
+    <title>Sentinel-2 Explorer</title>
+  </head>
+  <body>
+    <main id="explorer" class="explorer" data-stage="start">
+      <header class="toolbar">
+        <div class="title-block">
+          <a class="back" href="/projects">← Projects</a>
+          <h1>Sentinel-2 Explorer</h1>
+        </div>
+        <div class="actions" role="group" aria-label="Area of interest">
+          <button id="draw-rectangle" type="button" aria-pressed="false" disabled>Draw rectangle</button>
+          <button id="draw-polygon" type="button" aria-pressed="false" disabled>Draw polygon</button>
+          <button id="clear-aoi" type="button" disabled>Clear area</button>
+        </div>
+      </header>
+
+      <div class="stage">
+        <div class="view-bar">
+          <div id="views" class="views" role="group" aria-label="Image view"></div>
+          <p id="view-hint"></p>
+        </div>
+
+        <section class="map-shell" aria-label="Map">
+          <div id="map"></div>
+          <div id="error" class="overlay error" role="alert" hidden>
+            <span id="error-text"></span>
+            <button id="retry" type="button" hidden>Try again</button>
+          </div>
+          <div id="status" class="overlay status busy" role="status">Loading the map…</div>
+          <div id="legend" class="overlay legend" hidden>
+            <strong id="legend-title"></strong>
+            <div id="legend-bar" class="legend-bar" aria-hidden="true"></div>
+            <div class="legend-ends"><span id="legend-low"></span><span id="legend-high"></span></div>
+          </div>
+        </section>
+
+        <section id="filmstrip" class="filmstrip when-ready" aria-labelledby="strip-title">
+          <div class="strip-heading">
+            <h2 id="strip-title">Dates</h2>
+            <span id="strip-note"></span>
+            <span class="key-hint">Use ← and → to step through</span>
+          </div>
+          <div id="frames" class="frames" role="radiogroup" aria-labelledby="strip-title"></div>
+        </section>
+      </div>
+
+      <aside class="panel" aria-label="Details">
+        <section class="intro when-start">
+          <h2>How it works</h2>
+          <p>
+            Draw an area up to 250 km². The explorer checks the last six months of Sentinel-2 images for cloud and
+            shadow over that area, then shows up to six clear dates.
+          </p>
+          <button id="sample-area" type="button" disabled>Try a sample area</button>
+          <p class="fine">All pixel processing happens in your browser.</p>
+        </section>
+
+        <section class="when-ready">
+          <h2 id="series-title">Index over time</h2>
+          <figure id="series-figure">
+            <div class="chart-box">
+              <canvas id="series-chart" role="img" aria-label="Line chart of the index over time. The table below lists the same values."></canvas>
+            </div>
+            <figcaption id="series-note" aria-live="polite"></figcaption>
+          </figure>
+          <details>
+            <summary>Show values</summary>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr><th scope="col">Date</th><th scope="col">Mean</th><th scope="col">P10</th><th scope="col">P90</th><th scope="col">Clear</th></tr>
+                </thead>
+                <tbody id="series-table"></tbody>
+              </table>
+            </div>
+          </details>
+          <div class="exports">
+            <button id="export-csv" type="button" disabled>Export CSV</button>
+            <button id="export-aoi" type="button">Export area (GeoJSON)</button>
+          </div>
+        </section>
+
+        <section class="when-ready">
+          <h2>Scene</h2>
+          <div id="scene-info"></div>
+          <p class="fine">Contains modified Copernicus Sentinel data, via Microsoft Planetary Computer.</p>
+        </section>
+      </aside>
+    </main>
+
+    <script>
+      import '../../lib/s2/explorer';
+    </script>
+  </body>
+</html>

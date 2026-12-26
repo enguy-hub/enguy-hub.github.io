@@ -1,0 +1,26 @@
+---
+title: "Forest Change Explorer"
+summary: "Compare cloud-free satellite images of two years and map possible tree loss in Thừa Thiên Huế, Vietnam, or any area you draw."
+category: "Earth Observation"
+tags:
+  - geospatial
+  - sentinel-2
+  - forest
+  - change detection
+  - maplibre
+liveUrl: "/demos/forest-change/"
+architecture: "forest-change-explorer"
+status: "active"
+featured: true
+order: 2
+---
+
+Where have trees been lost, and how much? Pick a place in Thừa Thiên Huế, in central Vietnam, or draw your own area,
+and choose two years. The explorer combines the clear pixels of several Sentinel-2 dates into one cloud-free image per
+year, then marks trees whose canopy signal dropped in between. A divider lets you compare the two years side by side.
+
+The result is *possible* tree loss: harvested plantations look the same as cleared forest, and land that was cleared
+and has regrown does not show. The change map can be exported as a GeoTIFF for use in GIS software.
+
+The idea follows from research on [forest dynamics in Huế from 1988 to 2022](/papers/erl-2025), which used a far
+longer Landsat record and a different method.

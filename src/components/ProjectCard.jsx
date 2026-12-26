@@ -8,6 +8,7 @@ export default function ProjectCard({ project }) {
     tags = [],
     repo,
     liveUrl,
+    architecture,
     apiKey,
     status = 'active'
   } = project;
@@ -58,7 +59,12 @@ export default function ProjectCard({ project }) {
       >
         {liveUrl && (
           <a href={liveUrl} target="_blank" rel="noreferrer" style={{ color: 'var(--accent)' }}>
-            Live demo →
+            Check it out →
+          </a>
+        )}
+        {architecture && (
+          <a href={`/architecture/${architecture.id}/`} style={{ color: 'var(--primary)' }}>
+            Architecture →
           </a>
         )}
         {repo && (
@@ -81,6 +87,7 @@ ProjectCard.propTypes = {
     tags: PropTypes.arrayOf(PropTypes.string),
     repo: PropTypes.string,
     liveUrl: PropTypes.string,
+    architecture: PropTypes.shape({ id: PropTypes.string.isRequired }),
     apiKey: PropTypes.string,
     status: PropTypes.oneOf(['active', 'incubating', 'archived'])
   }).isRequired

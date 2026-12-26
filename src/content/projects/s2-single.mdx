@@ -1,17 +1,24 @@
 ---
-title: "Sentinel-2 Single Scene Explorer"
-summary: "Inspect the cleanest Sentinel-2 scene over your AOI, flip between true color and NDVI visualizations, and export time series data."
+title: "Sentinel-2 Explorer"
+summary: "Draw an area, step through six clear Sentinel-2 dates, and compare true colour with five spectral indices, all processed in your browser."
 category: "Earth Observation"
 tags:
   - geospatial
   - sentinel-2
-  - leaflet
-  - chartjs
-liveUrl: "/demos/demo_s2_single.html"
+  - maplibre
+  - deck.gl
+  - cloud-optimized geotiff
+liveUrl: "/demos/s2-explorer/"
+architecture: "sentinel-2-explorer"
 status: "active"
 featured: true
+order: 1
 ---
 
-Ideal when you need to drill into one acquisition, this viewer surfaces the best single scene,
-overlays NDVI thresholds, and charts vegetation trends. Draw an AOI, toggle the visualization, export
-the geometry, and download NDVI values for further modeling.
+Draw an area of interest and the explorer checks six months of Sentinel-2 images for cloud and shadow over that
+area, not just the whole scene. It then offers up to six clear dates to step through in true colour, NDVI, NDRE,
+NDMI, NDWI or BSI, and charts the chosen index over every usable date.
+
+There is no processing server. The browser reads the needed parts of each Cloud-Optimized GeoTIFF from Microsoft
+Planetary Computer, renders them on the GPU and calculates the statistics itself. The area can be exported as
+GeoJSON and the time series as CSV.

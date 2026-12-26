@@ -1,0 +1,467 @@
+@import 'maplibre-gl/dist/maplibre-gl.css';
+
+:root {
+  color-scheme: dark;
+  --plane: #101816;
+  --surface: #15201c;
+  --control: #22342b;
+  --control-active: #315341;
+  --line: #293630;
+  --line-strong: #466052;
+  --ink: #f4f7f5;
+  --ink-muted: #aebcb4;
+  --accent: #7fc6a1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  color: var(--ink);
+  background: var(--plane);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+p,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 0.95rem;
+}
+
+a {
+  color: var(--accent);
+}
+
+button {
+  min-height: 2.5rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.45rem;
+  color: var(--ink);
+  background: var(--control);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:hover:not(:disabled),
+button[aria-pressed='true'],
+button[aria-checked='true'] {
+  border-color: var(--accent);
+  background: var(--control-active);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid #a4e6bf;
+  outline-offset: 2px;
+}
+
+.explorer {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 22rem;
+  height: 100%;
+}
+
+.explorer[data-stage='start'] .when-ready,
+.explorer[data-stage='ready'] .when-start {
+  display: none;
+}
+
+.toolbar {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.title-block {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1rem;
+}
+
+.actions,
+.exports {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.stage {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.view-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+}
+
+.view-bar p {
+  color: var(--ink-muted);
+}
+
+.views {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.views button {
+  white-space: nowrap;
+}
+
+.map-shell {
+  position: relative;
+  min-height: 0;
+}
+
+#map {
+  position: absolute;
+  inset: 0;
+  background: #e8eceb;
+}
+
+.deck-canvas {
+  pointer-events: none;
+}
+
+.maplibregl-map button {
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+}
+
+.maplibregl-ctrl-attrib {
+  color: #222;
+}
+
+.overlay {
+  position: absolute;
+  z-index: 2;
+  max-width: calc(100% - 5rem);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.5rem;
+  background: rgb(16 24 22 / 92%);
+}
+
+.status {
+  top: 0.75rem;
+  left: 0.75rem;
+}
+
+.status.busy::before {
+  content: '';
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.5rem;
+  border: 2px solid var(--line-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.error {
+  top: 3.75rem;
+  left: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-color: #a94e4e;
+  color: #ffd8d8;
+}
+
+.error button {
+  flex: none;
+}
+
+.legend {
+  bottom: 0.75rem;
+  left: 0.75rem;
+  width: 19rem;
+}
+
+.legend-bar {
+  height: 0.7rem;
+  margin: 0.3rem 0;
+  border-radius: 0.2rem;
+}
+
+.legend-ends {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+}
+
+.filmstrip {
+  min-width: 0;
+  padding: 0.6rem 1rem 0.8rem;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.strip-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.8rem;
+  margin-bottom: 0.45rem;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+}
+
+.strip-heading h2 {
+  color: var(--ink);
+}
+
+.key-hint {
+  margin-left: auto;
+}
+
+.frames {
+  position: relative;
+  display: flex;
+  gap: 0.5rem;
+  padding: 3px;
+  overflow-x: auto;
+}
+
+.frame {
+  display: grid;
+  flex: 1 0 6.5rem;
+  max-width: 11rem;
+  justify-items: center;
+  padding: 0.4rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.frame canvas {
+  width: 100%;
+  height: 5rem;
+  margin-bottom: 0.3rem;
+  object-fit: contain;
+}
+
+.frame.no-preview canvas {
+  visibility: hidden;
+}
+
+.frame span {
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+.frame[aria-checked='true'] {
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.panel {
+  min-height: 0;
+  overflow-y: auto;
+  border-left: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.panel section {
+  display: grid;
+  gap: 0.7rem;
+  padding: 1rem;
+}
+
+.panel section + section {
+  border-top: 1px solid var(--line);
+}
+
+.fine,
+figcaption {
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+}
+
+.chart-box {
+  position: relative;
+  height: 13rem;
+}
+
+#series-figure.loading .chart-box {
+  opacity: 0.4;
+}
+
+figcaption {
+  margin-top: 0.4rem;
+}
+
+summary {
+  cursor: pointer;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.3rem 0.35rem;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.3rem 0.75rem;
+  font-size: 0.82rem;
+}
+
+dt {
+  color: var(--ink-muted);
+}
+
+dd {
+  text-align: right;
+}
+
+.scene-id {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) {
+  .view-bar p {
+    display: none;
+  }
+}
+
+/* Phones and small tablets: one scrolling column, with room beside the map to scroll past it. */
+@media (max-width: 800px) {
+  .explorer {
+    display: block;
+    height: auto;
+  }
+
+  .toolbar {
+    padding: 0.6rem 0.75rem;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .actions button {
+    flex: 1 1 auto;
+    padding-inline: 0.4rem;
+    font-size: 0.8rem;
+  }
+
+  .stage {
+    display: block;
+  }
+
+  .view-bar {
+    padding: 0.5rem 0.75rem;
+    overflow-x: auto;
+  }
+
+  .map-shell {
+    height: 52vh;
+    height: 52svh;
+    min-height: 18rem;
+  }
+
+  .legend {
+    width: min(17rem, calc(100% - 4rem));
+  }
+
+  .filmstrip {
+    padding-inline: 0.75rem;
+  }
+
+  .frame {
+    flex-basis: 6rem;
+  }
+
+  .key-hint {
+    display: none;
+  }
+
+  .panel {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .exports button {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status.busy::before {
+    animation-duration: 4s;
+  }
+}

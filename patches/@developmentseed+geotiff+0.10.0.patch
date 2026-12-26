@@ -1,0 +1,35 @@
+diff --git a/node_modules/@developmentseed/geotiff/dist/decode.js b/node_modules/@developmentseed/geotiff/dist/decode.js
+index e875c55..7e69698 100644
+--- a/node_modules/@developmentseed/geotiff/dist/decode.js
++++ b/node_modules/@developmentseed/geotiff/dist/decode.js
+@@ -111,6 +111,21 @@ export function unpackBitPacked(buffer, pixelCount) {
+     }
+     return out;
+ }
++function unpackFifteenBitPacked(buffer, sampleCount) {
++    const packed = new Uint8Array(buffer);
++    const out = new Uint16Array(sampleCount);
++    for (let i = 0; i < sampleCount; i++) {
++        const bitOffset = i * 15;
++        const byteOffset = bitOffset >> 3;
++        const shift = bitOffset & 7;
++        const word =
++            ((packed[byteOffset] ?? 0) << 16) |
++            ((packed[byteOffset + 1] ?? 0) << 8) |
++            (packed[byteOffset + 2] ?? 0);
++        out[i] = (word >>> (9 - shift)) & 0x7fff;
++    }
++    return out;
++}
+ /**
+  * Convert a raw ArrayBuffer of pixel data into a typed array based on the
+  * sample format and bits per sample. This is used for codecs that return raw
+@@ -125,6 +140,8 @@ function toTypedArray(buffer, metadata) {
+                     return unpackBitPacked(buffer, metadata.width * metadata.height * metadata.samplesPerPixel);
+                 case 8:
+                     return new Uint8Array(buffer);
++                case 15:
++                    return unpackFifteenBitPacked(buffer, metadata.width * metadata.height * metadata.samplesPerPixel);
+                 case 16:
+                     return new Uint16Array(buffer);
+                 case 32:

@@ -1,0 +1,193 @@
+.settings {
+  flex-wrap: wrap;
+  gap: 0.5rem 0.9rem;
+}
+
+select {
+  min-height: 2.5rem;
+  max-width: 100%;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.45rem;
+  color: var(--ink);
+  background: var(--control);
+  font: inherit;
+}
+
+input {
+  accent-color: var(--accent);
+}
+
+/* The second year covers the first one, right of the divider. */
+.after-clip,
+.swipe {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* The divider's handle reaches past both edges. */
+.swipe {
+  overflow: hidden;
+}
+
+.after-clip {
+  clip-path: inset(0 0 0 var(--divider));
+}
+
+#after-map {
+  position: absolute;
+  inset: 0;
+}
+
+/* Keep the zoom buttons and credits of the lower map within reach. */
+#map .maplibregl-control-container {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.swipe::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: var(--divider);
+  width: 2px;
+  margin-left: -1px;
+  background: #fff;
+  box-shadow: 0 0 4px rgb(0 0 0 / 60%);
+}
+
+.year-tag {
+  position: absolute;
+  top: 50%;
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.35rem;
+  background: rgb(16 24 22 / 88%);
+  font-weight: 700;
+  transform: translateY(1.6rem);
+}
+
+#before-tag {
+  right: calc(100% - var(--divider) + 0.5rem);
+}
+
+#after-tag {
+  left: calc(var(--divider) + 0.5rem);
+}
+
+/* Only the handle takes the pointer, so the map underneath can still be dragged. */
+#swipe {
+  position: absolute;
+  top: 50%;
+  left: -1.25rem;
+  width: calc(100% + 2.5rem);
+  height: 2.5rem;
+  margin: -1.25rem 0 0;
+  appearance: none;
+  background: none;
+  pointer-events: none;
+}
+
+#swipe::-webkit-slider-runnable-track {
+  background: none;
+}
+
+#swipe::-moz-range-track {
+  background: none;
+}
+
+#swipe::-webkit-slider-thumb {
+  width: 2.5rem;
+  height: 2.5rem;
+  appearance: none;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: rgb(16 24 22 / 85%)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E")
+    center / 1.3rem no-repeat;
+  cursor: ew-resize;
+  pointer-events: auto;
+}
+
+#swipe::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: rgb(16 24 22 / 85%)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E")
+    center / 1.3rem no-repeat;
+  cursor: ew-resize;
+  pointer-events: auto;
+}
+
+#swipe:focus-visible {
+  outline: none;
+}
+
+#swipe:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid #a4e6bf;
+}
+
+#swipe:focus-visible::-moz-range-thumb {
+  outline: 3px solid #a4e6bf;
+}
+
+.presets {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.presets button {
+  display: grid;
+  text-align: left;
+}
+
+.presets span {
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.big-number {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.check input {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.slider {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.slider input {
+  width: 100%;
+}
+
+.panel ul {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+@media (max-width: 800px) {
+  .settings {
+    overflow: visible;
+  }
+}

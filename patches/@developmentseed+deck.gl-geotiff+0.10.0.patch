@@ -1,0 +1,18 @@
+diff --git a/node_modules/@developmentseed/deck.gl-geotiff/dist/geotiff/texture.js b/node_modules/@developmentseed/deck.gl-geotiff/dist/geotiff/texture.js
+index ed2c835..31cfde1 100644
+--- a/node_modules/@developmentseed/deck.gl-geotiff/dist/geotiff/texture.js
++++ b/node_modules/@developmentseed/deck.gl-geotiff/dist/geotiff/texture.js
+@@ -43,10 +43,10 @@ function verifyIdenticalBitsPerSample(bitsPerSample) {
+             throw new Error(`Unsupported varying BitsPerSample ${bitsPerSample}. All samples must have the same bit width.`);
+         }
+     }
+-    if (first !== 8 && first !== 16 && first !== 32) {
+-        throw new Error(`Unsupported BitsPerSample ${first}. Only 8, 16, or 32 are supported.`);
++    if (first !== 8 && first !== 15 && first !== 16 && first !== 32) {
++        throw new Error(`Unsupported BitsPerSample ${first}. Only 8, 15, 16, or 32 are supported.`);
+     }
+-    return first;
++    return first === 15 ? 16 : first;
+ }
+ /**
+  * Map the geotiff tag SampleFormat to known kinds of scalars
