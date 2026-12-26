@@ -8,6 +8,10 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+**Fixed**
+
+- Linking a blog post to a project no longer breaks the build. The project page lists its published posts and leaves out drafts.
+
 ## #25 · 2026-12-26 · Astro 7
 
 **Changed**
