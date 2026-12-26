@@ -18,7 +18,9 @@ This is a personal website: Astro 5, React 18 islands, MDX content and TypeScrip
 
 ## Before you call a change done
 
-- For code, content or configuration changes, run `npm run lint` and `npm run build`. CI runs both.
+- For code, content or configuration changes, run `npm run lint`, `npm run typecheck`,
+  `npm run build` and then `npm test`. CI runs all four.
+- When a demo gains or changes a feature, update its test in `tests/`. Tests must not use the internet.
 - For visual changes, also look at the page with `npm run dev`, on a wide and a narrow screen.
 - Say what you checked and what you did not.
 
