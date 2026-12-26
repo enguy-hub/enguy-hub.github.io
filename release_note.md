@@ -8,6 +8,21 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #23 · 2026-12-26 · Paper summaries and Machine Learning category
+
+**Added**
+
+- A short summary for each of the five papers, shown on the Research page and in search results and link previews.
+- A "Machine Learning" category on the Research page, with the two camera trap papers that were under Ecology.
+
+**Fixed**
+
+- Missing spaces between words in the abstract of the legend harmonization paper.
+
+**Removed**
+
+- Empty "Key contributions" lists on the paper pages.
+
 ## #22 · 2026-12-26 · Browser tests and stronger CI
 
 **Added**
