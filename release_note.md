@@ -8,6 +8,8 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #19 · 2026-12-26 · Site cleanup
+
 **Changed**
 
 - Links to the Blogs page are hidden until a post is published.
