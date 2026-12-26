@@ -8,6 +8,8 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #23 · 2026-12-26 · Paper summaries and Machine Learning category
+
 **Added**
 
 - A short summary for each of the five papers, shown on the Research page and in search results and link previews.
