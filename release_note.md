@@ -8,6 +8,8 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #21 · 2026-12-26 · Link previews, sitemap and 404 page
+
 **Added**
 
 - Shared links show a title, description and preview image.
