@@ -8,6 +8,8 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #18 · 2026-12-26 · Factory 56 in Astro, release notes and agent rules
+
 **Added**
 
 - `release_note.md` (this file), and `AGENTS.md` with the rules for coding agents. `CLAUDE.md` points to the same rules.
