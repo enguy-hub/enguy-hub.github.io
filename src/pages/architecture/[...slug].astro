@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('architecture');
+  return docs.map((doc) => ({
+    params: { slug: doc.id === 'readme' ? undefined : doc.id },
+    props: { doc }
+  }));
+}
+
+const { doc } = Astro.props;
+const { Content, headings } = await render(doc);
+const isOverview = doc.id === 'readme';
+const heading = headings.find(({ depth }) => depth === 1)?.text ?? 'Project architecture';
+---
+
+<BaseLayout
+  title={isOverview ? `${heading} – HiEN` : `${heading} – Architecture`}
+  description={isOverview ? 'How each demo on this site is built.' : `How the ${heading} is built, with diagrams.`}
+>
+  <article class="surface architecture">
+    <nav aria-label="Breadcrumb">
+      <a href="/projects">Projects</a>
+      {!isOverview && <a href="/architecture/">All architecture pages</a>}
+    </nav>
+    <Content />
+  </article>
+</BaseLayout>
+
+<script>
+  const blocks = document.querySelectorAll<HTMLElement>('pre > code.language-mermaid');
+  if (blocks.length) void drawDiagrams([...blocks]);
+
+  async function drawDiagrams(codes: HTMLElement[]) {
+    const { default: mermaid } = await import('mermaid');
+    // Labels are measured while drawing, so the font has to be ready.
+    await document.fonts.load('16px Inter').catch(() => {});
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'base',
+      themeVariables: {
+        darkMode: true,
+        fontFamily: 'Inter, system-ui, sans-serif',
+        background: '#14201e',
+        primaryColor: '#20382f',
+        primaryTextColor: '#f0f5f3',
+        primaryBorderColor: '#7fb98d',
+        lineColor: '#a9bdb3',
+        textColor: '#f0f5f3',
+        clusterBkg: '#192824',
+        clusterBorder: '#43594f',
+        edgeLabelBackground: '#14201e',
+        noteBkgColor: '#3b3226',
+        noteTextColor: '#f0f5f3',
+        noteBorderColor: '#d6a46f'
+      }
+    });
+    for (const [index, code] of codes.entries()) {
+      try {
+        const { svg } = await mermaid.render(`diagram-${index}`, code.textContent ?? '');
+        const figure = document.createElement('div');
+        figure.className = 'diagram';
+        figure.innerHTML = svg;
+        const drawing = figure.querySelector('svg');
+        // Small screens scroll wide diagrams instead of shrinking the text too far.
+        if (drawing) drawing.style.minWidth = `${Math.min(drawing.viewBox.baseVal.width, 680)}px`;
+        code.parentElement?.replaceWith(figure);
+        if (figure.scrollWidth > figure.clientWidth) {
+          figure.tabIndex = 0;
+          figure.setAttribute('role', 'region');
+          figure.setAttribute('aria-label', 'Diagram, scrolls sideways');
+        }
+      } catch (error) {
+        // The diagram's text stays visible.
+        console.warn('Diagram not drawn:', error);
+      }
+    }
+  }
+</script>
+
+<style is:global>
+  .architecture {
+    color: var(--fg-muted);
+    min-width: 0;
+  }
+
+  .architecture nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .architecture h1 {
+    font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+  }
+
+  .architecture h2 {
+    margin-top: 3rem;
+  }
+
+  .architecture h3 {
+    margin-top: 2rem;
+  }
+
+  .architecture > :is(p, ul, ol) {
+    max-width: 75ch;
+  }
+
+  .architecture li {
+    margin-bottom: 0.45rem;
+  }
+
+  .architecture :is(p, li, td) a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .architecture strong {
+    color: var(--fg);
+  }
+
+  .architecture code {
+    overflow-wrap: break-word;
+    color: var(--fg);
+  }
+
+  .architecture table {
+    width: 100%;
+    margin: 1.5rem 0;
+    border-collapse: collapse;
+  }
+
+  .architecture :is(th, td) {
+    padding: 0.6rem 0.8rem 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .architecture th {
+    color: var(--fg);
+  }
+
+  .architecture pre {
+    overflow-x: auto;
+  }
+
+  .diagram {
+    margin: 1.5rem 0 2rem;
+    padding: 1.25rem;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: #14201e;
+  }
+
+  .diagram svg {
+    display: block;
+    margin: 0 auto;
+  }
+</style>

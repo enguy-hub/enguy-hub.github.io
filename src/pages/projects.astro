@@ -3,7 +3,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import ProjectGrid from "../components/ProjectGrid.jsx";
 
-const projects = await getCollection("projects");
+const projects = (await getCollection("projects")).sort(
+  (a, b) =>
+    (a.data.order ?? Number.MAX_SAFE_INTEGER) -
+    (b.data.order ?? Number.MAX_SAFE_INTEGER),
+);
 const categorizedProjects = Object.entries(
   projects.reduce((acc, project) => {
     const category =

@@ -1,0 +1,122 @@
+---
+import '../../styles/s2-explorer.css';
+import '../../styles/forest-change.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Compare cloud-free Sentinel-2 images of two years and map possible tree loss in Thừa Thiên Huế, Vietnam, or anywhere else, in the browser."
+    />
+    <title>Forest Change Explorer</title>
+  </head>
+  <body>
+    <main id="explorer" class="explorer" data-stage="start">
+      <header class="toolbar">
+        <div class="title-block">
+          <a class="back" href="/projects">← Projects</a>
+          <h1>Forest Change Explorer</h1>
+        </div>
+        <div class="actions" role="group" aria-label="Area of interest">
+          <button id="draw-rectangle" type="button" aria-pressed="false" disabled>Draw rectangle</button>
+          <button id="draw-polygon" type="button" aria-pressed="false" disabled>Draw polygon</button>
+          <button id="clear-aoi" type="button" disabled>Clear area</button>
+        </div>
+      </header>
+
+      <div class="stage">
+        <div class="view-bar settings">
+          <label>From <select id="before"></select></label>
+          <label>to <select id="after"></select></label>
+          <label>Season <select id="season"></select></label>
+          <button id="run" type="button" disabled>Compare</button>
+        </div>
+
+        <section class="map-shell" aria-label="Map">
+          <div id="map"></div>
+          <div class="after-clip when-ready"><div id="after-map"></div></div>
+          <div class="swipe when-ready">
+            <span id="before-tag" class="year-tag"></span>
+            <span id="after-tag" class="year-tag"></span>
+            <input id="swipe" type="range" min="0" max="100" value="50" aria-label="Divider between the two years" />
+          </div>
+          <div id="error" class="overlay error" role="alert" hidden>
+            <span id="error-text"></span>
+            <button id="retry" type="button" hidden>Try again</button>
+          </div>
+          <div id="status" class="overlay status busy" role="status">Loading the map…</div>
+          <div id="legend" class="overlay legend when-ready">
+            <strong>Possible tree loss</strong>
+            <div id="legend-bar" class="legend-bar" aria-hidden="true"></div>
+            <div class="legend-ends"><span id="legend-low"></span><span id="legend-high"></span></div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="panel" aria-label="Details">
+        <section class="when-ready">
+          <h2 id="loss-title">Possible tree loss</h2>
+          <div aria-live="polite">
+            <p id="loss-area" class="big-number"></p>
+            <p id="loss-share"></p>
+          </div>
+          <p id="coarse-note" class="fine" hidden>
+            These pixels are larger than many clearings, so treat the area as a rough guide. Smaller areas give better
+            figures.
+          </p>
+          <label class="check"><input id="highlight" type="checkbox" checked /> Highlight on the map</label>
+          <label class="slider">
+            <span>Smallest drop to count: <output id="threshold-value" for="threshold"></output></span>
+            <input id="threshold" type="range" min="0.1" max="0.6" step="0.05" value="0.25" />
+            <span class="fine">Lower finds more, including false alarms. Higher keeps only clear-cut changes.</span>
+          </label>
+          <div class="exports">
+            <button id="export-map" type="button">Export change (GeoTIFF)</button>
+            <button id="export-aoi" type="button">Export area (GeoJSON)</button>
+          </div>
+        </section>
+
+        <section class="intro">
+          <h2>Places in Thừa Thiên Huế</h2>
+          <div id="presets" class="presets"></div>
+          <p class="fine">
+            Or draw an area up to 400 km², anywhere. A comparison downloads roughly 50 to 150 MB of imagery, so Wi-Fi is
+            best.
+          </p>
+        </section>
+
+        <section>
+          <h2>Reading the map</h2>
+          <p>
+            Each side combines the clear pixels from several dates into one cloud-free image. The colours mark trees
+            whose NBR, an index of healthy canopy, fell between the two years.
+          </p>
+          <ul>
+            <li><strong>Loss is not always deforestation.</strong> Harvested plantations look the same.</li>
+            <li><strong>Only the net change shows.</strong> Land cleared and regrown in between does not appear.</li>
+            <li>
+              <strong>The hectares are estimates.</strong> They can shift by a quarter depending on which dates were clear.
+            </li>
+            <li><strong>Patches under 0.5 ha are left out</strong>, as most are noise.</li>
+          </ul>
+        </section>
+
+        <section class="when-ready">
+          <h2>Data used</h2>
+          <dl id="details"></dl>
+          <p class="fine">
+            Contains modified Copernicus Sentinel data and ESA WorldCover (CC BY 4.0), via Microsoft Planetary Computer.
+          </p>
+        </section>
+      </aside>
+    </main>
+
+    <script>
+      import '../../lib/forest/app';
+    </script>
+  </body>
+</html>

@@ -1,4 +1,5 @@
 import { defineCollection, reference, z } from 'astro:content';
+import { glob } from 'astro/loaders';
 
 const projects = defineCollection({
   type: 'content',
@@ -20,9 +21,13 @@ const projects = defineCollection({
             value.startsWith('/'),
           { message: 'Must be an absolute or root-relative URL' }
         ),
+      /** Page name in docs/architecture, without `.md`. The build fails if it does not exist. */
+      architecture: reference('architecture').optional(),
       apiKey: z.string().optional(),
       status: z.enum(['active', 'incubating', 'archived']).default('active'),
       featured: z.boolean().default(false),
+      /** Position within its category on the Projects page, lowest first. Projects without one come last. */
+      order: z.number().optional(),
       heroImage: image().optional(),
       relatedPosts: z.array(reference('blogs')).default([])
     })
@@ -60,4 +65,9 @@ const papers = defineCollection({
   })
 });
 
-export const collections = { projects, blogs, papers };
+/** Kept in docs/ so the same files also read well on GitHub. */
+const architecture = defineCollection({
+  loader: glob({ pattern: '*.md', base: './docs/architecture' })
+});
+
+export const collections = { projects, blogs, papers, architecture };

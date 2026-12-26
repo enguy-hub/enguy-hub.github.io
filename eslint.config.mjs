@@ -64,5 +64,13 @@ export default [
       'react/prop-types': 'off'
     }
   },
+  {
+    // TypeScript checks names itself, and type signatures always look like unused arguments here.
+    files: ['**/*.ts'],
+    rules: {
+      'no-undef': 'off',
+      'no-unused-vars': ['error', { args: 'none' }]
+    }
+  },
   ...astroConfigs
 ];

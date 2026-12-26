@@ -76,14 +76,18 @@ src/
 ├─ layouts/           # Base layout wiring header/footer + global styles
 ├─ pages/             # Astro routes for Home, Projects, Blogs, Research, Events
 └─ styles/            # Global styles
+docs/
+└─ architecture/      # How each demo is built, with diagrams
 public/
 ├─ config.json        # Mapping of project keys to API base URLs
 └─ og/                # Reserved for social share assets
 ```
 
+See [docs/architecture](docs/architecture/README.md) for diagrams and design notes on each demo. The site publishes the same files under `/architecture/`.
+
 ## Writing Content
 
-- **Projects**: add `src/content/projects/your-project.mdx`. Frontmatter enforces `title`, `summary`, `category`, `tags`, `status`, and optional `apiKey`.
+- **Projects**: add `src/content/projects/your-project.mdx`. Frontmatter enforces `title`, `summary`, `category`, `tags`, `status`, and optional `liveUrl`, `architecture`, `apiKey` and `order` (position within its category, lowest first).
 - **Blogs**: drop MDX files in `src/content/blogs`. Use `category` for grouping and `publishedAt` for sorting. Set `draft: true` to keep a post hidden.
 - **Papers**: add MDX entries in `src/content/papers`. Provide `title`, `summary`, `category`, `venue`, `publishedAt`, and optional `link`. Use drafts for WIP.
 - **Assets**: static files placed in `public/` are copied as-is and available under the same path at runtime.
