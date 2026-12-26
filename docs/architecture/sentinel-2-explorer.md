@@ -97,8 +97,8 @@ flowchart TB
   analysis --> geo["geo.ts<br/>area to pixel grid"]
 ```
 
-This shows the main links; `explorer.ts` also calls `stac.ts`, `raster.ts` and `geo.ts` directly. `map.ts` (basemap and
-drawing) and `messages.ts` (status and errors) are shared with the [Forest Change Explorer](forest-change-explorer.md),
+This shows the main links; `explorer.ts` also calls `stac.ts`, `raster.ts` and `geo.ts` directly. `map.ts` (basemap),
+`drawing.ts` (area drawing) and `messages.ts` (status and errors) are shared with the [Forest Change Explorer](forest-change-explorer.md),
 as are `stac.ts`, `raster.ts` and `geo.ts`.
 
 | To change | Open |

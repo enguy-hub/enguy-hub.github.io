@@ -16,7 +16,7 @@ All of them are static: GitHub Pages only serves files, and no server of ours ru
 flowchart LR
   subgraph repo["This repository"]
     cards["Project cards<br/>src/content/projects"]
-    f56["Factory 56<br/>public/demos"]
+    f56["Factory 56<br/>src/pages/demos + src/lib/solar"]
     s2["Sentinel-2 Explorer<br/>src/pages/demos + src/lib/s2"]
     forest["Forest Change Explorer<br/>src/pages/demos + src/lib/forest"]
   end
@@ -25,7 +25,7 @@ flowchart LR
   visitor["Visitor's browser"]
 
   cards --> build
-  f56 -->|copied as is| build
+  f56 -->|bundled| build
   s2 -->|bundled| build
   forest -->|bundled| build
   build -->|push to main| pages --> visitor
@@ -33,7 +33,7 @@ flowchart LR
 
 They differ in when the heavy work happens. Factory 56 does it once, before publishing, because its inputs are fixed.
 The two satellite tools do it on every visit, because the visitor chooses the area. They share the code in `src/lib/s2` for
-searching images, opening them and drawing on the map.
+searching images, opening them and drawing on the map. Factory 56 uses the same base map code.
 
 ## Adding a project
 
