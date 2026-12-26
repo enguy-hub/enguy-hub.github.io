@@ -35,8 +35,8 @@ Astro-powered personal hub that showcases projects, research, and writings. The 
 
 ### Prerequisites
 
-- Node.js 18+ (Astro recommends Active LTS).
-- npm 9+ (bundled with Node 18).
+- Node.js 24, the version CI uses (22.19 is the minimum).
+- npm, which comes with Node.js.
 
 ### Installation
 
