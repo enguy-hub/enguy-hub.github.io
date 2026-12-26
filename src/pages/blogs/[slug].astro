@@ -1,10 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
+import { getPublishedPosts } from '../../utils/blogPosts';
 import { formatDate } from '../../utils/formatDate';
 
 export async function getStaticPaths() {
-  const posts = (await getCollection('blogs')).filter((entry) => !entry.data.draft);
+  const posts = await getPublishedPosts();
   return posts.map((post) => ({
     params: { slug: post.slug },
     props: { post }

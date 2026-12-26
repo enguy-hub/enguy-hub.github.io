@@ -6,7 +6,9 @@ const links = [
   { href: '/research', label: 'Research' }
 ];
 
-export default function Header({ title = 'HiEN' }) {
+export default function Header({ title = 'HiEN', showBlogs = true }) {
+  const visibleLinks = links.filter((link) => showBlogs || link.href !== '/blogs');
+
   return (
     <header className="site-header">
       <a href="/" className="site-brand">
@@ -14,7 +16,7 @@ export default function Header({ title = 'HiEN' }) {
         <span className="site-title">{title}</span>
       </a>
       <nav className="site-nav">
-        {links.map((link) => (
+        {visibleLinks.map((link) => (
           <a key={link.href} href={link.href}>
             {link.label}
           </a>
@@ -25,5 +27,6 @@ export default function Header({ title = 'HiEN' }) {
 }
 
 Header.propTypes = {
-  title: PropTypes.string
+  title: PropTypes.string,
+  showBlogs: PropTypes.bool
 };
