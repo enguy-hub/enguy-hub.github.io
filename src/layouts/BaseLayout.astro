@@ -2,14 +2,19 @@
 import '../styles/global.css';
 import Footer from '../components/Footer.jsx';
 import Header from '../components/Header.jsx';
+import PageMeta from '../components/PageMeta.astro';
 import { getPublishedPosts } from '../utils/blogPosts';
 
 const {
   title = 'HiEN',
-  description = 'Personal site and playground for projects, blogs, and integrations.',
+  description,
   ogImage,
+  noindex = false,
   bodyClass = 'theme-geospatial'
 } = Astro.props;
+
+const defaultDescription =
+  'Independent software and data engineer building open-source tools for environmental, climate, earth observation and ecological data.';
 
 const showBlogs = (await getPublishedPosts()).length > 0;
 ---
@@ -19,9 +24,7 @@ const showBlogs = (await getPublishedPosts()).length > 0;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    {ogImage && <meta property="og:image" content={ogImage} />}
+    <PageMeta title={title} description={description || defaultDescription} image={ogImage} noindex={noindex} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

@@ -1,0 +1,27 @@
+---
+/** Title, description and link preview tags. Every page's <head> includes this. */
+interface Props {
+  title: string;
+  description: string;
+  /** Path of the preview image, ideally 1200 × 630 pixels. */
+  image?: string;
+  /** Keep the page out of search results. */
+  noindex?: boolean;
+}
+
+const { title, description, image = '/og/default.jpg', noindex = false } = Astro.props;
+const pageUrl = new URL(Astro.url.pathname, Astro.site);
+const imageUrl = new URL(image, Astro.site);
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={pageUrl} />}
+<link rel="sitemap" href="/sitemap-index.xml" />
+<meta property="og:site_name" content="HiEN" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={pageUrl} />
+<meta property="og:image" content={imageUrl} />
+<meta name="twitter:card" content="summary_large_image" />

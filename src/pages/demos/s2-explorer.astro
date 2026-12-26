@@ -1,4 +1,5 @@
 ---
+import PageMeta from '../../components/PageMeta.astro';
 import '../../styles/s2-explorer.css';
 ---
 
@@ -7,11 +8,10 @@ import '../../styles/s2-explorer.css';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Draw an area and compare six clear Sentinel-2 dates in true colour and five spectral indices, processed entirely in the browser."
+    <PageMeta
+      title="Sentinel-2 Explorer"
+      description="Draw an area and compare six clear Sentinel-2 dates in true colour and five spectral indices, processed entirely in the browser."
     />
-    <title>Sentinel-2 Explorer</title>
   </head>
   <body>
     <main id="explorer" class="explorer" data-stage="start">

@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
+import sitemap from '@astrojs/sitemap';
 import rehypeExternalLinks from 'rehype-external-links';
 
 // These packages ship source maps that point to files they leave out, so the dev server warns about every module.
@@ -46,7 +47,7 @@ export default defineConfig({
   redirects: {
     '/projects/s2-mosaic': '/projects/forest-change'
   },
-  integrations: [react(), mdx()],
+  integrations: [react(), mdx(), sitemap()],
   vite: {
     plugins: [dropBrokenSourcemaps],
     optimizeDeps: {

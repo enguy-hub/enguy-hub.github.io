@@ -21,6 +21,7 @@ Astro-powered personal hub that showcases projects, research, and writings. The 
 - Content-first Astro site with MDX collections for projects, blog posts, and papers.
 - React islands (header, footer, integration badges, project grid) hydrate only where interactivity is needed.
 - Built-in linting for Astro, React/JSX, and MDX to keep the UI accessible and consistent.
+- Link previews on every page, through `src/components/PageMeta.astro`, and a sitemap generated on each build.
 - Automated build & deploy to GitHub Pages via CI workflows.
 
 ## Tech Stack
@@ -78,7 +79,8 @@ src/
 docs/
 └─ architecture/      # How each demo is built, with diagrams
 public/
-└─ og/                # Reserved for social share assets
+├─ og/                # Preview image for shared links
+└─ robots.txt         # Points search engines to the sitemap
 ```
 
 See [docs/architecture](docs/architecture/README.md) for diagrams and design notes on each demo. The site publishes the same files under `/architecture/`.

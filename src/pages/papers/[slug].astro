@@ -13,9 +13,11 @@ export async function getStaticPaths() {
 
 const { paper } = Astro.props;
 const { Content } = await paper.render();
+const { title, summary, venue } = paper.data;
+const description = summary || (venue ? `Research paper published in ${venue}.` : undefined);
 ---
 
-<BaseLayout title={`${paper.data.title} – Research`} description={paper.data.summary}>
+<BaseLayout title={`${title} – Research`} description={description}>
   <article class="surface surface--glow prose" style="font-size:1.05rem;">
     <div class="eyebrow">Research</div>
     <h1>{paper.data.title}</h1>

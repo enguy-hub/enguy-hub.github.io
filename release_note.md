@@ -8,6 +8,15 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+**Added**
+
+- Shared links show a title, description and preview image.
+- A sitemap, a `robots.txt` file and a "Page not found" page.
+
+**Changed**
+
+- Pages without their own summary have a useful description for search engines. Paper pages name where the paper was published.
+
 ## #20 · 2026-12-26 · Dependency updates
 
 **Changed**
