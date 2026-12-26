@@ -8,6 +8,12 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #24 · 2026-12-26 · Image classification paper fixes
+
+**Fixed**
+
+- The wildlife image classification paper shows its key points as a list, and its tag reads "artificial-intelligence".
+
 ## #23 · 2026-12-26 · Paper summaries and Machine Learning category
 
 **Added**
