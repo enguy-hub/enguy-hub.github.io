@@ -8,6 +8,19 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #20 · 2026-12-26 · Dependency updates
+
+**Changed**
+
+- Updated Astro to 5.18, its React integration to version 4, and the build and lint tools. The site looks and works the
+  same.
+- CI and deployment use Node.js 24 instead of 20, which is no longer supported.
+
+**Fixed**
+
+- Known security issues in dependencies, down from 50 to 19 in `npm audit`. The rest need major upgrades or have no fix
+  yet.
+
 ## #19 · 2026-12-26 · Site cleanup
 
 **Changed**
