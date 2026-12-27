@@ -8,6 +8,18 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+**Changed**
+
+- The greeting and the text about the work on the home page are now one block, split by a slanted seam like the project
+  slices below it. The text is shorter. The description for search engines and the preview
+  image for shared links match it.
+- The publications on the home page sit closer together.
+- The Projects page is as wide as the Research page, with larger pictures.
+
+**Removed**
+
+- The large name in the footer.
+
 ## #29 · 2026-12-27 · Website redesign
 
 **Added**
