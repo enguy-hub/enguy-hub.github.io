@@ -1,12 +1,12 @@
 import PropTypes from 'prop-types';
 
 const links = [
-  { href: '/projects', label: 'Projects', also: '/architecture' },
+  { href: '/projects', label: 'Projects', also: ['/architecture', '/demos'] },
   { href: '/blogs', label: 'Blogs' },
-  { href: '/research', label: 'Research', also: '/papers' }
+  { href: '/research', label: 'Research', also: ['/papers'] }
 ];
 
-const isCurrent = ({ href, also }, path) => path.startsWith(href) || Boolean(also && path.startsWith(also));
+const isCurrent = ({ href, also = [] }, path) => [href, ...also].some((start) => path.startsWith(start));
 
 export default function Header({ title = 'HiEN', showBlogs = true, currentPath = '/' }) {
   const visibleLinks = links.filter((link) => showBlogs || link.href !== '/blogs');

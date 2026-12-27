@@ -22,6 +22,7 @@ const { Content } = await render(project);
 <BaseLayout
   title={`${project.data.title} – Project Overview`}
   description={project.data.summary}
+  breadcrumbs={{ parents: [{ href: '/projects', label: 'Projects' }], current: project.data.title }}
 >
   <header class="page-head">
     <h1>{project.data.title}</h1>

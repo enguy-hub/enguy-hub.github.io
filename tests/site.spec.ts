@@ -28,6 +28,15 @@ test('paper pages have citation tags and their own preview image', async ({ requ
   for (const image of images) expect.soft((await request.get(image)).status(), image).toBe(200);
 });
 
+test('every page below the main ones shows the way back', () => {
+  const below = pages.filter(({ file }) => /^(architecture|demos|papers|projects)\/.+/.test(file) && file !== 'projects/index.html');
+  expect(below.length).toBeGreaterThan(0);
+  for (const { file, html } of below) {
+    const section = file.startsWith('papers/') ? 'research' : 'projects';
+    expect.soft(html, file).toMatch(new RegExp(`<main[^]*?<a href="/${section}"[^>]*>[^]*?<h1[ >]`));
+  }
+});
+
 test('links and files within the site exist', async ({ request }) => {
   const usedBy = new Map<string, string>();
   for (const { file, html } of pages) {

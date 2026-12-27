@@ -204,6 +204,62 @@ main {
   padding-block: var(--space-xs);
 }
 
+/* The way back, above the content of pages below the main ones */
+
+.breadcrumbs {
+  margin-bottom: var(--space-xl);
+  font: 500 var(--text-md) / 1.4 var(--font-display);
+}
+
+.breadcrumbs ol {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumbs li {
+  flex: none;
+}
+
+.breadcrumbs li + li::before {
+  content: "/" / "";
+  margin-inline: var(--space-sm);
+  color: var(--color-muted);
+}
+
+.breadcrumbs a {
+  display: inline-block;
+  padding-block: var(--space-xs);
+}
+
+/* A long title is cut here, because the heading below shows it in full. */
+.breadcrumbs li[aria-current] {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding-block: var(--space-xs);
+  overflow: hidden;
+  color: var(--color-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Phones have room for one step back. */
+@media (max-width: 40rem) {
+  .breadcrumbs {
+    margin-bottom: var(--space-md);
+  }
+
+  .breadcrumbs li:not(:nth-last-child(2)) {
+    display: none;
+  }
+
+  .breadcrumbs li + li::before {
+    content: "←" / "";
+    margin-inline: 0 var(--space-xs);
+  }
+}
+
 /* Page heads */
 
 .page-head {

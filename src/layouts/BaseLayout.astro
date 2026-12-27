@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Fonts from '../components/Fonts.astro';
 import Footer from '../components/Footer.jsx';
 import Header from '../components/Header.jsx';
@@ -11,6 +12,8 @@ const {
   description,
   ogImage,
   ogImageAlt,
+  /** Props of Breadcrumbs, for pages below the main ones. */
+  breadcrumbs,
   noindex = false
 } = Astro.props;
 
@@ -40,6 +43,7 @@ const showBlogs = (await getPublishedPosts()).length > 0;
     <a class="skip-link" href="#content">Skip to content</a>
     <Header showBlogs={showBlogs} currentPath={Astro.url.pathname} />
     <main id="content">
+      {breadcrumbs && <Breadcrumbs {...breadcrumbs} />}
       <slot />
     </main>
     <Footer />

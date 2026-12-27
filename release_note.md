@@ -8,6 +8,13 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #36 · 2026-12-27 · Show the way back on every page below the main ones
+
+**Added**
+
+- Project pages, papers, architecture pages and demos show a trail at the top, such as Home / Projects / Forest Change
+  Explorer, to go back. Phones show one link, to the page above.
+
 ## #35 · 2026-12-27 · Serve the fonts from this site
 
 **Changed**
