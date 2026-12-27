@@ -112,6 +112,7 @@
   z-index: 2;
   left: 14px;
   bottom: 14px;
+  max-width: calc(100% - 28px);
   display: grid;
   gap: 7px;
   background: var(--panel);
@@ -1049,6 +1050,7 @@
 
 .solar .layer-switch label {
   display: flex;
+  min-height: 24px;
   align-items: center;
   gap: 7px;
   cursor: pointer;

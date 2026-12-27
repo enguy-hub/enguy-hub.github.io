@@ -8,6 +8,25 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #38 · 2026-12-27 · Check every page for accessibility and phone screens
+
+**Added**
+
+- The tests check every page, and the results of both satellite demos, for accessibility problems and for content
+  that is cut off, on a computer and a phone screen. They use a new development tool, `@axe-core/playwright`.
+
+**Changed**
+
+- The checks on GitHub run in parts side by side, so they stay quick with the new tests. "Lint & Build – Quality
+  Checks" passes only if every part does.
+
+**Fixed**
+
+- In the solar demo, the options to change the map are taller, so they are easier to tap. On phones, the map legend no
+  longer touches the edge of the map.
+- Screen readers get a different name for each diagram that scrolls, for the two map regions in the satellite demos, and
+  for the calculation steps in the solar demo.
+
 ## #37 · 2026-12-27 · More dates and years in the satellite demos, and steadier pages
 
 **Changed**
