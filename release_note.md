@@ -8,6 +8,8 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #32 · 2026-12-27 · Side-by-side Projects page with a question for each project
+
 **Changed**
 
 - The Projects page is shorter and easier to scan. Each project has its picture next to the text, the question it
