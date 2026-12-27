@@ -34,6 +34,8 @@ This is a personal website: Astro 5, React 18 islands, MDX content and TypeScrip
 - Ask before adding a dependency.
 - `patches/` holds fixes for exact package versions. Before upgrading a patched package, check whether its patch is
   still needed.
+- `overrides` in `package.json` replaces packages with known security issues inside Astro, deck.gl and Mermaid. When you
+  upgrade one of these, remove its override if `npm audit` stays clean without it.
 - Do not edit generated files: `dist/`, `.astro/` and
   `public/demos/factory-56-solar-yield/data/demo-data.json`.
 
