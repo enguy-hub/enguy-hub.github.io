@@ -17,6 +17,8 @@ The look of the whole site. Change it on purpose, and in one place: [src/styles/
 - Lists of papers and posts, and each project on the Projects page, sit on the pale sheet (`.sheet`). The home page
   only links to the Research page, from a teal band (`.band-teal`). The teal comes from the logo.
 - On the Research page, the year sits on a teal block next to the journal, and each tag has a thin outline.
+- On the Projects page, each project has its question below the title, a picture next to the text and a solid button to
+  the demo. The Forest Change Explorer comes first, with its picture across the whole panel.
 - The home page opens with one block: the greeting on the paper and the text about the work on teal. The seam between
   them has the slant of the project slices.
 - The slanted slices (`.strip`) on the home page show real output of each project. New slices need real output too.

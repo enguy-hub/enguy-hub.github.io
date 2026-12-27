@@ -1,13 +1,14 @@
 ---
 /** One slice of real output from each project, cut like the image pairs in the Forest Change Explorer. */
-import { readFile } from 'node:fs/promises';
 import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
 import treeLoss from '../assets/projects/nam-dong-2026.jpg';
 import vegetation from '../assets/projects/sentinel-2-ndvi.jpg';
+import { months } from '../utils/solarMonths';
 
-// The scenario the solar demo opens with: panels tilted 20 degrees, facing south.
-const solar = JSON.parse(await readFile('public/demos/factory-56-solar-yield/data/demo-data.json', 'utf8'));
-const months: number[] = solar.scenarios['20:0'].monthly_kwh_per_kwp;
+const forest = await getEntry('projects', 'forest-change');
+const sentinel = await getEntry('projects', 's2-single');
+const solar = await getEntry('projects', 'factory-56-solar-yield');
 const highest = Math.max(...months);
 
 const shared = { alt: '', widths: [480, 800, 1120], sizes: '(max-width: 60rem) 100vw, 520px' };
@@ -17,13 +18,13 @@ const shared = { alt: '', widths: [480, 800, 1120], sizes: '(max-width: 60rem) 1
   <li>
     <a href="/projects/forest-change">
       <Image {...shared} src={treeLoss} />
-      <span class="plate"><strong>Forest Change Explorer</strong> Where did trees disappear?</span>
+      <span class="plate"><strong>{forest.data.title}</strong> {forest.data.question}</span>
     </a>
   </li>
   <li>
     <a href="/projects/s2-single">
       <Image {...shared} src={vegetation} />
-      <span class="plate"><strong>Sentinel-2 Explorer</strong> How green is this place?</span>
+      <span class="plate"><strong>{sentinel.data.title}</strong> {sentinel.data.question}</span>
     </a>
   </li>
   <li>
@@ -35,7 +36,7 @@ const shared = { alt: '', widths: [480, 800, 1120], sizes: '(max-width: 60rem) 1
           ))
         }
       </svg>
-      <span class="plate"><strong>Factory 56 Solar Yield Explorer</strong> How much power could a roof make?</span>
+      <span class="plate"><strong>{solar.data.title}</strong> {solar.data.question}</span>
     </a>
   </li>
 </ul>
