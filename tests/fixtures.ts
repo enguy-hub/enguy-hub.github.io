@@ -47,7 +47,6 @@ export const test = base.extend<{ guard: void }>({
           if (hostname === 'server.arcgisonline.com' || hostname === 'tile.openstreetmap.org') {
             return route.fulfill({ headers: CORS, contentType: 'image/png', body: PIXEL_PNG });
           }
-          if (hostname.startsWith('fonts.')) return route.fulfill({ headers: CORS, contentType: 'text/css', body: '' });
           problems.push(`Unexpected request: ${route.request().url()}`);
           return route.abort();
         }

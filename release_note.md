@@ -8,6 +8,13 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #35 · 2026-12-27 · Serve the fonts from this site
+
+**Changed**
+
+- The fonts come from this site instead of Google, so opening a page no longer sends the visitor's IP address to Google.
+- The fonts are smaller. The text font has one design for all sizes, made for the size of normal text.
+
 ## #34 · 2026-12-27 · Two-column paper pages with citation tags and link previews
 
 **Added**

@@ -6,6 +6,7 @@ The look of the whole site. Change it on purpose, and in one place: [src/styles/
 
 - Theme: Almanac, from the Hallmark design skill. It looks like a reference book: slate paper, dark ink, tables and figures.
 - Hanken Grotesk for headings, menus and buttons. Newsreader for text. IBM Plex Mono for figures, dates and code only.
+  The font files are in `src/assets/fonts` and set up in `src/styles/fonts.css`. Do not load fonts from another site.
 - One accent, a deep magenta. Use it for the main button, link underlines and the figure that matters. Keep it small.
 - Square corners and thin rules. No shadows, gradients or boxes inside boxes.
 - The header is dark because the logo has white strokes.
