@@ -21,7 +21,7 @@ Astro-powered personal hub that showcases projects, research, and writings. The 
 - Content-first Astro site with MDX collections for projects, blog posts, and papers.
 - React components (header, footer, integration badges, project cards) are rendered to plain HTML at build time. Only the demos and diagrams run code in the browser.
 - Built-in linting for Astro, React/JSX, and MDX to keep the UI accessible and consistent.
-- Link previews on every page, through `src/components/PageMeta.astro`, and a sitemap generated on each build.
+- Link previews on every page, through `src/components/PageMeta.astro`, and a sitemap generated on each build. Pages with `noindex` stay out of it.
 - Automated build & deploy to GitHub Pages via CI workflows.
 
 ## Tech Stack
@@ -92,7 +92,7 @@ See [docs/architecture](docs/architecture/README.md) for diagrams and design not
 ## Writing Content
 
 - **Projects**: add `src/content/projects/your-project.mdx`. Frontmatter enforces `title`, `summary`, `category`, `tags`, `status`, and optional `question` (what the project answers, shown on the home and Projects pages), `heroImage` (a screenshot in `src/assets/projects`), `liveUrl`, `architecture`, `order` (position on the Projects page, lowest first), `apiKey` (shows an API badge on the card) and `relatedPosts` (file names of blog posts, without `.mdx`; drafts are not shown).
-- **Blogs**: drop MDX files in `src/content/blogs`. Use `category` for grouping and `publishedAt` for sorting. Set `draft: true` to keep a post hidden. Links to the Blogs page appear once a post is published.
+- **Blogs**: drop MDX files in `src/content/blogs`. Use `category` for grouping and `publishedAt` for sorting. Set `draft: true` to keep a post hidden. Links to the Blogs page appear, and search engines may list it, once a post is published.
 - **Papers**: add MDX entries in `src/content/papers`. Provide `title`, `summary`, `category`, `venue`, `publishedAt`, `authors` (in the order of the publication), and optional `doi`, `volume`, `issue`, `pages`, `link`, `figure` (an image in `src/assets/papers` with `alt`, `caption`, `credit`, `source`, `license` and `licenseUrl`; only use figures whose licence allows sharing). Use drafts for WIP.
 - **Assets**: static files placed in `public/` are copied as-is and available under the same path at runtime.
 

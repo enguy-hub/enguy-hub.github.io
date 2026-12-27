@@ -16,7 +16,11 @@ const categorizedPosts = Object.entries(
 
 ---
 
-<BaseLayout title="Blogs – Hien" description="Collected field notes and architecture write-ups.">
+<BaseLayout
+  title="Blogs – Hien"
+  description="Collected field notes and architecture write-ups."
+  noindex={posts.length === 0}
+>
   <header class="page-head">
     <h1>Browse by theme</h1>
   </header>

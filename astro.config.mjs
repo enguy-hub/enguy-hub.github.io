@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
@@ -42,6 +43,12 @@ const architectureLinks = () => (tree, file) => {
   visit(tree);
 };
 
+// The sitemap is made after the pages, so it can leave out those that ask search engines not to list them.
+const isListed = (url) => {
+  const html = readFileSync(new URL(`./dist${new URL(url).pathname}index.html`, import.meta.url), 'utf8');
+  return !html.includes('<meta name="robots" content="noindex"');
+};
+
 export default defineConfig({
   site: 'https://enguy-hub.github.io',
   output: 'static',
@@ -50,7 +57,7 @@ export default defineConfig({
   redirects: {
     '/projects/s2-mosaic': '/projects/forest-change'
   },
-  integrations: [react(), mdx(), sitemap()],
+  integrations: [react(), mdx(), sitemap({ filter: isListed })],
   vite: {
     plugins: [dropBrokenSourcemaps],
     optimizeDeps: {
