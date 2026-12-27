@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectLinks from '../../components/ProjectLinks.jsx';
+import { getScreenshot } from '../../utils/screenshot';
 import { getCollection, getEntries, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -12,6 +14,7 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const relatedPosts = (await getEntries(project.data.relatedPosts)).filter((post) => !post.data.draft);
+const image = await getScreenshot(project.data.heroImage, '(max-width: 90rem) 100vw, 1312px');
 const { Content } = await render(project);
 ---
 
@@ -19,27 +22,34 @@ const { Content } = await render(project);
   title={`${project.data.title} – Project Overview`}
   description={project.data.summary}
 >
-  <article class="prose" style="font-size:1.05rem;">
-    <div class="eyebrow">Project</div>
+  <header class="page-head">
     <h1>{project.data.title}</h1>
-    <p style={{ fontSize: '1.05rem', color: 'var(--fg-muted)' }}>{project.data.summary}</p>
+    <p class="lead">{project.data.summary}</p>
+    <ProjectLinks project={project.data} />
+  </header>
 
-    <div style="margin:1.5rem 0;display:flex;gap:0.5rem;flex-wrap:wrap;">
-      {project.data.tags.map((tag) => (
-        <span class="pill" key={tag}>
-          {tag}
-        </span>
-      ))}
-    </div>
+  {image && (
+    <img
+      class="shot article-shot"
+      src={image.src}
+      srcset={image.srcSet}
+      sizes={image.sizes}
+      width={image.width}
+      height={image.height}
+      alt={`${project.data.title}, screenshot`}
+    />
+  )}
 
+  <article class="article">
     <Content />
+    <p class="tags">{project.data.tags.join(', ')}</p>
 
     {relatedPosts.length > 0 && (
-      <section style="margin-top:3rem;">
+      <section>
         <h2>Related blogs</h2>
         <ul>
           {relatedPosts.map((post) => (
-            <li key={post.id}>
+            <li>
               <a href={`/blogs/${post.id}`}>{post.data.title}</a>
             </li>
           ))}

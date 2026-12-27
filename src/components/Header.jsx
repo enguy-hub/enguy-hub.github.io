@@ -1,32 +1,37 @@
 import PropTypes from 'prop-types';
 
 const links = [
-  { href: '/projects', label: 'Projects' },
+  { href: '/projects', label: 'Projects', also: '/architecture' },
   { href: '/blogs', label: 'Blogs' },
-  { href: '/research', label: 'Research' }
+  { href: '/research', label: 'Research', also: '/papers' }
 ];
 
-export default function Header({ title = 'HiEN', showBlogs = true }) {
+const isCurrent = ({ href, also }, path) => path.startsWith(href) || Boolean(also && path.startsWith(also));
+
+export default function Header({ title = 'HiEN', showBlogs = true, currentPath = '/' }) {
   const visibleLinks = links.filter((link) => showBlogs || link.href !== '/blogs');
 
   return (
     <header className="site-header">
-      <a href="/" className="site-brand">
-        <img src="/images/logo.png" alt="HiEN logo" className="site-logo" />
-        <span className="site-title">{title}</span>
-      </a>
-      <nav className="site-nav">
-        {visibleLinks.map((link) => (
-          <a key={link.href} href={link.href}>
-            {link.label}
-          </a>
-        ))}
-      </nav>
+      <div className="container">
+        <a href="/" className="site-brand">
+          <img src="/images/logo.png" alt="" width="44" height="44" />
+          <span>{title}</span>
+        </a>
+        <nav className="site-nav" aria-label="Main">
+          {visibleLinks.map((link) => (
+            <a key={link.href} href={link.href} aria-current={isCurrent(link, currentPath) ? 'true' : undefined}>
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      </div>
     </header>
   );
 }
 
 Header.propTypes = {
   title: PropTypes.string,
-  showBlogs: PropTypes.bool
+  showBlogs: PropTypes.bool,
+  currentPath: PropTypes.string
 };

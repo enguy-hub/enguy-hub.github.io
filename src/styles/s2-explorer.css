@@ -2,15 +2,21 @@
 
 :root {
   color-scheme: dark;
-  --plane: #101816;
-  --surface: #15201c;
-  --control: #22342b;
-  --control-active: #315341;
-  --line: #293630;
-  --line-strong: #466052;
-  --ink: #f4f7f5;
-  --ink-muted: #aebcb4;
-  --accent: #7fc6a1;
+  --plane: oklch(16% 0.02 245);
+  --surface: oklch(20% 0.02 245);
+  --control: oklch(26% 0.022 245);
+  --control-active: oklch(35% 0.03 245);
+  --line: oklch(31% 0.02 245);
+  --line-strong: oklch(48% 0.02 245);
+  --ink: oklch(95% 0.006 245);
+  --ink-muted: oklch(77% 0.012 245);
+  --accent: oklch(80% 0.1 350);
+  --overlay: oklch(18% 0.02 245 / 0.94);
+  --map-ground: oklch(93.5% 0.008 245);
+  --map-ink: oklch(24% 0.018 245);
+  --error-line: oklch(55% 0.13 22);
+  --error-ink: oklch(91% 0.04 22);
+  --font: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
 }
 
 * {
@@ -23,6 +29,7 @@
 
 html,
 body {
+  overflow-x: clip;
   height: 100%;
   margin: 0;
 }
@@ -30,7 +37,7 @@ body {
 body {
   color: var(--ink);
   background: var(--plane);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: var(--font);
   font-size: 0.875rem;
   line-height: 1.5;
 }
@@ -61,7 +68,7 @@ button {
   min-height: 2.5rem;
   padding: 0.45rem 0.8rem;
   border: 1px solid var(--line-strong);
-  border-radius: 0.45rem;
+  border-radius: 2px;
   color: var(--ink);
   background: var(--control);
   font: inherit;
@@ -83,7 +90,7 @@ button:disabled {
 }
 
 :focus-visible {
-  outline: 2px solid #a4e6bf;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -159,7 +166,7 @@ button:disabled {
 #map {
   position: absolute;
   inset: 0;
-  background: #e8eceb;
+  background: var(--map-ground);
 }
 
 .deck-canvas {
@@ -173,7 +180,7 @@ button:disabled {
 }
 
 .maplibregl-ctrl-attrib {
-  color: #222;
+  color: var(--map-ink);
 }
 
 .overlay {
@@ -182,8 +189,8 @@ button:disabled {
   max-width: calc(100% - 5rem);
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--line-strong);
-  border-radius: 0.5rem;
-  background: rgb(16 24 22 / 92%);
+  border-radius: 2px;
+  background: var(--overlay);
 }
 
 .status {
@@ -215,8 +222,8 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  border-color: #a94e4e;
-  color: #ffd8d8;
+  border-color: var(--error-line);
+  color: var(--error-ink);
 }
 
 .error button {
@@ -232,7 +239,7 @@ button:disabled {
 .legend-bar {
   height: 0.7rem;
   margin: 0.3rem 0;
-  border-radius: 0.2rem;
+  border-radius: 2px;
 }
 
 .legend-ends {

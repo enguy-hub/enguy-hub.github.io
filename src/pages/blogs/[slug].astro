@@ -16,13 +16,12 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<BaseLayout title={`${post.data.title} – HiEN`} description={post.data.summary}>
-  <article class="surface surface--glow prose" style="font-size:1.05rem;">
-    <div class="eyebrow">Blog</div>
-    <h1>{post.data.title}</h1>
-    <time dateTime={post.data.publishedAt.toISOString()} style={{ color: 'var(--fg-muted)', fontSize: '0.9rem' }}>
-      {formatDate(post.data.publishedAt)}
-    </time>
+<BaseLayout title={`${post.data.title} – Hien`} description={post.data.summary}>
+  <header class="page-head">
+    <h1 class="long">{post.data.title}</h1>
+    <time class="num muted" datetime={post.data.publishedAt.toISOString()}>{formatDate(post.data.publishedAt)}</time>
+  </header>
+  <article class="article">
     <Content />
   </article>
 </BaseLayout>

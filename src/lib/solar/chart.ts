@@ -20,19 +20,19 @@ export function drawYieldChart(svg: Element, monthlyPerKwp: number[], capacity: 
   const grid = [0, 0.5, 1].map((fraction) => {
     const line = TOP + plotHeight * fraction;
     return (
-      `<line x1="${LEFT}" y1="${line}" x2="${WIDTH - RIGHT}" y2="${line}" stroke="#2c3932"/>` +
-      `<text x="${LEFT - 7}" y="${line + 3}" fill="#99a89d" font-size="9" text-anchor="end">${number(max * (1 - fraction))}</text>`
+      `<line x1="${LEFT}" y1="${line}" x2="${WIDTH - RIGHT}" y2="${line}" style="stroke: var(--line)"/>` +
+      `<text x="${LEFT - 7}" y="${line + 3}" style="fill: var(--muted)" font-size="9" text-anchor="end">${number(max * (1 - fraction))}</text>`
     );
   });
   const bars = values.map(
     (value, month) =>
       `<rect x="${(LEFT + (month + 0.24) * step).toFixed(1)}" y="${y(value).toFixed(1)}" width="${(step * 0.52).toFixed(1)}" ` +
-      `height="${(TOP + plotHeight - y(value)).toFixed(1)}" rx="3" fill="#c7f36b" opacity=".82">` +
+      `height="${(TOP + plotHeight - y(value)).toFixed(1)}" style="fill: var(--modeled)">` +
       `<title>${MONTHS[month]}: ${number(value)} kWh</title></rect>`
   );
   const labels = MONTHS.map(
     (month, index) =>
-      `<text x="${(LEFT + (index + 0.5) * step).toFixed(1)}" y="${HEIGHT - 7}" fill="#99a89d" font-size="9" text-anchor="middle">${month}</text>`
+      `<text x="${(LEFT + (index + 0.5) * step).toFixed(1)}" y="${HEIGHT - 7}" style="fill: var(--muted)" font-size="9" text-anchor="middle">${month}</text>`
   );
   svg.innerHTML = [...grid, ...bars, ...labels].join('');
   svg.setAttribute('aria-label', `Average monthly modeled PV energy for a ${number(capacity)} kilowatt-peak scenario`);

@@ -1,4 +1,4 @@
-# HiEN Personal Website
+# Hien Personal Website
 
 Astro-powered personal hub that showcases projects, research, and writings. The site renders content-first pages, with interactive maps in the demos, and deploys straight to GitHub Pages.
 
@@ -19,7 +19,7 @@ Astro-powered personal hub that showcases projects, research, and writings. The 
 ## Features
 
 - Content-first Astro site with MDX collections for projects, blog posts, and papers.
-- React components (header, footer, integration badges, project grid) are rendered to plain HTML at build time. Only the demos and diagrams run code in the browser.
+- React components (header, footer, integration badges, project cards) are rendered to plain HTML at build time. Only the demos and diagrams run code in the browser.
 - Built-in linting for Astro, React/JSX, and MDX to keep the UI accessible and consistent.
 - Link previews on every page, through `src/components/PageMeta.astro`, and a sitemap generated on each build.
 - Automated build & deploy to GitHub Pages via CI workflows.
@@ -69,7 +69,8 @@ npm run dev
 
 ```
 src/
-├─ components/        # React components (Header, ProjectGrid, IntegrationsBadge…)
+├─ assets/            # Project screenshots and paper figures, resized during the build
+├─ components/        # React and Astro components (Header, ProjectCard, YearCompare…)
 ├─ content.config.ts  # Typed content collections (projects, blogs, papers)
 ├─ content/
 │  ├─ projects/*.mdx  # One MDX file per project
@@ -77,7 +78,7 @@ src/
 │  └─ papers/*.mdx    # Research publications
 ├─ layouts/           # Base layout wiring header/footer + global styles
 ├─ pages/             # Astro routes for Home, Projects, Blogs, Research, demos and architecture
-└─ styles/            # Global styles
+└─ styles/            # Design tokens, base and global styles, and one file per demo
 docs/
 └─ architecture/      # How each demo is built, with diagrams
 tests/                # Browser tests and the sample data they use
@@ -90,9 +91,9 @@ See [docs/architecture](docs/architecture/README.md) for diagrams and design not
 
 ## Writing Content
 
-- **Projects**: add `src/content/projects/your-project.mdx`. Frontmatter enforces `title`, `summary`, `category`, `tags`, `status`, and optional `liveUrl`, `architecture`, `order` (position within its category, lowest first), `apiKey` (shows an API badge on the card) and `relatedPosts` (file names of blog posts, without `.mdx`; drafts are not shown).
+- **Projects**: add `src/content/projects/your-project.mdx`. Frontmatter enforces `title`, `summary`, `category`, `tags`, `status`, and optional `heroImage` (a screenshot in `src/assets/projects`), `liveUrl`, `architecture`, `order` (position on the Projects page, lowest first), `apiKey` (shows an API badge on the card) and `relatedPosts` (file names of blog posts, without `.mdx`; drafts are not shown).
 - **Blogs**: drop MDX files in `src/content/blogs`. Use `category` for grouping and `publishedAt` for sorting. Set `draft: true` to keep a post hidden. Links to the Blogs page appear once a post is published.
-- **Papers**: add MDX entries in `src/content/papers`. Provide `title`, `summary`, `category`, `venue`, `publishedAt`, and optional `link`. Use drafts for WIP.
+- **Papers**: add MDX entries in `src/content/papers`. Provide `title`, `summary`, `category`, `venue`, `publishedAt`, and optional `link`, `teaser` (a short description for the home page) and `figure` (an image in `src/assets/papers` with `alt`, `caption`, `credit`, `source`, `license` and `licenseUrl`; only use figures whose licence allows sharing). Use drafts for WIP.
 - **Assets**: static files placed in `public/` are copied as-is and available under the same path at runtime.
 
 ## Configuration
@@ -137,3 +138,5 @@ npm run preview
 ## License
 
 Distributed under the [Creative Commons Attribution 3.0 Unported](LICENSE.txt) license. Feel free to adapt the site as long as you credit the original work.
+
+The figures in `src/assets/papers` are not covered by it. Each keeps the licence of its paper, given in the paper's file in `src/content/papers`, and some do not allow changes or commercial use.

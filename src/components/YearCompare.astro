@@ -1,0 +1,40 @@
+---
+/** The same area in two years, with a divider to drag. Shows half of each year when scripts are off. */
+import { Image } from 'astro:assets';
+import before from '../assets/projects/nam-dong-2020.jpg';
+import after from '../assets/projects/nam-dong-2026.jpg';
+
+const shared = { widths: [640, 880, 1320, 2054], sizes: '(max-width: 60rem) 100vw, 880px', loading: 'eager' } as const;
+---
+
+<figure class="compare">
+  <div class="compare-frame">
+    <Image {...shared} src={before} alt="Satellite image of the Nam Đông valley in 2020" fetchpriority="high" />
+    <Image
+      {...shared}
+      class="after"
+      src={after}
+      alt="The same valley in 2026, with possible tree loss marked in yellow, orange and red"
+    />
+    <span class="divider"></span>
+    <span class="year year-before">2020</span>
+    <span class="year year-after">2026</span>
+    <input type="range" min="0" max="100" value="50" step="any" aria-label="Divider between 2020 and 2026" hidden />
+  </div>
+  <figcaption>
+    <span>Nam Đông, central Vietnam. Drag to compare. Colour marks possible tree loss since 2020.</span>
+    <span>Contains modified Copernicus Sentinel data, via Microsoft Planetary Computer.</span>
+  </figcaption>
+</figure>
+
+<script>
+  for (const figure of document.querySelectorAll<HTMLElement>('.compare')) {
+    const input = figure.querySelector('input');
+    if (!input) continue;
+    const move = () => figure.style.setProperty('--divider', `${input.value}%`);
+    input.hidden = false;
+    input.addEventListener('input', move);
+    // The browser may restore an earlier position.
+    move();
+  }
+</script>

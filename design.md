@@ -1,0 +1,30 @@
+# Design: Hien
+
+The look of the whole site. Change it on purpose, and in one place: [src/styles/tokens.css](src/styles/tokens.css).
+
+## System
+
+- Theme: Almanac, from the Hallmark design skill. It looks like a reference book: slate paper, dark ink, tables and figures.
+- Hanken Grotesk for headings, menus and buttons. Newsreader for text. IBM Plex Mono for figures, dates and code only.
+- One accent, a deep magenta. Use it for the main button, link underlines and the figure that matters. Keep it small.
+- Square corners and thin rules. No shadows, gradients or boxes inside boxes.
+- The header is dark because the logo has white strokes.
+- Labels are in sentence case. No small label above a heading.
+
+## Pages
+
+- `tokens.css` holds the colours, sizes and spacing, `base.css` the defaults, and `global.css` the pages.
+- Lists of papers and posts, and each project on the Projects page, sit on the pale sheet (`.sheet`). On the home page,
+  teal bands (`.band-teal`), from the logo, hold the text about the work and the publications.
+- The slanted slices (`.strip`) on the home page show real output of each project. New slices need real output too.
+- The greeting on the home page has a satellite image in its letters. Use a dark image, so the letters stay readable.
+- Screenshots come from the real demos. Do not draw or retouch them.
+- Figures from papers are shown whole, never cropped, with their credit and licence on the paper's page.
+
+## Demos
+
+- The solar demo uses the site's light colours. Its four extra colours say what a figure is: modeled, reported, claimed
+  or mapped.
+- The two satellite explorers fill the screen and stay dark, so the imagery stands out. Their colours are at the top of
+  `s2-explorer.css`. The chart in `src/lib/s2/chart.ts` and the diagrams on the architecture pages need the same colours
+  as hex values.

@@ -1,0 +1,35 @@
+---
+/** How the Forest Change Explorer differs from the paper it grew out of. Works on light and dark backgrounds. */
+const rows = [
+  ['Images', 'Sentinel-2', 'Landsat'],
+  ['Period', 'Two years that you choose, the earlier one as the baseline', 'The full series from 1988 to 2022'],
+  [
+    'Method',
+    'Builds one cloud-free image per year and marks trees whose NBR, an index of healthy canopy, fell in between',
+    'CCDC-SMA: continuous change detection and classification with spectral mixture analysis'
+  ],
+  ['Result', 'Possible tree loss between the two years', 'Forest and land cover over time, including stable and degraded forest'],
+  ['Status', 'A quick estimate for exploring, not a research result', 'Published in Environmental Research Letters']
+];
+---
+
+<table class="methods">
+  <thead>
+    <tr>
+      <th scope="col"><span class="visually-hidden">Aspect</span></th>
+      <th scope="col">Forest Change Explorer</th>
+      <th scope="col">The paper</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      rows.map(([aspect, tool, paper]) => (
+        <tr>
+          <th scope="row">{aspect}</th>
+          <td>{tool}</td>
+          <td>{paper}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
