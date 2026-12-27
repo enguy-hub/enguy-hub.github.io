@@ -1,6 +1,6 @@
 # Rules for coding agents
 
-This is a personal website: Astro 5, React 18 islands, MDX content and TypeScript, published on GitHub Pages.
+This is a personal website: Astro 7, React 18 components, MDX content and TypeScript, published on GitHub Pages.
 [README.md](README.md) covers setup, project layout and how to write content.
 
 ## Git and pull requests
