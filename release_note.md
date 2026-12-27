@@ -8,6 +8,11 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+**Fixed**
+
+- Outdated text in the README, the rules for coding agents and the template blog post, such as the Astro version, how the
+  site is deployed and a page that does not exist.
+
 ## #27 · 2026-12-27 · Security fixes in dependencies
 
 **Fixed**

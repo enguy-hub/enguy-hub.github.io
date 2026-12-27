@@ -1,6 +1,6 @@
 # HiEN Personal Website
 
-Astro-powered personal hub that showcases projects, research, and writings. The site renders content-first pages with React islands for richer interactions and deploys straight to GitHub Pages.
+Astro-powered personal hub that showcases projects, research, and writings. The site renders content-first pages, with interactive maps in the demos, and deploys straight to GitHub Pages.
 
 ## Table of Contents
 
@@ -19,15 +19,15 @@ Astro-powered personal hub that showcases projects, research, and writings. The 
 ## Features
 
 - Content-first Astro site with MDX collections for projects, blog posts, and papers.
-- React islands (header, footer, integration badges, project grid) hydrate only where interactivity is needed.
+- React components (header, footer, integration badges, project grid) are rendered to plain HTML at build time. Only the demos and diagrams run code in the browser.
 - Built-in linting for Astro, React/JSX, and MDX to keep the UI accessible and consistent.
 - Link previews on every page, through `src/components/PageMeta.astro`, and a sitemap generated on each build.
 - Automated build & deploy to GitHub Pages via CI workflows.
 
 ## Tech Stack
 
-- [Astro 5](https://astro.build/) for static-first rendering.
-- [React 18](https://react.dev/) islands for interactive components.
+- [Astro 7](https://astro.build/) for static-first rendering.
+- [React 18](https://react.dev/) for shared components, rendered at build time.
 - [MDX](https://mdxjs.com/) for content and documentation pages.
 - [TypeScript](https://www.typescriptlang.org/) for typed content collections and utilities.
 - GitHub Pages + GitHub Actions for delivery.
@@ -69,14 +69,14 @@ npm run dev
 
 ```
 src/
-├─ components/        # React islands (Header, ProjectGrid, IntegrationsBadge…)
+├─ components/        # React components (Header, ProjectGrid, IntegrationsBadge…)
 ├─ content.config.ts  # Typed content collections (projects, blogs, papers)
 ├─ content/
 │  ├─ projects/*.mdx  # One MDX file per project
 │  ├─ blogs/*.mdx     # Blog posts and notes
 │  └─ papers/*.mdx    # Research publications
 ├─ layouts/           # Base layout wiring header/footer + global styles
-├─ pages/             # Astro routes for Home, Projects, Blogs, Research, Events
+├─ pages/             # Astro routes for Home, Projects, Blogs, Research, demos and architecture
 └─ styles/            # Global styles
 docs/
 └─ architecture/      # How each demo is built, with diagrams
@@ -97,7 +97,7 @@ See [docs/architecture](docs/architecture/README.md) for diagrams and design not
 
 ## Configuration
 
-- `.github/workflows/deploy.yml` builds and deploys `dist/` to GitHub Pages and now lints before building to fail fast.
+- `.github/workflows/deploy.yml` builds and deploys `dist/` to GitHub Pages. It lints before building to fail fast.
 - `.github/workflows/ci.yml` runs lint, type check, build and browser tests on every push and pull request.
 
 ## Tooling & Quality
@@ -110,10 +110,8 @@ See [docs/architecture](docs/architecture/README.md) for diagrams and design not
 
 ## Deployment
 
-1. `npm run lint`
-2. `npm run build`
-3. Push to `main`
-4. GitHub Actions (`.github/workflows/deploy.yml`) builds and publishes the `dist/` folder to GitHub Pages.
+1. Open a pull request to `main` and wait for its checks to pass.
+2. Merge it. GitHub Actions (`.github/workflows/deploy.yml`) then builds and publishes the `dist/` folder to GitHub Pages.
 
 To validate locally before merging, run:
 
