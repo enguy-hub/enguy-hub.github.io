@@ -20,35 +20,25 @@ const papers = (await getCollection('papers', ({ data }) => !data.draft)).sort(
 <BaseLayout title="Hien">
   <div class="home">
     <section class="hero">
-      <h1 style={`--letters: url("${letters.src}")`}><span>Xin chào,</span> <span>I’m Hien</span></h1>
-      <div class="hero-text">
-        <p class="tagline">I like turning views from space into answers on the ground.</p>
-        <div>
-          <p class="lead">
-            Independent software and data engineer. I combine earth observation with climate science, biology, ecology and
-            other fields to better understand the world we live in.
-          </p>
-          {
-            hasPosts && (
-              <div class="actions">
-                <a class="btn" href="/blogs">Latest blogs</a>
-              </div>
-            )
-          }
-        </div>
+      <div class="hero-greeting">
+        <h1 style={`--letters: url("${letters.src}")`}><span>Xin chào,</span> <span>I’m Hien</span></h1>
+        <p class="lead">
+          An independent software and data engineer, who likes to combine earth observation with climate science, biology,
+          ecology and other fields to better understand the world we live in.
+        </p>
+        {
+          hasPosts && (
+            <div class="actions">
+              <a class="btn" href="/blogs">Latest blogs</a>
+            </div>
+          )
+        }
       </div>
-    </section>
-
-    <section class="band band-teal about" aria-labelledby="about">
-      <h2 id="about">Useful software for environmental insight and action</h2>
-      <div class="prose">
+      <div class="hero-about">
+        <h2 id="about">I like turning “views” from space into insights on the ground.</h2>
         <p>
           I enjoy building and working on practical, open-source tools that bring together software engineering, analytics,
           and geospatial science to push environmental intelligence forward.
-        </p>
-        <p>
-          My projects usually translate messy datasets into decision-ready systems: remote sensing workflows, conservation
-          monitoring platforms, climate-risk dashboards, or resilient urban analytics.
         </p>
         <p>
           You can explore my code on <a href="https://github.com/enguy-hub" target="_blank">GitHub</a>, review my research

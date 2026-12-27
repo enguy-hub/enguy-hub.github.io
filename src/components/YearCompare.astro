@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import before from '../assets/projects/nam-dong-2020.jpg';
 import after from '../assets/projects/nam-dong-2026.jpg';
 
-const shared = { widths: [640, 880, 1320, 2054], sizes: '(max-width: 60rem) 100vw, 880px', loading: 'eager' } as const;
+const shared = { widths: [640, 880, 1320, 2054], sizes: '(max-width: 60rem) 100vw, (max-width: 90rem) calc(100vw - 13rem), 1232px', loading: 'eager' } as const;
 ---
 
 <figure class="compare">

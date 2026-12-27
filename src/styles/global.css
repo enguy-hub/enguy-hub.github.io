@@ -72,6 +72,7 @@ main {
 }
 
 .site-header :focus-visible,
+.hero-about :focus-visible,
 .band :focus-visible {
   outline-color: var(--color-accent-on-ink);
 }
@@ -117,7 +118,7 @@ main {
 .site-footer > div {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
+  align-items: center;
   gap: var(--space-xl) var(--gap-columns);
   padding-block: var(--space-xl) var(--space-2xl);
 }
@@ -128,14 +129,7 @@ main {
   border-top: var(--rule-bar) solid var(--color-rule-2);
 }
 
-.site-footer .mast {
-  font: 600 var(--text-display-s) / 1 var(--font-display);
-  letter-spacing: var(--tracking-display);
-  color: var(--color-ink);
-}
-
 .site-footer .colophon {
-  margin-top: var(--space-md);
   color: var(--color-muted);
 }
 
@@ -236,10 +230,51 @@ main {
 
 /* Home */
 
+/* One block in two parts: the greeting on the paper, the work on teal. The seam has the slant of the project slices. */
 .hero {
+  --cut: 120px;
   display: grid;
-  gap: var(--space-xl);
-  padding-bottom: var(--space-2xl);
+  grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
+  margin-top: calc(var(--space-2xl) * -1);
+}
+
+.hero > div {
+  display: grid;
+  align-content: center;
+  gap: var(--space-lg);
+  padding-block: var(--space-3xl);
+}
+
+.hero-greeting {
+  padding-right: var(--space-xl);
+}
+
+.hero-about {
+  position: relative;
+  padding-left: calc(var(--cut) + var(--space-lg));
+  color: var(--color-on-ink);
+  font-size: var(--text-lead);
+}
+
+/* The teal runs to the edge of the window. */
+.hero-about::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  left: 0;
+  right: calc((min(100vw, var(--container)) - 100vw) / 2 - var(--gutter));
+  background: var(--color-teal);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.hero-about h2 {
+  margin-bottom: var(--space-sm);
+  color: var(--color-on-ink);
+}
+
+.hero-about a {
+  text-decoration-color: currentcolor;
 }
 
 /* The greeting has a satellite image in its letters. The padding keeps the accents inside the image. */
@@ -249,9 +284,13 @@ main {
   background: var(--color-ink) var(--letters) 50% 40% / cover;
   background-clip: text;
   color: transparent;
-  font-size: min(6vw, 5.5rem);
+  font-size: min(8vw, 8rem);
   line-height: 1;
   letter-spacing: -0.035em;
+}
+
+.hero h1 span {
+  display: block;
 }
 
 @media (forced-colors: active) {
@@ -259,26 +298,6 @@ main {
     background: none;
     color: CanvasText;
   }
-}
-
-.hero-text {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-lg) var(--space-2xl);
-}
-
-.hero-text > div {
-  display: grid;
-  gap: var(--space-md);
-}
-
-.hero-text p {
-  max-width: none;
-}
-
-.hero .tagline {
-  font: 600 clamp(1.375rem, 1.25vw + 1rem, 2rem) / 1.15 var(--font-display);
-  text-wrap: balance;
 }
 
 .hero .actions {
@@ -518,8 +537,7 @@ main {
 /* One panel per project. Its text and its picture have the same width. */
 .projects {
   display: grid;
-  grid-template-columns: minmax(0, 60rem);
-  justify-content: center;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2xl);
 }
 
@@ -587,10 +605,6 @@ main {
   margin-bottom: calc(var(--section-gap) * -1);
 }
 
-.home > .hero + .band {
-  margin-top: 0;
-}
-
 .band-teal a {
   text-decoration-color: currentcolor;
 }
@@ -629,27 +643,6 @@ main {
 
 .methods :is(th, td):not(:first-child) {
   width: 42%;
-}
-
-/* The heading and the text share the same edges. */
-.about {
-  display: grid;
-  gap: var(--space-xl);
-}
-
-.about h2 {
-  max-width: none;
-}
-
-.about .prose {
-  display: grid;
-  gap: var(--space-lg);
-  /* Larger than other text, because the lines run the full width. */
-  font-size: clamp(var(--text-lead), 0.5vw + 0.875rem, 1.3125rem);
-}
-
-.about .prose p {
-  max-width: none;
 }
 
 /* Lists of work */
@@ -745,6 +738,10 @@ main {
 .home .paper-list {
   margin-top: var(--space-2xl);
   padding: 0;
+}
+
+.home .paper-list li {
+  padding-block: var(--space-lg);
 }
 
 /* The title and venue on the left, the description on the right. */
@@ -862,8 +859,28 @@ main {
     margin-left: 0;
   }
 
-  .hero-text {
+  /* The two parts stack, so the seam runs across. */
+  .hero {
+    --cut: 32px;
     grid-template-columns: minmax(0, 1fr);
+    margin-top: calc(var(--space-xl) * -1);
+  }
+
+  .hero > div {
+    padding-block: var(--space-2xl);
+  }
+
+  .hero > .hero-greeting {
+    padding: var(--space-xl) 0 var(--space-lg);
+  }
+
+  .hero > .hero-about {
+    padding: calc(var(--cut) + var(--space-xl)) 0 var(--space-2xl);
+  }
+
+  .hero-about::before {
+    left: calc(var(--gutter) * -1);
+    clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%);
   }
 
   .compare-frame {
@@ -891,10 +908,6 @@ main {
 @media (max-width: 40rem) {
   .hero h1 {
     font-size: min(13.5vw, 3.5rem);
-  }
-
-  .hero h1 span {
-    display: block;
   }
 
   .compare-frame {

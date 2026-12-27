@@ -12,7 +12,7 @@ const projects = await Promise.all(
   entries.map(async ({ id, data }) => ({
     ...data,
     slug: id,
-    image: await getScreenshot(data.heroImage, '(max-width: 60rem) 100vw, 880px')
+    image: await getScreenshot(data.heroImage, '(max-width: 60rem) 100vw, (max-width: 90rem) calc(100vw - 13rem), 1232px')
   }))
 );
 // Has a longer text and a comparison to drag instead of a screenshot.
