@@ -1,10 +1,16 @@
 ---
 /** Web fonts for the site and the demos. All three include Vietnamese. */
+import '../styles/fonts.css';
+import newsreader from '../assets/fonts/newsreader-latin.woff2?url';
+import hankenGrotesk from '../assets/fonts/hanken-grotesk-latin.woff2?url';
+
+interface Props {
+  /** Load the font for running text early. Turn it off on pages that do not use it. */
+  bodyFont?: boolean;
+}
+
+const { bodyFont = true } = Astro.props;
+const early = bodyFont ? [hankenGrotesk, newsreader] : [hankenGrotesk];
 ---
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-  href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
-  rel="stylesheet"
-/>
+{early.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}

@@ -69,7 +69,7 @@ npm run dev
 
 ```
 src/
-├─ assets/            # Project screenshots and paper figures, resized during the build
+├─ assets/            # Project screenshots and paper figures, resized during the build, and the web fonts
 ├─ components/        # React and Astro components (Header, ProjectCard, YearCompare…)
 ├─ content.config.ts  # Typed content collections (projects, blogs, papers)
 ├─ content/
@@ -140,3 +140,5 @@ npm run preview
 Distributed under the [Creative Commons Attribution 3.0 Unported](LICENSE.txt) license. Feel free to adapt the site as long as you credit the original work.
 
 The figures in `src/assets/papers` are not covered by it. Each keeps the licence of its paper, given in the paper's file in `src/content/papers`, and some do not allow changes or commercial use.
+
+The fonts in `src/assets/fonts` are under the SIL Open Font License. The licence of each font is next to its files.
