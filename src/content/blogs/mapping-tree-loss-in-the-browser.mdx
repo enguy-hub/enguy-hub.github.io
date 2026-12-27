@@ -1,0 +1,81 @@
+---
+title: "Where did the trees go? Mapping tree loss in your browser"
+summary: "How the Forest Change Explorer finds possible tree loss from free satellite images, what it shows in a valley in central Vietnam, and how far to trust it."
+category: "Earth Observation"
+publishedAt: "2026-12-28"
+tags:
+  - sentinel-2
+  - forest
+  - change detection
+  - Vietnam
+---
+
+import YearCompare from '../../components/YearCompare.astro';
+
+Satellites photograph almost all of the Earth's land every few days, and many of these images are free. Still, one
+simple question takes some work to answer: where did trees disappear between two years?
+
+The [Forest Change Explorer](/demos/forest-change/) is Hien’s attempt to make that easy. You pick a place and two years,
+and it marks where trees were possibly lost. It runs in your browser, with no account and nothing to install.
+
+<p><a class="btn btn-primary" href="/demos/forest-change/">Try the Forest Change Explorer</a></p>
+
+## One valley, six years apart
+
+This is Nam Đông, a valley in Huế, central Vietnam, with farms and plantations between natural forest. Drag the divider
+to compare 2020 with 2026.
+
+<YearCompare />
+
+The tool marks 921 hectares of possible tree loss here. That is 9.3% of the trees it compared, spread over 415 patches.
+Most patches are small and lie near roads, farms and villages. Some follow the rivers, so not every coloured patch is a
+felled forest.
+
+## How it works
+
+1. **Remove the clouds.** Central Vietnam is often cloudy, so one clear image of a whole area is rare. The tool takes up
+   to eight dates from the same season, drops the clouds and their shadows, and keeps the middle value for each spot.
+   The result is one clear image per year.
+2. **Measure the canopy.** Healthy trees reflect a lot of near-infrared light and little shortwave infrared light, which
+   our eyes cannot see. An index called NBR (normalised burn ratio) combines the two. It falls sharply when trees are cut
+   or burnt.
+3. **Compare the two years.** The tool marks places where NBR fell clearly. It only looks where a map shows trees, and it
+   leaves out patches smaller than half a hectare, because most of them are noise.
+
+You decide how large the fall must be. A lower limit finds more, including false alarms. A higher one keeps only the
+clearest changes.
+
+## How far to trust it
+
+When the results for Nam Đông and a second area, Bình Điền, were compared with
+[Global Forest Change](https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/download.html), a
+well-known world map of forest loss, 94% and 98% of the loss the tool found for 2020 to 2024 was on land that this map
+also marks as lost at some point since 2001.
+
+The timing matches far less well: only 26% and 14% was marked as lost in those same years. One likely reason is that the
+world map keeps a single year for each spot, so a plantation that was cut twice usually shows an earlier date. This
+compares two maps. It is not a check on the ground.
+
+Please keep three things in mind:
+
+- **Loss is not always deforestation.** A harvested plantation, a fire or a landslide can look the same from space.
+- **Regrowth hides loss.** If trees were cut and grew back between your two years, you will not see it.
+- **The hectares are estimates.** While the tool was being built, choosing different dates for one year changed a result
+  from 686 to 520 hectares.
+
+It works best for comparing places or periods, and for finding spots that deserve a closer look.
+
+## The research behind it
+
+The idea came from the [research paper on forest change in Huế](/papers/erl-2025/), published in 2025. The paper
+covers 1988 to 2022 with a more thorough method that follows each spot through the whole period. The tool is much
+simpler: it compares only two years, so please do not compare its figures with those in the paper.
+
+## Try it on a place you know
+
+Start with Nam Đông, or draw your own area anywhere in the world, up to 400 km². One comparison downloads roughly 50 to
+150 MB, so Wi-Fi is best.
+
+Then look for something you recognise: a new road, a plantation, a hillside that used to be green.
+
+[Open the Forest Change Explorer](/demos/forest-change/), or read [how it is built](/architecture/forest-change-explorer/).

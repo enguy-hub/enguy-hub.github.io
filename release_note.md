@@ -8,6 +8,19 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #41 · 2026-12-28 · Publish the first blog post and use the full width of the page
+
+**Added**
+
+- The first blog post explains how the Forest Change Explorer finds possible tree loss and how far to trust it. It links
+  to the demo, and the project page links back to it. Links to the Blogs page now appear on the site.
+- The rules for coding agents ask for pages that use the full width, without unnecessary columns.
+
+**Changed**
+
+- On computers, the text of project and architecture pages uses the full width of the page and is slightly larger, like
+  in blog posts. Page titles and introductions also use the full width.
+
 ## #40 · 2026-12-28 · End the home page with one button to the research
 
 **Changed**
