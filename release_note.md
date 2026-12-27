@@ -8,6 +8,8 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #30 · 2026-12-27 · Home page intro and wider Projects page
+
 **Changed**
 
 - The greeting and the text about the work on the home page are now one block, split by a slanted seam like the project
