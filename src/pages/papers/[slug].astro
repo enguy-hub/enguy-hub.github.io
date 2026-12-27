@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CitationMeta from '../../components/CitationMeta.astro';
 import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import { formatDate } from '../../utils/formatDate';
@@ -14,34 +15,44 @@ export async function getStaticPaths() {
 
 const { paper } = Astro.props;
 const { Content } = await render(paper);
-const { title, summary, venue, figure } = paper.data;
+const { title, summary, venue, figure, authors } = paper.data;
 const description = summary || (venue ? `Research paper published in ${venue}.` : undefined);
 ---
 
-<BaseLayout title={`${title} – Research`} description={description}>
-  <header class="page-head">
+<BaseLayout title={`${title} – Research`} description={description} ogImage={figure && `/og/${paper.id}.jpg`} ogImageAlt={figure?.alt}>
+  <CitationMeta slot="head" paper={paper.data} />
+  <header class="page-head paper-head">
     <h1 class="long">{title}</h1>
-    {venue && <p class="lead">{venue}</p>}
-    <time class="num muted" datetime={paper.data.publishedAt.toISOString()}>{formatDate(paper.data.publishedAt)}</time>
+    <div>
+      <p class="authors">{authors.join(', ')}</p>
+      <p class="publication">
+        <time class="num" datetime={paper.data.publishedAt.toISOString()}>{formatDate(paper.data.publishedAt)}</time>
+        {venue && <span>{venue}</span>}
+      </p>
+    </div>
     {paper.data.link && (
       <div class="links">
         <a href={paper.data.link} target="_blank" rel="noreferrer">Read the publication</a>
       </div>
     )}
   </header>
-  {figure && (
-    <figure class="paper-figure">
-      <Image src={figure.image} alt={figure.alt} widths={[480, 800, 1200, 1725]} sizes="(max-width: 60rem) 100vw, 800px" loading="eager" />
-      <figcaption>
-        <p>{figure.caption}</p>
-        <p class="muted">
-          <a href={figure.source} target="_blank" rel="noreferrer">{figure.credit}</a>,
-          <a href={figure.licenseUrl} target="_blank" rel="noreferrer">{figure.license}</a>
-        </p>
-      </figcaption>
-    </figure>
-  )}
-  <article class="article">
-    <Content />
-  </article>
+  <div class:list={['paper-body', { 'with-figure': figure }]}>
+    {figure && (
+      <figure class="paper-figure">
+        <a href={figure.image.src} target="_blank" title="Open at full size">
+          <Image src={figure.image} alt={figure.alt} widths={[480, 800, 1200, 1725]} sizes="(max-width: 60rem) 100vw, 600px" loading="eager" />
+        </a>
+        <figcaption>
+          <p>{figure.caption}</p>
+          <p class="muted">
+            <a href={figure.source} target="_blank" rel="noreferrer">{figure.credit}</a>,
+            <a href={figure.licenseUrl} target="_blank" rel="noreferrer">{figure.license}</a>
+          </p>
+        </figcaption>
+      </figure>
+    )}
+    <article class="article">
+      <Content />
+    </article>
+  </div>
 </BaseLayout>

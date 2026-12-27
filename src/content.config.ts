@@ -74,6 +74,13 @@ const papers = defineCollection({
       .string()
       .transform((str) => new Date(str))
       .refine((date) => !Number.isNaN(date.getTime()), { message: 'Invalid date' }),
+    /** In the order of the publication, each as "First Last". */
+    authors: z.array(z.string()).min(1),
+    doi: z.string().startsWith('10.').optional(),
+    volume: z.string().optional(),
+    issue: z.string().optional(),
+    /** A range such as "82-92", or the article number. */
+    pages: z.string().optional(),
     link: z.string().url().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false)

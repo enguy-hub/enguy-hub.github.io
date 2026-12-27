@@ -5,11 +5,13 @@ interface Props {
   description: string;
   /** Path of the preview image, ideally 1200 × 630 pixels. */
   image?: string;
+  /** Describes the preview image. */
+  imageAlt?: string;
   /** Keep the page out of search results. */
   noindex?: boolean;
 }
 
-const { title, description, image = '/og/default.jpg', noindex = false } = Astro.props;
+const { title, description, image = '/og/default.jpg', imageAlt, noindex = false } = Astro.props;
 const pageUrl = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(image, Astro.site);
 ---
@@ -24,4 +26,5 @@ const imageUrl = new URL(image, Astro.site);
 <meta property="og:description" content={description} />
 <meta property="og:url" content={pageUrl} />
 <meta property="og:image" content={imageUrl} />
+{imageAlt && <meta property="og:image:alt" content={imageAlt} />}
 <meta name="twitter:card" content="summary_large_image" />

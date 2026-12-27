@@ -830,6 +830,7 @@ main {
 }
 
 .publication time {
+  flex: none;
   align-self: flex-start;
   padding: var(--space-2xs) var(--space-xs);
   background: var(--color-teal);
@@ -854,9 +855,52 @@ main {
   font: 500 var(--text-sm) / 1.4 var(--font-display);
 }
 
+.paper-head h1.long {
+  max-width: none;
+}
+
+.paper-head > div {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.paper-head .authors {
+  max-width: none;
+}
+
 .paper-figure {
-  max-width: 50rem;
   margin: 0 0 var(--space-2xl);
+}
+
+.paper-body .article > :first-child {
+  margin-top: 0;
+}
+
+/* The text on the left and the figure on the right. */
+@media (min-width: 60.01rem) {
+  .paper-body.with-figure {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+    gap: var(--space-2xl);
+    align-items: start;
+  }
+
+  .with-figure .article {
+    grid-area: 1 / 1;
+  }
+
+  .with-figure .paper-figure {
+    grid-area: 1 / 2;
+    margin: 0;
+  }
+}
+
+/* The figure stays in view where the screen is tall enough to show all of it. */
+@media (min-width: 60.01rem) and (min-height: 50rem) {
+  .with-figure .paper-figure {
+    position: sticky;
+    top: var(--space-lg);
+  }
 }
 
 .paper-figure figcaption {

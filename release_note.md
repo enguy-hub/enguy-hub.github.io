@@ -8,6 +8,18 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #34 · 2026-12-27 · Two-column paper pages with citation tags and link previews
+
+**Added**
+
+- Each paper's page names all its authors, and has citation tags for Google Scholar and reference managers.
+- Shared links to a paper show its own figure instead of the general picture.
+
+**Changed**
+
+- On wide screens, each paper's page has the text on the left and the figure on the right, so there is less empty space
+  and less scrolling. The figure opens at full size when clicked.
+
 ## #33 · 2026-12-27 · Update the GitHub actions and run checks once per commit
 
 **Changed**

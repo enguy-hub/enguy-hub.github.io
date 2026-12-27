@@ -1,0 +1,25 @@
+---
+/** Tags that Google Scholar and reference managers read to recognize a paper. */
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../utils/formatDate';
+
+interface Props {
+  paper: CollectionEntry<'papers'>['data'];
+}
+
+const { title, authors, publishedAt, venue, volume, issue, pages, doi } = Astro.props.paper;
+const [firstPage, lastPage] = pages?.split('-') ?? [];
+const tags = [
+  ['title', title],
+  ...authors.map((author) => ['author', author]),
+  ['publication_date', formatDate(publishedAt).replaceAll('-', '/')],
+  ['journal_title', venue],
+  ['volume', volume],
+  ['issue', issue],
+  ['firstpage', firstPage],
+  ['lastpage', lastPage],
+  ['doi', doi]
+].filter(([, content]) => content);
+---
+
+{tags.map(([name, content]) => <meta name={`citation_${name}`} content={content} />)}
