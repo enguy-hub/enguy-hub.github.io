@@ -54,8 +54,6 @@ const papers = defineCollection({
   schema: ({ image }) => z.object({
     title: z.string(),
     summary: z.string(),
-    /** One or two short sentences for the home page, which shows the summary without it. */
-    teaser: z.string().optional(),
     /** Only figures whose licence allows sharing. Show them whole, because some licences forbid changes. */
     figure: z
       .object({

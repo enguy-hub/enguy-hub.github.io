@@ -8,6 +8,16 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+**Changed**
+
+- The home page has a slim band with a button to the Research page, instead of a list of all publications.
+- Papers on the Research page use the full width, with larger figures and text. The journal and year stand out below the
+  title, and each tag has its own outline. The full date is on the paper's page.
+
+**Removed**
+
+- The `teaser` field of papers, which only the home page used.
+
 ## #30 · 2026-12-27 · Home page intro and wider Projects page
 
 **Changed**

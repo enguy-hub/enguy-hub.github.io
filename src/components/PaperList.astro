@@ -1,41 +1,41 @@
 ---
-/** Papers with a short description. `detailed` adds the figure and tags, and shows the full summary and date. */
+/** Papers with their figure, journal, year, summary and tags. */
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
-import { formatDate } from '../utils/formatDate';
 
 interface Props {
   papers: CollectionEntry<'papers'>[];
-  detailed?: boolean;
 }
 
-const { papers, detailed = false } = Astro.props;
+const { papers } = Astro.props;
 ---
 
-<ul class:list={['paper-list', { sheet: detailed }]}>
+<ul class="paper-list sheet">
   {
     papers.map(({ id, data }) => (
       <li>
-        {detailed && data.figure && (
+        {data.figure && (
           <Image
             src={data.figure.image}
             alt={data.figure.alt}
             widths={[360, 720, 1080]}
-            sizes="(max-width: 60rem) 100vw, 360px"
+            sizes="(max-width: 60rem) 100vw, 480px"
           />
         )}
         <div class="detail">
           <h3>
             <a href={`/papers/${id}`}>{data.title}</a>
           </h3>
-          {detailed && <p>{data.summary}</p>}
-          <p class="muted">
-            {data.venue && `${data.venue}, `}
-            <time datetime={data.publishedAt.toISOString()}>
-              {detailed ? formatDate(data.publishedAt) : data.publishedAt.getUTCFullYear()}
-            </time>
+          <p class="publication">
+            <time class="num" datetime={data.publishedAt.toISOString()}>{data.publishedAt.getUTCFullYear()}</time>
+            {data.venue && <span>{data.venue}</span>}
           </p>
-          {detailed ? <p class="muted">{data.tags.join(', ')}</p> : <p>{data.teaser ?? data.summary}</p>}
+          <p class="summary">{data.summary}</p>
+          {data.tags.length > 0 && (
+            <ul class="tag-list" aria-label="Tags">
+              {data.tags.map((tag) => <li>{tag}</li>)}
+            </ul>
+          )}
         </div>
       </li>
     ))

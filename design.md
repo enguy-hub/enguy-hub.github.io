@@ -14,8 +14,9 @@ The look of the whole site. Change it on purpose, and in one place: [src/styles/
 ## Pages
 
 - `tokens.css` holds the colours, sizes and spacing, `base.css` the defaults, and `global.css` the pages.
-- Lists of papers and posts, and each project on the Projects page, sit on the pale sheet (`.sheet`). On the home page,
-  the publications sit on a teal band (`.band-teal`). The teal comes from the logo.
+- Lists of papers and posts, and each project on the Projects page, sit on the pale sheet (`.sheet`). The home page
+  only links to the Research page, from a teal band (`.band-teal`). The teal comes from the logo.
+- On the Research page, the year sits on a teal block next to the journal, and each tag has a thin outline.
 - The home page opens with one block: the greeting on the paper and the text about the work on teal. The seam between
   them has the slant of the project slices.
 - The slanted slices (`.strip`) on the home page show real output of each project. New slices need real output too.

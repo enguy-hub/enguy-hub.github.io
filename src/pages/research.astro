@@ -28,7 +28,7 @@ const categorizedPapers = Object.entries(
     categorizedPapers.map(([category, entries]) => (
       <section class="category">
         <h2>{category}</h2>
-        <PaperList papers={entries} detailed />
+        <PaperList papers={entries} />
       </section>
     ))
   }
