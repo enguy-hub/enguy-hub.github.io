@@ -15,6 +15,19 @@ test('every page has a heading and a description', () => {
   }
 });
 
+test('paper pages have citation tags and their own preview image', async ({ request }) => {
+  const papers = pages.filter(({ file }) => file.startsWith('papers/'));
+  expect(papers.length).toBeGreaterThan(0);
+  const images = papers.map(({ file, html }) => {
+    for (const tag of ['title', 'author', 'publication_date', 'journal_title']) {
+      expect.soft(html, file).toMatch(new RegExp(`<meta name="citation_${tag}" content="[^"]+"`));
+    }
+    return new URL(html.match(/<meta property="og:image" content="([^"]+)"/)?.[1] ?? '').pathname;
+  });
+  expect(new Set(images).size).toBe(papers.length);
+  for (const image of images) expect.soft((await request.get(image)).status(), image).toBe(200);
+});
+
 test('links and files within the site exist', async ({ request }) => {
   const usedBy = new Map<string, string>();
   for (const { file, html } of pages) {

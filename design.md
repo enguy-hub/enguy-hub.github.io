@@ -24,7 +24,10 @@ The look of the whole site. Change it on purpose, and in one place: [src/styles/
 - The slanted slices (`.strip`) on the home page show real output of each project. New slices need real output too.
 - The greeting on the home page has a satellite image in its letters. Use a dark image, so the letters stay readable.
 - Screenshots come from the real demos. Do not draw or retouch them.
-- Figures from papers are shown whole, never cropped, with their credit and licence on the paper's page.
+- Figures from papers are shown whole, never cropped, with their credit and licence on the paper's page. Link previews show
+  the whole figure too, on the colour of the sheet.
+- A paper's page has two columns on wide screens: the text at a comfortable line length and the figure beside it. Phones
+  get one column, with the figure first.
 
 ## Demos
 

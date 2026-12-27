@@ -10,6 +10,7 @@ const {
   title = 'Hien',
   description,
   ogImage,
+  ogImageAlt,
   noindex = false
 } = Astro.props;
 
@@ -24,7 +25,13 @@ const showBlogs = (await getPublishedPosts()).length > 0;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <PageMeta title={title} description={description || defaultDescription} image={ogImage} noindex={noindex} />
+    <PageMeta
+      title={title}
+      description={description || defaultDescription}
+      image={ogImage}
+      imageAlt={ogImageAlt}
+      noindex={noindex}
+    />
     <Fonts />
     <link rel="icon" type="image/png" href="/images/icon.png" />
     <slot name="head" />
