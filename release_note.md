@@ -8,6 +8,15 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #33 · 2026-12-27 · Update the GitHub actions and run checks once per commit
+
+**Changed**
+
+- The checks and the publishing on GitHub use newer versions of the GitHub actions, because the old ones needed Node.js 20,
+  which GitHub is retiring.
+- Each commit in a pull request is checked once instead of twice. Pushes to a branch without a pull request are no longer
+  checked.
+
 ## #32 · 2026-12-27 · Side-by-side Projects page with a question for each project
 
 **Changed**

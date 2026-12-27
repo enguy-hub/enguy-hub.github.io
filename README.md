@@ -99,7 +99,7 @@ See [docs/architecture](docs/architecture/README.md) for diagrams and design not
 ## Configuration
 
 - `.github/workflows/deploy.yml` builds and deploys `dist/` to GitHub Pages. It lints before building to fail fast.
-- `.github/workflows/ci.yml` runs lint, type check, build and browser tests on every push and pull request.
+- `.github/workflows/ci.yml` runs lint, type check, build and browser tests on every pull request to `main` and every push to `main`.
 
 ## Tooling & Quality
 
