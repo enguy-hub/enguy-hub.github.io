@@ -8,6 +8,11 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+**Fixed**
+
+- The 16 remaining security issues in dependencies. `npm audit` now finds none. Four small packages inside Astro, the maps
+  and the diagrams use fixed versions; the site looks and works the same.
+
 ## #26 · 2026-12-26 · Related blog posts fix
 
 **Fixed**
