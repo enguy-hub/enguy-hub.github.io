@@ -1,0 +1,18 @@
+---
+/** The way back: links to the pages above this one, then the name of this page. */
+interface Props {
+  /** From the top down, without the home page. */
+  parents: { href: string; label: string }[];
+  current: string;
+}
+
+const { parents, current } = Astro.props;
+const links = [{ href: '/', label: 'Home' }, ...parents];
+---
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    {links.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+    <li aria-current="page">{current}</li>
+  </ol>
+</nav>

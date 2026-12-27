@@ -14,18 +14,19 @@ const { doc } = Astro.props;
 const { Content, headings } = await render(doc);
 const isOverview = doc.id === 'readme';
 const heading = headings.find(({ depth }) => depth === 1)?.text ?? 'Project architecture';
+const project = (await getCollection('projects')).find(({ data }) => data.architecture?.id === doc.id);
+const parents = [{ href: '/projects', label: 'Projects' }];
+if (project) parents.push({ href: `/projects/${project.id}`, label: project.data.title });
 ---
 
 <BaseLayout
   title={isOverview ? `${heading} – Hien` : `${heading} – Architecture`}
   description={isOverview ? 'How each demo on this site is built.' : `How the ${heading} is built, with diagrams.`}
+  breadcrumbs={{ parents, current: isOverview || project ? 'Architecture' : heading }}
 >
   <article class="article architecture">
-    <nav aria-label="Breadcrumb">
-      <a href="/projects">Projects</a>
-      {!isOverview && <a href="/architecture/">All architecture pages</a>}
-    </nav>
     <Content />
+    {!isOverview && <p><a href="/architecture/">All architecture pages</a></p>}
   </article>
 </BaseLayout>
 
@@ -84,14 +85,6 @@ const heading = headings.find(({ depth }) => depth === 1)?.text ?? 'Project arch
   .architecture {
     max-width: none;
     min-width: 0;
-  }
-
-  .architecture nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-xs) var(--space-lg);
-    margin-bottom: var(--space-xl);
-    font: 500 var(--text-md) / 1.4 var(--font-display);
   }
 
   .architecture h1 {

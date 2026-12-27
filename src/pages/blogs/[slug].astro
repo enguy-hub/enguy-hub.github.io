@@ -16,7 +16,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<BaseLayout title={`${post.data.title} – Hien`} description={post.data.summary}>
+<BaseLayout title={`${post.data.title} – Hien`} description={post.data.summary} breadcrumbs={{ parents: [{ href: '/blogs', label: 'Blogs' }], current: post.data.title }}>
   <header class="page-head">
     <h1 class="long">{post.data.title}</h1>
     <time class="num muted" datetime={post.data.publishedAt.toISOString()}>{formatDate(post.data.publishedAt)}</time>

@@ -10,7 +10,7 @@ The look of the whole site. Change it on purpose, and in one place: [src/styles/
 - One accent, a deep magenta. Use it for the main button, link underlines and the figure that matters. Keep it small.
 - Square corners and thin rules. No shadows, gradients or boxes inside boxes.
 - The header is dark because the logo has white strokes.
-- Labels are in sentence case. No small label above a heading.
+- Labels are in sentence case. No small label above a heading, except the trail back to the pages above (`Breadcrumbs`).
 
 ## Pages
 

@@ -121,7 +121,24 @@ button:disabled {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.2rem 1rem;
+  gap: 0.2rem 0.5rem;
+}
+
+/* The way back: all projects, this project's page, then this demo. */
+.title-block > * + *::before {
+  content: "/" / "";
+  display: inline-block;
+  margin-right: 0.5rem;
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+.title-block h1 a {
+  color: inherit;
+}
+
+.title-block span {
+  color: var(--ink-muted);
 }
 
 .actions,
