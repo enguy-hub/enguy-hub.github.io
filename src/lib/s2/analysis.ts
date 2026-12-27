@@ -13,8 +13,10 @@ const INVALID = new Set([0, 1]);
 
 export const MIN_COVERAGE = 0.95;
 export const MAX_OBSCURED = 0.2;
+/** Most cloud a filmstrip date may have. Not zero, because bright ground is often mistaken for a little cloud. */
+export const MAX_STRIP_CLOUD = 0.01;
+/** Dates offered when none is within that limit. */
 export const STRIP_SIZE = 6;
-const MAX_CHECKED = 36;
 const CONCURRENCY = 6;
 
 export type CheckedScene = Candidate & {
@@ -42,8 +44,10 @@ export type IndexStats = {
 export type SceneSelection = {
   /** Every date that passed the coverage and cloud limits, oldest first. */
   usable: CheckedScene[];
-  /** Up to six of them for the filmstrip, oldest first. */
+  /** For the filmstrip, oldest first: every date within the cloud limit that covers the whole AOI, or the best few when there is none. */
   strip: CheckedScene[];
+  /** True when every date in the strip is within the cloud limit and covers the whole AOI. */
+  withinLimit: boolean;
   checked: number;
   failed: number;
   /** Set when the limits had to be relaxed to show anything. */
@@ -75,17 +79,6 @@ async function checkScene(candidate: Candidate, grid: AoiGrid, signal: AbortSign
   };
 }
 
-/** Split candidates into equal time slices so the picks show change through the whole period. */
-function timeSlices<T extends { date: string }>(items: T[], start: Date, end: Date): T[][] {
-  const slices: T[][] = Array.from({ length: STRIP_SIZE }, () => []);
-  const span = end.getTime() - start.getTime();
-  for (const item of items) {
-    const position = (Date.parse(item.date) - start.getTime()) / span;
-    slices[Math.min(STRIP_SIZE - 1, Math.max(0, Math.floor(position * STRIP_SIZE)))].push(item);
-  }
-  return slices;
-}
-
 /**
  * Six evenly spaced target days, first to last, each taking the nearest free date.
  * Obscured pixels count as extra distance: 1% weighs the same as one day.
@@ -114,13 +107,8 @@ export async function selectScenes(
   // Drop footprints that cannot cover the AOI before reading any pixels.
   const bestFootprint = Math.max(0, ...candidates.map((candidate) => candidate.footprint));
   const requiredFootprint = Math.min(MIN_COVERAGE, bestFootprint - 0.02);
-  const covering = candidates.filter((candidate) => candidate.footprint >= requiredFootprint);
-
-  // Check the least cloudy scenes of each time slice first.
-  const perSlice = MAX_CHECKED / STRIP_SIZE;
-  const toCheck = timeSlices(covering, start, end).flatMap((slice) =>
-    slice.sort((a, b) => a.sceneCloud - b.sceneCloud).slice(0, perSlice)
-  );
+  // A cloudy scene can still be clear over the AOI, so check all the others.
+  const toCheck = candidates.filter((candidate) => candidate.footprint >= requiredFootprint);
 
   const grids = new Map<number, AoiGrid>();
   const gridFor = (epsg: number) => {
@@ -152,9 +140,11 @@ export async function selectScenes(
   const covered = checked.filter((scene) => scene.coverage >= requiredCoverage);
   const clear = covered.filter((scene) => scene.obscured <= MAX_OBSCURED);
   const usable = (clear.length ? clear : covered).sort((a, b) => a.date.localeCompare(b.date));
+  const best = usable.filter((scene) => scene.cloud <= MAX_STRIP_CLOUD && scene.coverage === 1);
   return {
     usable,
-    strip: pickStrip(usable, start, end),
+    strip: best.length ? best : pickStrip(usable, start, end),
+    withinLimit: best.length > 0,
     checked: checked.length,
     failed: toCheck.length - results.filter(Boolean).length,
     relaxed: !clear.length ? 'cloud' : bestCoverage < MIN_COVERAGE ? 'coverage' : null

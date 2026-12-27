@@ -1,8 +1,13 @@
 ---
 import Fonts from '../../components/Fonts.astro';
 import PageMeta from '../../components/PageMeta.astro';
+import { PRESETS } from '../../lib/forest/places';
+import { SEASONS } from '../../lib/forest/seasons';
 import '../../styles/s2-explorer.css';
 import '../../styles/forest-change.css';
+
+// The menus and places are in the page from the start, so nothing moves when the script loads. The script sets the years,
+// which depend on today's date. Until then, an option of the same width keeps their place.
 ---
 
 <!doctype html>
@@ -34,9 +39,11 @@ import '../../styles/forest-change.css';
 
       <div class="stage">
         <div class="view-bar settings">
-          <label>From <select id="before"></select></label>
-          <label>to <select id="after"></select></label>
-          <label>Season <select id="season"></select></label>
+          <label>From <select id="before"><option value="">2020</option></select></label>
+          <label>to <select id="after"><option value="">2020</option></select></label>
+          <label>
+            Season <select id="season">{SEASONS.map(({ label }, i) => <option value={i}>{label}</option>)}</select>
+          </label>
           <button id="run" type="button" disabled>Compare</button>
         </div>
 
@@ -72,6 +79,9 @@ import '../../styles/forest-change.css';
             These pixels are larger than many clearings, so treat the area as a rough guide. Smaller areas give better
             figures.
           </p>
+          <p id="tree-map-note" class="fine" hidden>
+            The tree-cover map is from 2020, so trees lost before then may be missing from this figure.
+          </p>
           <label class="check"><input id="highlight" type="checkbox" checked /> Highlight on the map</label>
           <label class="slider">
             <span>Smallest drop to count: <output id="threshold-value" for="threshold"></output></span>
@@ -86,7 +96,16 @@ import '../../styles/forest-change.css';
 
         <section class="intro">
           <h2>Places in Thừa Thiên Huế</h2>
-          <div id="presets" class="presets"></div>
+          <div id="presets" class="presets">
+            {
+              PRESETS.map(({ label, note }) => (
+                <button type="button" disabled>
+                  <strong>{label}</strong>
+                  <span>{note}</span>
+                </button>
+              ))
+            }
+          </div>
           <p class="fine">
             Or draw an area up to 400 km², anywhere. A comparison downloads roughly 50 to 150 MB of imagery, so Wi-Fi is
             best.

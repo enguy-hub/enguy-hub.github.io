@@ -44,7 +44,8 @@ export async function openAsset(scene: SceneItem, asset: string): Promise<GeoTIF
   const { token } = await getSas(scene.collection);
   const cached = opened.get(href);
   if (cached?.token === token) return cached.file;
-  const file = GeoTIFF.fromUrl(`${href}?${token}`);
+  // Reads answered from the browser's cache come without the ETag, so the library takes the file for a changed one.
+  const file = GeoTIFF.fromUrl(`${href}?${token}`, { requestInit: { cache: 'no-store' } });
   opened.set(href, { token, file });
   file.catch(() => {
     if (opened.get(href)?.file === file) opened.delete(href);

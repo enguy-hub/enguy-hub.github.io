@@ -1065,6 +1065,13 @@
   border-top: 1px solid var(--line);
 }
 
+/* Where the credits reach under the legend, lift it above them. */
+@media (max-width: 1240px) {
+  .solar .map-legend {
+    bottom: 44px;
+  }
+}
+
 /* Opened credits go over the legend, not under it. */
 .solar .maplibregl-ctrl-bottom-right {
   z-index: 3;

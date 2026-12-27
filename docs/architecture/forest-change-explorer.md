@@ -91,6 +91,7 @@ Image search, access tokens, drawing and messages come from [`src/lib/s2`](../..
 - **The same season in both years.** Otherwise normal seasonal change would look like loss. The default, February to
   August, avoids Huế's rainy season.
 - **Join tiles and map zones.** Huế lies across 108°E, where two UTM zones meet. Every image is read onto one common grid.
+- **Years from 2016.** Sentinel-2 images begin in June 2015, but only a few exist for that year.
 - **Pixel size follows the area.** Up to about 13 km across uses 20 m pixels. Larger areas use 40 to 160 m, which is what
   makes the whole province possible.
 - **Two stacked maps.** The upper one shows the second year and is clipped at the divider.
@@ -124,6 +125,7 @@ a single number.
 
 - Loss is not always deforestation: harvested plantations, fire, drought and landslides can look the same.
 - Only the net change between the two years shows.
-- WorldCover exists for 2020 and 2021 only, so trees planted later are not included.
+- WorldCover exists for 2020 and 2021 only, so trees planted later are not included. Trees lost before 2020 may be missing
+  too, and the page says so when the first year is earlier.
 - WorldCover counts plantations as trees.
 - A comparison downloads roughly 50 to 150 MB.

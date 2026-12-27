@@ -8,6 +8,24 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #37 · 2026-12-27 · More dates and years in the satellite demos, and steadier pages
+
+**Changed**
+
+- The Forest Change Explorer offers years from 2016, the first full year of Sentinel-2 images, instead of 2019. For first
+  years before 2020 it warns that some earlier loss may be missing.
+- The Sentinel-2 Explorer checks every date of the last year instead of six months, and shows all that have at most 1%
+  cloud and cover the whole area instead of six of them. If there are none, it shows the clearest ones and says so.
+  A note reminds visitors that some cloud can be missed.
+- The Projects page shows a new picture of the Sentinel-2 Explorer.
+
+**Fixed**
+
+- The map and buttons of the Forest Change Explorer and the Sentinel-2 Explorer no longer jump while the page loads.
+- The Forest Change Explorer no longer drops readable images from large areas, such as the whole province. The browser's
+  cache made them look as if they had changed.
+- In the solar demo, the map credits no longer cover part of the legend.
+
 ## #36 · 2026-12-27 · Show the way back on every page below the main ones
 
 **Added**

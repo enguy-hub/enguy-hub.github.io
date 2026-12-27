@@ -13,19 +13,15 @@ import { compare, findLoss, readTrees, treeMapYear, type Change } from './change
 import { buildComposite, type Composite, type Season } from './composite';
 import { writeGeoTiff } from './geotiff';
 import { HUE, PRESETS } from './places';
+import { SEASONS } from './seasons';
 import { gridPointsIn, type GridPoints } from './warp';
 
 const MAX_AREA_KM2 = 400;
 /** Areas wider than this many 20 m pixels use coarser ones. */
 const MAX_PIXELS = 640;
-const FIRST_YEAR = 2019;
+/** The archive's first full year. Images begin in June 2015, but only a few exist for that year. */
+const FIRST_YEAR = 2016;
 const START_HINT = 'Choose a place in Huế, or draw your own area.';
-const SEASONS: Season[] = [
-  { label: 'February to August (Huế dry season)', firstMonth: 2, lastMonth: 8 },
-  { label: 'January to April', firstMonth: 1, lastMonth: 4 },
-  { label: 'May to September', firstMonth: 5, lastMonth: 9 },
-  { label: 'All year', firstMonth: 1, lastMonth: 12 }
-];
 /** Colours for a small to a large fall in NBR. */
 const RAMP = [[255, 225, 77], [255, 128, 26], [214, 20, 60]];
 const RAMP_END = 0.8;
@@ -341,21 +337,14 @@ function renderDetails() {
     })
   );
   element('coarse-note').hidden = grid.resolution <= 40;
+  element('tree-map-note').hidden = before.year >= treeYear;
 }
 
 // ---------------------------------------------------------------- controls
 
-for (const preset of PRESETS) {
-  const button = document.createElement('button');
-  const label = document.createElement('strong');
-  const note = document.createElement('span');
-  button.type = 'button';
-  button.disabled = true;
-  label.textContent = preset.label;
-  note.textContent = preset.note;
-  button.append(label, note);
-  button.addEventListener('click', () => void openArea(preset.area, preset.label));
-  ui.presets.append(button);
+for (const [i, button] of ui.presets.querySelectorAll('button').entries()) {
+  const { area: polygon, label } = PRESETS[i];
+  button.addEventListener('click', () => void openArea(polygon, label));
 }
 
 function fillYears() {
@@ -378,7 +367,6 @@ function settingsChanged() {
   ui.run.disabled = !area;
 }
 
-ui.season.append(...SEASONS.map(({ label }, i) => new Option(label, String(i))));
 fillYears();
 for (const select of [ui.season, ui.before, ui.after]) select.addEventListener('change', settingsChanged);
 ui.run.addEventListener('click', () => void run());
