@@ -8,6 +8,35 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+**Added**
+
+- The Projects page has a panel for each project. The Forest Change Explorer shows a satellite image of Nam Đông in 2020
+  and 2026 with a divider to drag.
+- The greeting on the home page shows a satellite image of forest in Nam Đông through its letters.
+- The home page shows a slice of real output from each project, with a button to all of them, and lists the publications.
+- Screenshots of each project, on the Projects page and on the project's own page. Project names now link to that page,
+  which also links to the demo and its architecture.
+- Papers have a short description on the home page. The Research page also shows a figure from each paper whose licence
+  allows sharing, and the paper's own page shows it larger, with its caption, credit and licence.
+- A link to skip to the content, and a mark in the menu for the current section.
+- A table that shows how the Forest Change Explorer differs from the paper on Huế, on the project's page, and notes
+  about it on the Projects page and in the demo.
+
+**Changed**
+
+- A new design for the whole site, with a light background and one accent colour. The rules are in
+  [design.md](design.md). The demos work as before, in matching colours and fonts.
+- Text in the solar demo is larger.
+- The preview image for shared links and the description for search engines match the new home page.
+- Papers on the Research page open their own page on this site, which links to the publication.
+- Each paper's page explains the work in plain words, with how it was done and what it found, instead of the abstract.
+- The chapter on legend harmonization has its correct date, 2024, and links to the free PDF's page. The summary of the
+  pollination paper now matches its results.
+
+**Removed**
+
+- The old background picture, which no page uses any more.
+
 ## #28 · 2026-12-27 · Documentation corrections
 
 **Fixed**

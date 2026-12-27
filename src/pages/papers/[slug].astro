@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import { formatDate } from '../../utils/formatDate';
 
@@ -13,27 +14,34 @@ export async function getStaticPaths() {
 
 const { paper } = Astro.props;
 const { Content } = await render(paper);
-const { title, summary, venue } = paper.data;
+const { title, summary, venue, figure } = paper.data;
 const description = summary || (venue ? `Research paper published in ${venue}.` : undefined);
 ---
 
 <BaseLayout title={`${title} – Research`} description={description}>
-  <article class="surface surface--glow prose" style="font-size:1.05rem;">
-    <div class="eyebrow">Research</div>
-    <h1>{paper.data.title}</h1>
-    <time dateTime={paper.data.publishedAt.toISOString()} style={{ color: 'var(--fg-muted)', fontSize: '0.9rem' }}>
-      {formatDate(paper.data.publishedAt)}
-    </time>
-    {paper.data.venue && (
-      <p style={{ marginTop: '0.6rem', color: 'var(--primary)', fontWeight: 600 }}>{paper.data.venue}</p>
-    )}
-    <Content />
+  <header class="page-head">
+    <h1 class="long">{title}</h1>
+    {venue && <p class="lead">{venue}</p>}
+    <time class="num muted" datetime={paper.data.publishedAt.toISOString()}>{formatDate(paper.data.publishedAt)}</time>
     {paper.data.link && (
-      <p style={{ marginTop: '1.6rem' }}>
-        <a href={paper.data.link} target="_blank" rel="noreferrer">
-          Read the publication ↗
-        </a>
-      </p>
+      <div class="links">
+        <a href={paper.data.link} target="_blank" rel="noreferrer">Read the publication</a>
+      </div>
     )}
+  </header>
+  {figure && (
+    <figure class="paper-figure">
+      <Image src={figure.image} alt={figure.alt} widths={[480, 800, 1200, 1725]} sizes="(max-width: 60rem) 100vw, 800px" loading="eager" />
+      <figcaption>
+        <p>{figure.caption}</p>
+        <p class="muted">
+          <a href={figure.source} target="_blank" rel="noreferrer">{figure.credit}</a>,
+          <a href={figure.licenseUrl} target="_blank" rel="noreferrer">{figure.license}</a>
+        </p>
+      </figcaption>
+    </figure>
+  )}
+  <article class="article">
+    <Content />
   </article>
 </BaseLayout>

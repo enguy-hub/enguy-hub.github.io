@@ -9,7 +9,6 @@ import '../../styles/solar-yield.css';
 >
   <div class="solar">
     <section class="intro">
-      <p class="eyebrow">Mercedes-Benz Factory 56 · Sindelfingen, Germany</p>
       <h1>What might Factory 56’s<br />rooftop solar produce?</h1>
       <p>Estimate long-term PV output for the real factory using public European solar-resource data. Compare it with Mercedes-Benz’s published energy figures for the wider Mercedes-Benz Werk Sindelfingen site—without treating those site totals as Factory 56 meter data.</p>
     </section>
@@ -19,18 +18,18 @@ import '../../styles/solar-yield.css';
       <p class="explain-lede">The page combines company statements, reported site totals, and a solar model. These describe different things.</p>
       <div class="explain-grid">
         <article class="evidence-card evidence-claim">
-          <div class="evidence-tag">Company statement · building level</div>
           <h3>Factory 56</h3>
+          <div class="evidence-tag">Company statement · building level</div>
           <p>Mercedes-Benz reports rooftop PV covers around 30% of Factory 56’s annual electricity demand. It also lists 12,000 PV modules with total rated capacity above 5,000 kWp and a 1,400 kWh battery. Exact capacity and measured output are not published here.</p>
         </article>
         <article class="evidence-card evidence-reported">
-          <div class="evidence-tag">EMAS report · whole site · 2024</div>
           <h3>Mercedes-Benz Werk Sindelfingen</h3>
+          <div class="evidence-tag">EMAS report · whole site · 2024</div>
           <p>These are reported annual totals for the wider works—not Factory 56 alone. They provide site context, not building-level consumption or solar production.</p>
         </article>
         <article class="evidence-card evidence-modeled">
-          <div class="evidence-tag">This demo · hypothetical model</div>
           <h3>PV energy estimate</h3>
+          <div class="evidence-tag">This demo · hypothetical model</div>
           <p>ERA5 historical weather and pvlib estimate annual electricity for the PV peak power, tilt, and direction you select. The result is modeled potential—not observed Factory 56 production.</p>
         </article>
       </div>
@@ -47,8 +46,8 @@ import '../../styles/solar-yield.css';
         <p class="boundary-detail">The 2.24 km² is the area enclosed by the OpenStreetMap outline for Mercedes-Benz Werk Sindelfingen (way 431028336). This community-mapped outline is not an official, surveyed property boundary, so 9.8% is only a rough comparison of ground-area figures. It does not mean Factory 56 is 9.8% of the site’s floor space, production, energy use, or PV generation.</p>
         <p class="boundary-detail"><strong>Keep the energy figures separate:</strong> the ~30% is a Factory 56 demand-coverage claim; EMAS figures cover the whole works in 2024; the solar model estimates output for selected system settings.</p>
         <div class="boundary-sources">Area sources:
-          <a href="https://group.mercedes-benz.com/company/production/production-network/opening-factory-56.html" target="_blank" rel="noreferrer">Mercedes-Benz Factory 56 facts ↗</a> ·
-          <a href="https://www.openstreetmap.org/way/431028336" target="_blank" rel="noreferrer">OpenStreetMap works-area outline ↗</a>
+          <a href="https://group.mercedes-benz.com/company/production/production-network/opening-factory-56.html" target="_blank" rel="noreferrer">Mercedes-Benz Factory 56 facts</a> ·
+          <a href="https://www.openstreetmap.org/way/431028336" target="_blank" rel="noreferrer">OpenStreetMap works-area outline</a>
         </div>
       </aside>
       <div class="unit-heading">Understanding the PV energy units</div>
@@ -107,8 +106,8 @@ import '../../styles/solar-yield.css';
           </div>
           <div class="scope-note">Mercedes-Benz reports 12,000 PV modules with total rated capacity above 5,000 kWp, but not the exact installed capacity, Factory 56’s annual electricity use in MWh/year, or a measured PV generation time series. The ~30% claim therefore cannot be independently checked with this demo.</div>
           <div class="scope-note">
-            <a class="site-source" href="https://group.mercedes-benz.com/company/mercedes-benz-energy/news/factory-56.html" target="_blank" rel="noreferrer">Mercedes-Benz · PV and storage at Factory 56 ↗</a><br />
-            <a class="site-source" href="https://group.mercedes-benz.com/company/production/production-network/opening-factory-56.html" target="_blank" rel="noreferrer">Mercedes-Benz · Factory 56 at Sindelfingen ↗</a>
+            <a class="site-source" href="https://group.mercedes-benz.com/company/mercedes-benz-energy/news/factory-56.html" target="_blank" rel="noreferrer">Mercedes-Benz · PV and storage at Factory 56</a><br />
+            <a class="site-source" href="https://group.mercedes-benz.com/company/production/production-network/opening-factory-56.html" target="_blank" rel="noreferrer">Mercedes-Benz · Factory 56 at Sindelfingen</a>
           </div>
         </article>
 
@@ -141,7 +140,7 @@ import '../../styles/solar-yield.css';
           </div>
           <div class="report-note">The EMAS report also says CHP-generated electricity and steam met 61.2% of the works’ electricity demand. This is a separate CHP figure, not the PV share.</div>
           <div class="scope-note">Whole-site ratios help show scale; they do not measure Factory 56’s solar coverage, self-consumption, or performance.<br />
-            <a class="site-source" href="https://group.mercedes-benz.com/dokumente/nachhaltigkeit/produktion/2026-11-17-uwe-sindelfingen-mb-2025-web.pdf" target="_blank" rel="noreferrer">Mercedes-Benz Werk Sindelfingen · EMAS statement ↗</a>
+            <a class="site-source" href="https://group.mercedes-benz.com/dokumente/nachhaltigkeit/produktion/2026-11-17-uwe-sindelfingen-mb-2025-web.pdf" target="_blank" rel="noreferrer">Mercedes-Benz Werk Sindelfingen · EMAS statement</a>
           </div>
         </article>
       </div>
@@ -240,7 +239,7 @@ import '../../styles/solar-yield.css';
         <div class="chart-legend"><span><i class="line-key"></i>Precomputed main estimate · ERA5 + pvlib</span></div>
       </div>
       <svg id="yield-chart" viewBox="0 0 800 190" preserveAspectRatio="none" role="img" aria-label="Monthly modeled Factory 56 PV energy estimate"></svg>
-      <p class="chart-note"><strong>How to read it:</strong> The horizontal axis lists the months; the vertical axis is energy generated during that month, in kWh. Each green bar is the average total for that calendar month across 2014–2023, scaled to the selected capacity. For example, January shows the average January total—not a daily value or actual Factory 56 meter data.</p>
+      <p class="chart-note"><strong>How to read it:</strong> The horizontal axis lists the months; the vertical axis is energy generated during that month, in kWh. Each bar is the average total for that calendar month across 2014–2023, scaled to the selected capacity. For example, January shows the average January total—not a daily value or actual Factory 56 meter data.</p>
       <p class="chart-note"><strong>Static model:</strong> the bars use bundled Open-Meteo ERA5 + pvlib results. A PVGIS comparison is not included in this static build.</p>
       <p id="model-note" class="model-note">Loading bundled model data…</p>
     </article>

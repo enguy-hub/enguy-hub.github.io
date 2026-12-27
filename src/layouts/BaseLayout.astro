@@ -1,20 +1,20 @@
 ---
 import '../styles/global.css';
+import Fonts from '../components/Fonts.astro';
 import Footer from '../components/Footer.jsx';
 import Header from '../components/Header.jsx';
 import PageMeta from '../components/PageMeta.astro';
 import { getPublishedPosts } from '../utils/blogPosts';
 
 const {
-  title = 'HiEN',
+  title = 'Hien',
   description,
   ogImage,
-  noindex = false,
-  bodyClass = 'theme-geospatial'
+  noindex = false
 } = Astro.props;
 
 const defaultDescription =
-  'Independent software and data engineer building open-source tools for environmental, climate, earth observation and ecological data.';
+  'Independent software and data engineer. I combine earth observation with climate science, biology, ecology and other fields to better understand the world we live in.';
 
 const showBlogs = (await getPublishedPosts()).length > 0;
 ---
@@ -25,18 +25,14 @@ const showBlogs = (await getPublishedPosts()).length > 0;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <PageMeta title={title} description={description || defaultDescription} image={ogImage} noindex={noindex} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <Fonts />
     <link rel="icon" type="image/png" href="/images/icon.png" />
     <slot name="head" />
   </head>
-  <body class={bodyClass}>
-    <Header showBlogs={showBlogs} />
-    <main>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <Header showBlogs={showBlogs} currentPath={Astro.url.pathname} />
+    <main id="content">
       <slot />
     </main>
     <Footer />

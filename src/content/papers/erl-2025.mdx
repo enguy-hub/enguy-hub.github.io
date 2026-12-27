@@ -1,10 +1,19 @@
 ---
 title: "Forest dynamics mapping in central Vietnam from 1988 to 2022 using Landsat time-series data"
 summary: "Maps forest change in Huế, central Vietnam, from 1988 to 2022 using Landsat time series. Stable forest cover fell from 58.3% in 1993 to 48.9% in 2022, while degraded forest grew from 11.7% to 18.0%."
+teaser: "Satellite images from 1988 to 2022 show where Huế lost its forest, how much was degraded, and when it happened."
 category: "Earth Observation"
 venue: "Environmental Research Letters"
 publishedAt: "2025-06-16"
 link: "https://iopscience.iop.org/article/10.1088/1748-9326/ade0d2"
+figure:
+  image: "../../assets/papers/erl-2025.jpg"
+  alt: "Map of Huế with disrupted forest coloured by period, from green for 1988 to 1993 to red for 2018 to 2022"
+  caption: "Forest disruption in Huế from 1988 to 2022. The colours show the period in which it happened."
+  credit: "Figure 6 in Nguyen et al. (2025), Environmental Research Letters"
+  source: "https://doi.org/10.1088/1748-9326/ade0d2"
+  license: "CC BY 4.0"
+  licenseUrl: "https://creativecommons.org/licenses/by/4.0/"
 tags:
   - remote-sensing
   - earth-observation
@@ -14,18 +23,30 @@ tags:
 draft: false
 ---
 
-Forests provide essential ecosystem services, including biodiversity conservation, climate regulation, 
-and livelihoods for millions of people worldwide. This study provides a comprehensive analysis of 
-land-use and land-cover (LULC) changes with a focus on forest cover changes in Huế, central Vietnam, 
-over the period from 1988 to 2022. Huế is a region of ecological and cultural significance, 
-home to diverse forest ecosystems that play a critical role in water regulation, flood mitigation, 
-and soil stabilization. The province’s forests also support rich biodiversity and provide vital resources
-for local livelihoods. By leveraging time-series Landsat observations and employing the continuous change 
-detection and classification—spectral mixture analysis method, we synthesized multi-decadal geospatial data 
-to track and categorize forest dynamics. The results indicate substantial LULC changes, highlighted by a 
-significant reduction in stable forest cover from 58.3% in 1993 to 48.9% in 2022, accompanied by an increase 
-in degraded forests from 11.7% to 18.0%. Peak forest loss was recorded at 1.5% by the end of 2013. 
-The study discusses economic expansion, infrastructure development, climate variability, and agricultural 
-intensification as key drivers of forest cover change. The findings underscore the importance of sustainable 
-land management practices and provide actionable insights to inform policy development, particularly in 
-regions with complex socio-economic and ecological interactions.
+Forests in Huế, in central Vietnam, hold water in the hills, reduce floods, protect the soil and support many people's
+livelihoods. They have changed a lot since the late 1980s, but a map from a single year cannot show when or how.
+
+This paper follows the forest through 34 years of satellite images, from 1988 to 2022.
+
+## How it works
+
+1. **Map the land.** Landsat images from eight years between 1988 and 2022 show where there was forest, cropland, water
+   and other land.
+2. **Find the disturbances.** A method called CCDC-SMA follows each spot through all the images and notes when the
+   forest canopy suddenly changed.
+3. **Combine the two.** Each five-year period gets a map of forest that was stable, degraded, lost or gained. The last
+   period is one year shorter.
+
+## What we found
+
+- Stable forest fell from 58.3% of the area in the first period, up to 1993, to 48.9% in the last, up to 2022.
+- Degraded forest grew from 11.7% to 18.0%.
+- Forest loss was highest between 2008 and 2013, at 1.5% of the area.
+
+The paper discusses several likely causes: a growing economy, farming, tree plantations, new hydropower dams, and storms
+and floods.
+
+## See the maps
+
+The maps are online in an [interactive viewer](https://hiennguyendong.users.earthengine.app/view/favn-forestchange-1988-2022-en),
+also [in Vietnamese](https://hiennguyendong.users.earthengine.app/view/favn-forestchange-1988-2022-vn).

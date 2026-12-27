@@ -1,52 +1,78 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import { getPublishedPosts } from "../utils/blogPosts";
+import { getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import forest from '../assets/projects/nam-dong-2020.jpg';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PaperList from '../components/PaperList.astro';
+import ProjectStrip from '../components/ProjectStrip.astro';
+import { getPublishedPosts } from '../utils/blogPosts';
 
 const hasPosts = (await getPublishedPosts()).length > 0;
+
+// Shows through the letters of the greeting.
+const letters = await getImage({ src: forest, width: 1600 });
+
+const papers = (await getCollection('papers', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime()
+);
 ---
 
-<BaseLayout title="HiEN">
-  <section class="surface surface--glow hero">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <div class="eyebrow">Xin chào !!!</div>
-        <h1>I’m HiEN</h1>
-        <p class="prose">
-          I’m an independent software and data engineer focused on
-          environmental, climate, earth observation, and ecological data
-          challenges. I like building practical, open-source tools that bridge
-          software engineering, analytics, and geospatial science to push
-          environmental intelligence forward.
-        </p>
-        <p class="prose">
-          My projects usually translate messy datasets into decision-ready
-          systems—remote sensing workflows, conservation monitoring platforms,
-          climate-risk dashboards, or resilient urban analytics. Whatever the
-          form factor, the goal stays the same: useful software for
-          environmental insight and action.
-        </p>
-        <p class="prose">
-          You can explore my code on <a
-            href="https://github.com/enguy-hub"
-            target="_blank">GitHub</a
-          >, review my research trail on
-          <a
-            href="https://www.researchgate.net/profile/Hien-Nguyen-153"
-            target="_blank">ResearchGate</a
-          >, and connect professionally on
-          <a href="https://www.linkedin.com/in/hien-nguyen--/" target="_blank"
-            >LinkedIn</a
-          >. I’m always up for conversations about climate tech, remote sensing,
-          and open science.
-        </p>
-        <div class="hero-actions">
-          <a class="cta-button" href="/projects">
-            Explore Projects
-            <span aria-hidden="true">↗</span>
-          </a>
-          {hasPosts && <a class="ghost-button" href="/blogs">Latest Blogs</a>}
+<BaseLayout title="Hien">
+  <div class="home">
+    <section class="hero">
+      <h1 style={`--letters: url("${letters.src}")`}><span>Xin chào,</span> <span>I’m Hien</span></h1>
+      <div class="hero-text">
+        <p class="tagline">I like turning views from space into answers on the ground.</p>
+        <div>
+          <p class="lead">
+            Independent software and data engineer. I combine earth observation with climate science, biology, ecology and
+            other fields to better understand the world we live in.
+          </p>
+          {
+            hasPosts && (
+              <div class="actions">
+                <a class="btn" href="/blogs">Latest blogs</a>
+              </div>
+            )
+          }
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section class="band band-teal about" aria-labelledby="about">
+      <h2 id="about">Useful software for environmental insight and action</h2>
+      <div class="prose">
+        <p>
+          I enjoy building and working on practical, open-source tools that bring together software engineering, analytics,
+          and geospatial science to push environmental intelligence forward.
+        </p>
+        <p>
+          My projects usually translate messy datasets into decision-ready systems: remote sensing workflows, conservation
+          monitoring platforms, climate-risk dashboards, or resilient urban analytics.
+        </p>
+        <p>
+          You can explore my code on <a href="https://github.com/enguy-hub" target="_blank">GitHub</a>, review my research
+          trail on <a href="https://www.researchgate.net/profile/Hien-Nguyen-153" target="_blank">ResearchGate</a>, and
+          connect professionally on <a href="https://www.linkedin.com/in/hien-nguyen--/" target="_blank">LinkedIn</a>. I’m
+          always up for conversations about climate tech, remote sensing, and open science.
+        </p>
+      </div>
+    </section>
+
+    <section class="to-projects" aria-labelledby="projects">
+      <div class="section-head">
+        <h2 id="projects">Projects from my free time</h2>
+        <a class="btn btn-primary" href="/projects">Explore projects</a>
+      </div>
+      <ProjectStrip />
+    </section>
+
+    <section class="band band-teal" aria-labelledby="papers">
+      <div class="section-head">
+        <h2 id="papers">Published research</h2>
+        <div class="links"><a href="/research">Read the summaries</a></div>
+      </div>
+      <PaperList papers={papers} />
+    </section>
+  </div>
 </BaseLayout>

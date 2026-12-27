@@ -2,14 +2,18 @@
 
 /* Everything sits under .solar, so nothing here changes the shared header and footer. */
 .solar {
-  --panel: #17211d;
-  --line: var(--border);
-  --text: var(--fg);
-  --muted: var(--fg-muted);
-  --lime: #c7f36b;
-  --mint: #73d8ad;
-  --blue: #8eb4ff;
-  --orange: #f2b66d;
+  --panel: var(--color-sheet);
+  --well: var(--color-well);
+  --line: var(--color-rule);
+  --text: var(--color-ink);
+  --muted: var(--color-muted);
+  /* What a figure is: our model, a report, a company statement, or a mapped area. */
+  --modeled: var(--color-accent);
+  --reported: oklch(40% 0.08 175);
+  --claimed: oklch(42% 0.1 250);
+  --mapped: oklch(43% 0.1 55);
+  /* The outline colour in src/lib/solar/map.ts. */
+  --outline: oklch(81% 0.11 70);
   position: relative;
   z-index: 1;
   min-width: 0;
@@ -29,6 +33,7 @@
 
 .solar h2,
 .solar h3 {
+  max-width: none;
   line-height: 1.3;
 }
 
@@ -40,7 +45,7 @@
 }
 
 .solar .map-boundary-status.error {
-  color: var(--orange);
+  color: var(--mapped);
 }
 
 .solar button {
@@ -55,7 +60,7 @@
 .solar .card {
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-pill);
   overflow: hidden;
 }
 
@@ -80,12 +85,12 @@
 }
 
 .solar .card-title {
-  font-size: 13px;
-  font-weight: 620;
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .solar .card-meta {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
   text-align: right;
 }
@@ -94,7 +99,7 @@
   position: relative;
   flex: 1;
   min-height: 500px;
-  background: #d8ded5;
+  background: var(--color-paper-3);
 }
 
 .solar #map {
@@ -109,12 +114,12 @@
   bottom: 14px;
   display: grid;
   gap: 7px;
-  background: #17211def;
-  border: 1px solid #415148;
-  border-radius: 8px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
   padding: 10px 12px;
-  font-size: 10px;
-  color: #e8ede4;
+  font-size: 12px;
+  color: var(--text);
 }
 
 .solar .map-legend-item {
@@ -128,8 +133,8 @@
   height: 8px;
   margin-right: 7px;
   border-radius: 50%;
-  background: var(--lime);
-  box-shadow: 0 0 0 3px #c7f36b30;
+  background: var(--modeled);
+  box-shadow: none;
 }
 
 .solar .boundary-line-key {
@@ -137,27 +142,27 @@
   width: 13px;
   height: 3px;
   margin-right: 7px;
-  border-radius: 2px;
-  background: var(--orange);
+  border-radius: var(--radius-pill);
+  background: var(--outline);
 }
 
 .solar .map-foot {
   padding: 11px 15px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
   border-top: 1px solid var(--line);
 }
 
 .solar a {
   text-decoration: underline;
-  color: var(--lime);
+  color: var(--modeled);
 }
 
 .solar .site-source {
   display: inline-block;
   margin-top: 10px;
-  font-size: 10px;
+  font-size: 12px;
   text-decoration: none;
 }
 
@@ -182,7 +187,7 @@
 
 .solar .section-head span {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .solar .scope-grid {
@@ -193,9 +198,8 @@
 }
 
 .solar .scope-card {
-  background: #1b2721;
-  border: 1px solid var(--line);
-  border-radius: 9px;
+  background: var(--well);
+  border-radius: var(--radius-pill);
   overflow: hidden;
 }
 
@@ -206,13 +210,13 @@
 
 .solar .scope-head h3 {
   margin: 0;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .solar .scope-head p {
   margin: 5px 0 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.45;
 }
 
@@ -224,47 +228,47 @@
 }
 
 .solar .factory-metric {
-  background: #1b2721;
+  background: var(--well);
   padding: 14px 15px;
   min-height: 91px;
 }
 
 .solar .factory-value {
+  font-family: var(--font-outlier);
   font-size: 21px;
-  letter-spacing: -.04em;
+  letter-spacing: -.02em;
   margin-bottom: 5px;
 }
 
 .solar .factory-label {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.45;
 }
 
 .solar .factory-metric-battery {
-  border-top: 3px solid var(--blue);
-  background: linear-gradient(145deg, #202d38, #1b2721 78%);
+  background: var(--well);
 }
 
 .solar .factory-metric-battery .factory-value {
-  color: var(--blue);
+  color: var(--claimed);
   font-size: 25px;
-  font-weight: 750;
+  font-weight: 500;
 }
 
 .solar .factory-metric-battery .metric-unit {
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .solar .factory-metric-battery .factory-label {
   color: var(--text);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .solar .scope-note {
   padding: 11px 15px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.55;
 }
 
@@ -273,9 +277,10 @@
 }
 
 .solar .metric-unit {
-  font-size: 10px;
+  font-family: var(--font-body);
+  font-size: 12px;
   color: var(--muted);
-  font-weight: 450;
+  font-weight: 400;
   letter-spacing: 0;
 }
 
@@ -284,9 +289,9 @@
 }
 
 .solar .estimate-section .section-head span {
-  color: var(--lime);
-  font-size: 11px;
-  font-weight: 650;
+  color: var(--modeled);
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .solar .estimate-content {
@@ -295,7 +300,7 @@
 
 .solar .estimate-lede {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.6;
   margin: 0 0 18px;
 }
@@ -303,12 +308,10 @@
 .solar .static-data-note {
   margin: 0 0 18px;
   padding: 12px 14px;
-  border: 1px solid #71964c66;
-  border-left: 3px solid var(--lime);
-  border-radius: 7px;
-  background: #1b2721;
-  color: #c4d0c4;
-  font-size: 11px;
+  border-radius: var(--radius-pill);
+  background: var(--well);
+  color: var(--muted);
+  font-size: 13px;
   line-height: 1.55;
 }
 
@@ -331,40 +334,36 @@
 
 .solar .calc-step {
   padding: 14px;
-  border: 1px solid var(--line);
-  border-top: 2px solid #526c40;
-  border-radius: 8px;
-  background: #1b2721;
+  border-radius: var(--radius-pill);
+  background: var(--well);
 }
 
 .solar .calc-step strong {
   display: block;
-  color: var(--lime);
-  font-size: 12px;
+  color: var(--modeled);
+  font-size: 14px;
   margin-bottom: 7px;
 }
 
 .solar .calc-step p {
   margin: 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.55;
 }
 
 .solar .formula-box {
   margin-top: 12px;
   padding: 16px;
-  border: 1px solid #526c40;
-  border-left: 5px solid var(--lime);
-  border-radius: 9px;
-  background: linear-gradient(120deg, #263323, #1b2721 72%);
+  border-radius: var(--radius-pill);
+  background: var(--well);
 }
 
 .solar .formula-title {
   display: block;
-  color: var(--lime);
-  font-size: 13px;
-  font-weight: 750;
+  color: var(--modeled);
+  font-size: 15px;
+  font-weight: 600;
   margin-bottom: 10px;
 }
 
@@ -381,85 +380,82 @@
   gap: 4px;
   padding: 9px 10px;
   border: 1px solid var(--line);
-  border-radius: 7px;
-  background: #17211d;
+  border-radius: var(--radius-pill);
+  background: var(--panel);
 }
 
 .solar .formula-term span {
   color: var(--muted);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .06em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .solar .formula-term strong {
-  font-size: 13px;
+  font-size: 15px;
   white-space: nowrap;
 }
 
 .solar .formula-yield strong {
-  color: var(--blue);
+  color: var(--claimed);
 }
 
 .solar .formula-capacity strong {
-  color: var(--mint);
+  color: var(--reported);
 }
 
 .solar .formula-output strong {
-  color: var(--lime);
+  color: var(--modeled);
 }
 
 .solar .formula-operator {
   color: var(--text);
   font-size: 16px;
-  font-weight: 750;
+  font-weight: 600;
   white-space: nowrap;
 }
 
 .solar .formula-explain {
   margin: 10px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.5;
 }
 
 .solar .formula-example {
   margin-top: 12px;
   padding: 11px 12px;
-  border-radius: 7px;
-  background: #17211d;
+  border-radius: var(--radius-pill);
+  background: var(--panel);
   color: var(--text);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.6;
 }
 
 .solar .formula-example strong {
-  font-weight: 750;
+  font-weight: 600;
 }
 
 .solar .formula-example .example-yield {
-  color: var(--blue);
+  color: var(--claimed);
 }
 
 .solar .formula-example .example-capacity {
-  color: var(--mint);
+  color: var(--reported);
 }
 
 .solar .formula-example .example-output {
-  color: var(--lime);
+  color: var(--modeled);
 }
 
 .solar .control-panel {
   padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: #1b2721;
+  border-radius: var(--radius-pill);
+  background: var(--well);
 }
 
 .solar .control-panel h3 {
   margin: 0 0 12px;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .solar .controls {
@@ -472,7 +468,7 @@
 .solar .control-label {
   display: block;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   margin-bottom: 6px;
 }
 
@@ -480,34 +476,28 @@
 .solar select {
   width: 100%;
   color: var(--text);
-  background: #1b2721;
-  border: 1px solid var(--line);
-  border-radius: 7px;
+  background: var(--panel);
+  border: 1px solid var(--muted);
+  border-radius: var(--radius-pill);
   padding: 9px 10px;
-  outline: none;
-  font-size: 11px;
-}
-
-.solar input:focus,
-.solar select:focus {
-  border-color: #71964c;
+  font-size: 13px;
 }
 
 .solar button.primary {
   width: 100%;
-  border: 1px solid #8bb04d;
-  border-radius: 7px;
+  border: 1px solid var(--modeled);
+  border-radius: var(--radius-pill);
   padding: 10px 12px;
-  background: #293b25;
-  color: var(--lime);
+  background: var(--modeled);
+  color: var(--color-accent-ink);
   cursor: pointer;
-  font-size: 11px;
-  font-weight: 650;
+  font-size: 13px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
 .solar button.primary:hover {
-  background: #344a2d;
+  background: var(--color-accent-2);
 }
 
 .solar button:disabled {
@@ -518,17 +508,16 @@
 .solar .peak-power-note {
   margin-top: 12px;
   padding: 11px 12px;
-  border-left: 3px solid var(--blue);
-  border-radius: 0 7px 7px 0;
-  background: #17211d;
-  font-size: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--panel);
+  font-size: 14px;
   line-height: 1.5;
 }
 
 .solar .peak-power-note strong {
   display: block;
-  color: var(--blue);
-  font-size: 13px;
+  color: var(--claimed);
+  font-size: 15px;
   margin-bottom: 3px;
 }
 
@@ -538,8 +527,8 @@
 
 .solar .control-hint {
   margin: 10px 0 0;
-  color: #99a89d;
-  font-size: 11px;
+  color: var(--muted);
+  font-size: 13px;
   line-height: 1.55;
 }
 
@@ -566,51 +555,49 @@
 }
 
 .solar .metric-specific-yield {
-  border-top: 3px solid var(--blue);
 }
 
 .solar .metric-annual-energy {
-  border: 1px solid #526c40;
-  border-top: 4px solid var(--lime);
-  background: linear-gradient(145deg, #263323, var(--panel) 75%);
+  border: 0;
+  background: var(--panel);
 }
 
 .solar .metric-yield-range {
-  border-top: 3px solid var(--orange);
 }
 
 .solar .metric-label {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.4;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .solar .metric-value {
+  font-family: var(--font-outlier);
   margin-top: 11px;
   font-size: clamp(23px, 2vw, 29px);
   line-height: 1.15;
-  letter-spacing: -.045em;
-  font-weight: 650;
+  letter-spacing: -.02em;
+  font-weight: 500;
 }
 
 .solar .metric-specific-yield .metric-value {
-  color: var(--blue);
+  color: var(--claimed);
 }
 
 .solar .metric-annual-energy .metric-value {
-  color: var(--lime);
+  color: var(--modeled);
   font-size: clamp(25px, 2.2vw, 31px);
 }
 
 .solar .metric-yield-range .metric-value {
-  color: var(--orange);
+  color: var(--mapped);
   font-size: clamp(22px, 1.9vw, 26px);
 }
 
 .solar .metrics .metric-unit,
 .solar .annual-energy-result .metric-unit {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-weight: 500;
   letter-spacing: 0;
@@ -621,12 +608,12 @@
   margin-top: auto;
   padding-top: 10px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.5;
 }
 
 .solar .green {
-  color: var(--lime);
+  color: var(--modeled);
 }
 
 .solar .chart-card {
@@ -643,7 +630,7 @@
 .solar .chart-subtitle {
   margin: 5px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.45;
 }
 
@@ -651,7 +638,7 @@
   display: flex;
   gap: 12px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   flex-wrap: wrap;
 }
 
@@ -661,7 +648,7 @@
   height: 2px;
   margin-right: 4px;
   vertical-align: middle;
-  background: var(--lime);
+  background: var(--modeled);
 }
 
 .solar #yield-chart {
@@ -672,7 +659,7 @@
 }
 
 .solar .chart-note {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.55;
   color: var(--muted);
   margin: 7px 0;
@@ -683,14 +670,14 @@
 }
 
 .solar .model-note {
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
   color: var(--muted);
   margin: 4px 0;
 }
 
 .solar .model-note.error {
-  color: var(--orange);
+  color: var(--mapped);
 }
 
 .solar .report-grid {
@@ -707,54 +694,54 @@
 }
 
 .solar .report-metric-pv {
-  border-top: 4px solid var(--lime);
-  background: linear-gradient(145deg, #263323, var(--panel) 78%);
+  background: var(--well);
 }
 
 .solar .report-label {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.4;
 }
 
 .solar .report-value {
+  font-family: var(--font-outlier);
   margin-top: 8px;
   font-size: 19px;
-  letter-spacing: -.04em;
+  letter-spacing: -.02em;
 }
 
 .solar .report-value .metric-unit {
-  font-size: 12px;
+  font-size: 14px;
   white-space: nowrap;
 }
 
 .solar .report-metric-pv .report-label {
   color: var(--text);
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .solar .report-metric-pv .report-value {
-  color: var(--lime);
+  color: var(--modeled);
   font-size: 22px;
-  font-weight: 750;
+  font-weight: 500;
 }
 
 .solar .report-metric-pv .report-value .metric-unit {
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .solar .report-sub {
   margin-top: 4px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.4;
 }
 
 .solar .report-note {
   padding: 12px 15px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.55;
 }
 
@@ -769,9 +756,8 @@
 .solar .compare-banner {
   margin: 0;
   padding: 16px 18px;
-  border-left: 3px solid var(--blue);
-  border-radius: 0 8px 8px 0;
-  background: #1b2721;
+  border-radius: var(--radius-pill);
+  background: var(--well);
   color: var(--text);
   font-size: 15px;
   line-height: 1.65;
@@ -779,30 +765,30 @@
 
 .solar .compare-value {
   font-size: 1.1em;
-  font-weight: 750;
+  font-weight: 600;
   white-space: nowrap;
 }
 
 .solar .compare-capacity {
-  color: var(--blue);
+  color: var(--claimed);
 }
 
 .solar .compare-output {
-  color: var(--lime);
+  color: var(--modeled);
 }
 
 .solar .compare-pv-share {
-  color: var(--mint);
+  color: var(--reported);
 }
 
 .solar .compare-energy-share {
-  color: var(--orange);
+  color: var(--mapped);
 }
 
 .solar .compare-note {
   margin: 10px 0 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.55;
 }
 
@@ -818,7 +804,7 @@
 .solar .explain-lede {
   margin: -5px 0 14px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -830,59 +816,53 @@
 
 .solar .evidence-card {
   padding: 13px 14px;
-  border: 1px solid var(--line);
-  border-top-width: 3px;
-  border-radius: 8px;
-  background: #1b2721;
+  border-radius: var(--radius-pill);
+  background: var(--well);
 }
 
-.solar .evidence-claim {
-  border-top-color: var(--blue);
+.solar .evidence-claim .evidence-tag {
+  color: var(--claimed);
 }
 
-.solar .evidence-reported {
-  border-top-color: var(--mint);
+.solar .evidence-reported .evidence-tag {
+  color: var(--reported);
 }
 
-.solar .evidence-modeled {
-  border-top-color: var(--lime);
+.solar .evidence-modeled .evidence-tag {
+  color: var(--modeled);
 }
 
 .solar .evidence-tag {
   color: var(--muted);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .solar .evidence-card h3 {
-  margin: 7px 0 6px;
-  font-size: 13px;
+  margin: 0;
+  font-size: 15px;
 }
 
 .solar .evidence-card p {
-  margin: 0;
+  margin: 8px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.55;
 }
 
 .solar .boundary-note {
   margin-top: 14px;
   padding: 18px 20px;
-  border: 1px solid #645d3d;
-  border-left: 5px solid var(--orange);
-  border-radius: 10px;
-  background: linear-gradient(120deg, #302e20, #1b2721 70%);
+  border-radius: var(--radius-pill);
+  background: var(--well);
   color: var(--text);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.55;
 }
 
 .solar .boundary-title {
   font-size: 16px;
-  font-weight: 750;
+  font-weight: 600;
   line-height: 1.4;
 }
 
@@ -896,13 +876,13 @@
 .solar .area-stat {
   padding: 12px 14px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #17211d;
+  border-radius: var(--radius-pill);
+  background: var(--panel);
 }
 
 .solar .area-stat strong {
   display: block;
-  color: var(--lime);
+  color: var(--modeled);
   font-size: 21px;
   letter-spacing: -.03em;
 }
@@ -911,7 +891,7 @@
   display: block;
   margin-top: 4px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .solar .area-share {
@@ -924,20 +904,20 @@
 
 .solar .area-share strong {
   display: block;
-  color: var(--orange);
+  color: var(--mapped);
   font-size: 22px;
 }
 
 .solar .area-share span {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .solar .area-track {
   height: 15px;
   overflow: hidden;
-  border-radius: 99px;
-  background: #39443d;
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-3);
 }
 
 .solar .area-track span {
@@ -946,15 +926,15 @@
   min-width: 7px;
   height: 100%;
   border-radius: inherit;
-  background: var(--lime);
+  background: var(--modeled);
 }
 
 .solar .boundary-detail {
   margin: 12px 0 0;
   padding-top: 10px;
-  border-top: 1px solid #495044;
+  border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.55;
 }
 
@@ -965,7 +945,7 @@
 .solar .boundary-sources {
   margin-top: 8px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .solar .boundary-sources a {
@@ -974,8 +954,8 @@
 
 .solar .unit-heading {
   margin: 15px 0 8px;
-  font-size: 12px;
-  font-weight: 650;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .solar .value-guide {
@@ -986,21 +966,21 @@
 
 .solar .guide-item {
   padding: 12px;
-  background: #1b2721;
-  border-radius: 8px;
+  background: var(--well);
+  border-radius: var(--radius-pill);
 }
 
 .solar .guide-item strong {
   display: block;
-  color: var(--lime);
-  font-size: 11px;
+  color: var(--modeled);
+  font-size: 13px;
   margin-bottom: 5px;
 }
 
 .solar .guide-item p {
   margin: 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.5;
 }
 
@@ -1011,7 +991,7 @@
   gap: 14px;
   align-items: center;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .solar .source-list {
@@ -1022,31 +1002,30 @@
 
 .solar .source-chip {
   border: 1px solid var(--line);
-  color: #bdc9bf;
-  border-radius: 20px;
+  color: var(--text);
+  border-radius: var(--radius-pill);
   padding: 6px 9px;
   text-decoration: none;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .solar #status {
   min-height: 15px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .solar #status.error {
-  color: var(--orange);
+  color: var(--mapped);
 }
 
 .solar .site-pin {
   width: 16px;
   height: 16px;
-  border: 3px solid white;
+  border: 3px solid var(--color-sheet);
   border-radius: 50%;
-  background: #9dcf4e;
-  box-shadow: 0 1px 9px #17211d9c;
-}
+  background: var(--modeled);
+  }
 
 .solar .layer-switch {
   position: absolute;
@@ -1058,10 +1037,10 @@
   max-width: calc(100% - 64px);
   margin: 0;
   padding: 9px 12px;
-  border: 1px solid #415148;
-  border-radius: 8px;
-  background: #17211d;
-  font-size: 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--panel);
+  font-size: 13px;
 }
 
 .solar .layer-switch[hidden] {
@@ -1078,12 +1057,12 @@
 .solar .layer-switch input {
   width: auto;
   margin: 0;
-  accent-color: var(--lime);
+  accent-color: var(--modeled);
 }
 
 .solar .layer-switch label:last-child {
   padding-top: 6px;
-  border-top: 1px solid #415148;
+  border-top: 1px solid var(--line);
 }
 
 /* Opened credits go over the legend, not under it. */
@@ -1092,27 +1071,27 @@
 }
 
 .solar .maplibregl-ctrl-attrib {
-  color: #222;
-  font-size: 10px;
+  color: var(--color-ink);
+  font-size: 12px;
 }
 
 .solar .maplibregl-ctrl-attrib a {
-  color: #222;
+  color: var(--color-ink);
 }
 
 .solar .maplibregl-popup-content {
   padding: 12px 26px 12px 14px;
-  background: #17211d;
-  font-size: 11px;
+  background: var(--panel);
+  font-size: 13px;
   line-height: 1.5;
 }
 
 .solar .maplibregl-popup-anchor-top .maplibregl-popup-tip {
-  border-bottom-color: #17211d;
+  border-bottom-color: var(--panel);
 }
 
 .solar .maplibregl-popup-anchor-bottom .maplibregl-popup-tip {
-  border-top-color: #17211d;
+  border-top-color: var(--panel);
 }
 
 .solar .maplibregl-popup-close-button {
@@ -1152,12 +1131,13 @@
   }
 
   .solar .report-value {
+  font-family: var(--font-outlier);
     font-size: 15px;
     white-space: nowrap;
   }
 
   .solar .report-value .metric-unit {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .solar .metrics,

@@ -3,13 +3,13 @@ import type { IndexStats } from './analysis';
 
 Chart.register(Filler, LinearScale, LineController, LineElement, PointElement, Tooltip);
 
-// Dark surface tokens; the series blue is validated against the #15201c panel.
+// Dark surface tokens; the series blue is validated against the #0e171f panel.
 const SERIES = '#338ced';
 const BAND = 'rgb(51 140 237 / 20%)';
-const SURFACE = '#15201c';
-const INK = '#f4f7f5';
-const MUTED = '#aebcb4';
-const GRID = '#293630';
+const SURFACE = '#0e171f';
+const INK = '#ecf0f3';
+const MUTED = '#adb5bd';
+const GRID = '#27313a';
 
 const shortDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const longDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
@@ -76,7 +76,7 @@ export class TimeSeriesChart {
         plugins: {
           tooltip: {
             displayColors: false,
-            backgroundColor: '#0b1210',
+            backgroundColor: '#070e14',
             titleColor: INK,
             bodyColor: INK,
             filter: (item) => item.datasetIndex === 2,

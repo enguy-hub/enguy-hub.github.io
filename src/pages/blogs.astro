@@ -16,53 +16,32 @@ const categorizedPosts = Object.entries(
 
 ---
 
-<BaseLayout title="Blogs – HiEN" description="Collected field notes and architecture write-ups.">
-  <section class="surface surface--glow">
-    <div class="eyebrow">Blogs</div>
-    <h1 class="section-title">Browse by theme</h1>
-  </section>
+<BaseLayout title="Blogs – Hien" description="Collected field notes and architecture write-ups.">
+  <header class="page-head">
+    <h1>Browse by theme</h1>
+  </header>
 
   {categorizedPosts.map(([category, entries]) => (
-    <section class="surface" key={category}>
-      <h2 class="section-title" style={{ fontSize: '1.6rem' }}>{category}</h2>
-      <div class="card-grid">
+    <section class="category">
+      <h2>{category}</h2>
+      <ul class="papers sheet">
         {entries.map((post) => (
-          <article
-            class="surface"
-            style={{
-              padding: '1.9rem 1.7rem',
-              borderRadius: '20px',
-              border: '1px solid var(--border)',
-              boxShadow: 'inset 0 0 24px rgba(18, 43, 34, 0.45)'
-            }}
-          >
-            <a href={`/blogs/${post.id}`} style={{ fontSize: '1.22rem', fontWeight: 600, color: 'var(--fg)' }}>
-              {post.data.title}
-            </a>
-            <time
-              dateTime={post.data.publishedAt.toISOString()}
-              style={{ color: 'var(--fg-muted)', fontSize: '0.88rem' }}
-            >
+          <li>
+            <time class="num" datetime={post.data.publishedAt.toISOString()}>
               {formatDate(post.data.publishedAt)}
             </time>
-            <p style={{ margin: 0, color: 'var(--fg-muted)' }}>{post.data.summary}</p>
-            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-              {post.data.tags.map((tag) => (
-                <span class="pill" key={tag}>
-                  {tag}
-                </span>
-              ))}
+            <div class="detail">
+              <h3>
+                <a href={`/blogs/${post.id}`}>{post.data.title}</a>
+              </h3>
+              <p>{post.data.summary}</p>
             </div>
-          </article>
+            <p class="muted">{post.data.tags.join(', ')}</p>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   ))}
 
-  {posts.length === 0 && (
-    <section class="surface">
-      <p class="prose" style={{ margin: 0 }}>No blog posts yet — check back soon.</p>
-    </section>
-  )}
-
+  {posts.length === 0 && <p>No blog posts yet. Check back soon.</p>}
 </BaseLayout>

@@ -1,4 +1,5 @@
 ---
+import Fonts from '../../components/Fonts.astro';
 import PageMeta from '../../components/PageMeta.astro';
 import '../../styles/s2-explorer.css';
 import '../../styles/forest-change.css';
@@ -13,12 +14,14 @@ import '../../styles/forest-change.css';
       title="Forest Change Explorer"
       description="Compare cloud-free Sentinel-2 images of two years and map possible tree loss in Thừa Thiên Huế, Vietnam, or anywhere else, in the browser."
     />
+    <Fonts />
+    <link rel="icon" type="image/png" href="/images/icon.png" />
   </head>
   <body>
     <main id="explorer" class="explorer" data-stage="start">
       <header class="toolbar">
         <div class="title-block">
-          <a class="back" href="/projects">← Projects</a>
+          <a class="back" href="/projects">Projects</a>
           <h1>Forest Change Explorer</h1>
         </div>
         <div class="actions" role="group" aria-label="Area of interest">
@@ -102,6 +105,10 @@ import '../../styles/forest-change.css';
               <strong>The hectares are estimates.</strong> They can shift by a quarter depending on which dates were clear.
             </li>
             <li><strong>Patches under 0.5 ha are left out</strong>, as most are noise.</li>
+            <li>
+              <strong>This is not the method of my paper on Huế.</strong> The paper applies CCDC-SMA to Landsat images from
+              1988 to 2022. See <a href="/projects/forest-change">how they differ</a>.
+            </li>
           </ul>
         </section>
 

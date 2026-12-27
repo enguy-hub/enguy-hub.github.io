@@ -17,10 +17,10 @@ const heading = headings.find(({ depth }) => depth === 1)?.text ?? 'Project arch
 ---
 
 <BaseLayout
-  title={isOverview ? `${heading} – HiEN` : `${heading} – Architecture`}
+  title={isOverview ? `${heading} – Hien` : `${heading} – Architecture`}
   description={isOverview ? 'How each demo on this site is built.' : `How the ${heading} is built, with diagrams.`}
 >
-  <article class="surface architecture">
+  <article class="article architecture">
     <nav aria-label="Breadcrumb">
       <a href="/projects">Projects</a>
       {!isOverview && <a href="/architecture/">All architecture pages</a>}
@@ -36,25 +36,25 @@ const heading = headings.find(({ depth }) => depth === 1)?.text ?? 'Project arch
   async function drawDiagrams(codes: HTMLElement[]) {
     const { default: mermaid } = await import('mermaid');
     // Labels are measured while drawing, so the font has to be ready.
-    await document.fonts.load('16px Inter').catch(() => {});
+    await document.fonts.load('16px "Hanken Grotesk"').catch(() => {});
     mermaid.initialize({
       startOnLoad: false,
       theme: 'base',
       themeVariables: {
-        darkMode: true,
-        fontFamily: 'Inter, system-ui, sans-serif',
-        background: '#14201e',
-        primaryColor: '#20382f',
-        primaryTextColor: '#f0f5f3',
-        primaryBorderColor: '#7fb98d',
-        lineColor: '#a9bdb3',
-        textColor: '#f0f5f3',
-        clusterBkg: '#192824',
-        clusterBorder: '#43594f',
-        edgeLabelBackground: '#14201e',
-        noteBkgColor: '#3b3226',
-        noteTextColor: '#f0f5f3',
-        noteBorderColor: '#d6a46f'
+        darkMode: false,
+        fontFamily: '"Hanken Grotesk", system-ui, sans-serif',
+        background: '#e5eaef',
+        primaryColor: '#d8dde2',
+        primaryTextColor: '#0a1218',
+        primaryBorderColor: '#2b353d',
+        lineColor: '#2b353d',
+        textColor: '#0a1218',
+        clusterBkg: '#dce1e6',
+        clusterBorder: '#a2abb3',
+        edgeLabelBackground: '#e5eaef',
+        noteBkgColor: '#eadbe3',
+        noteTextColor: '#0a1218',
+        noteBorderColor: '#94135f'
       }
     });
     for (const [index, code] of codes.entries()) {
@@ -82,80 +82,61 @@ const heading = headings.find(({ depth }) => depth === 1)?.text ?? 'Project arch
 
 <style is:global>
   .architecture {
-    color: var(--fg-muted);
+    max-width: none;
     min-width: 0;
   }
 
   .architecture nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem 1.5rem;
-    margin-bottom: 1.5rem;
-    font-size: 0.95rem;
+    gap: var(--space-xs) var(--space-lg);
+    margin-bottom: var(--space-xl);
+    font: 500 var(--text-md) / 1.4 var(--font-display);
   }
 
   .architecture h1 {
-    font-size: clamp(1.9rem, 3.6vw, 2.6rem);
-  }
-
-  .architecture h2 {
-    margin-top: 3rem;
-  }
-
-  .architecture h3 {
-    margin-top: 2rem;
+    margin-bottom: var(--space-lg);
+    font-size: var(--text-display-s);
   }
 
   .architecture > :is(p, ul, ol) {
-    max-width: 75ch;
+    max-width: 68ch;
   }
 
   .architecture li {
-    margin-bottom: 0.45rem;
-  }
-
-  .architecture :is(p, li, td) a {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-
-  .architecture strong {
-    color: var(--fg);
+    margin-bottom: var(--space-xs);
   }
 
   .architecture code {
     overflow-wrap: break-word;
-    color: var(--fg);
   }
 
   .architecture table {
     width: 100%;
-    margin: 1.5rem 0;
+    margin: var(--space-lg) 0;
     border-collapse: collapse;
+    font-size: var(--text-md);
+    line-height: 1.55;
   }
 
   .architecture :is(th, td) {
-    padding: 0.6rem 0.8rem 0.6rem 0;
-    border-bottom: 1px solid var(--border);
+    padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+    border-bottom: var(--rule-hair) solid var(--color-rule);
     text-align: left;
     vertical-align: top;
   }
 
   .architecture th {
-    color: var(--fg);
-  }
-
-  .architecture pre {
-    overflow-x: auto;
+    border-bottom: var(--rule-bar) solid var(--color-rule-2);
+    color: var(--color-ink);
   }
 
   .diagram {
-    margin: 1.5rem 0 2rem;
-    padding: 1.25rem;
+    margin: var(--space-lg) 0 var(--space-xl);
+    padding: var(--space-lg);
     overflow-x: auto;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    background: #14201e;
+    border-top: var(--rule-bar) solid var(--color-ink);
+    background: var(--color-sheet);
   }
 
   .diagram svg {

@@ -1,0 +1,45 @@
+---
+/** One slice of real output from each project, cut like the image pairs in the Forest Change Explorer. */
+import { readFile } from 'node:fs/promises';
+import { Image } from 'astro:assets';
+import treeLoss from '../assets/projects/nam-dong-2026.jpg';
+import vegetation from '../assets/projects/sentinel-2-ndvi.jpg';
+
+// The scenario the solar demo opens with: panels tilted 20 degrees, facing south.
+const solar = JSON.parse(await readFile('public/demos/factory-56-solar-yield/data/demo-data.json', 'utf8'));
+const months: number[] = solar.scenarios['20:0'].monthly_kwh_per_kwp;
+const highest = Math.max(...months);
+
+const shared = { alt: '', widths: [480, 800, 1120], sizes: '(max-width: 60rem) 100vw, 520px' };
+---
+
+<ul class="strip">
+  <li>
+    <a href="/projects/forest-change">
+      <Image {...shared} src={treeLoss} />
+      <span class="plate"><strong>Forest Change Explorer</strong> Where did trees disappear?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/projects/s2-single">
+      <Image {...shared} src={vegetation} />
+      <span class="plate"><strong>Sentinel-2 Explorer</strong> How green is this place?</span>
+    </a>
+  </li>
+  <li>
+    <a href="/projects/factory-56-solar-yield">
+      <svg viewBox="0 0 120 100" preserveAspectRatio="none" aria-hidden="true">
+        {
+          months.map((value, month) => (
+            <rect x={month * 10 + 1} y={100 - (value / highest) * 62} width="8" height={(value / highest) * 62} />
+          ))
+        }
+      </svg>
+      <span class="plate"><strong>Factory 56 Solar Yield Explorer</strong> How much power could a roof make?</span>
+    </a>
+  </li>
+</ul>
+<p class="strip-note">
+  Real output from each tool: tree loss, plant cover and modeled solar energy by month. Contains modified Copernicus
+  Sentinel data, via Microsoft Planetary Computer.
+</p>

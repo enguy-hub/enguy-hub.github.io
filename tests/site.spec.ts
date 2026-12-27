@@ -32,3 +32,12 @@ test('architecture diagrams are drawn', async ({ page }) => {
   await expect(page.locator('.diagram svg').first()).toBeVisible();
   await expect(page.locator('code.language-mermaid')).toHaveCount(0);
 });
+
+test('the Projects page compares two years', async ({ page }) => {
+  await page.goto('/projects');
+  const divider = page.getByRole('slider', { name: 'Divider between 2020 and 2026' });
+  await divider.press('End');
+  await expect(page.locator('.compare .after')).toHaveCSS('clip-path', 'inset(0px 0px 0px 100%)');
+  await divider.press('Home');
+  await expect(page.locator('.compare .after')).toHaveCSS('clip-path', 'inset(0px 0px 0px 0%)');
+});

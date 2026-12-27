@@ -95,6 +95,13 @@ Image search, access tokens, drawing and messages come from [`src/lib/s2`](../..
   makes the whole province possible.
 - **Two stacked maps.** The upper one shows the second year and is clipped at the divider.
 
+## Not the method of the paper
+
+The idea follows from the author's paper on [forest dynamics in Huế](../../src/content/papers/erl-2025.mdx), but the
+method does not. The paper applies CCDC-SMA to Landsat time series from 1988 to 2022. This tool compares two cloud-free
+Sentinel-2 images, so its figures should not be compared with the paper's. The project page shows the differences
+in a table: [`MethodCompare.astro`](../../src/components/MethodCompare.astro).
+
 ## How far to trust it
 
 Checked in December 2026 on two areas in Huế (Nam Đông and Bình Điền, about 145 km² each) for 2020 to 2024, with a

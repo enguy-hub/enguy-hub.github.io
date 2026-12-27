@@ -1,10 +1,19 @@
 ---
 title: "Automated wildlife image classification: An active learning tool for ecological applications"
 summary: "Presents a deep learning pipeline, available as a Python package, that automates the slow work of labelling camera trap images. Detecting objects first improves the classification, and active learning makes better use of people's labelling time."
+teaser: "A Python package that finds and names wild animals in camera trap photos, and asks people to label only the images it can learn most from."
 category: "Machine Learning"
 venue: "Ecological Informatics"
 publishedAt: "2023-08-12"
 link: "https://www.sciencedirect.com/science/article/abs/pii/S1574954123002601"
+figure:
+  image: "../../assets/papers/ei-2023.jpg"
+  alt: "Night photo from a camera trap of a deer, with a red box drawn around it"
+  caption: "A red deer in a camera trap photo, with the box drawn by the object detector. The model took it for a roe deer, and the label given by a person was wrong too."
+  credit: "Figure 5f in Bothmann et al. (2023), arXiv preprint"
+  source: "https://arxiv.org/abs/2303.15823"
+  license: "CC BY-NC-ND 4.0"
+  licenseUrl: "https://creativecommons.org/licenses/by-nc-nd/4.0/"
 tags:
   - camera-trap
   - wildlife-management
@@ -12,8 +21,28 @@ tags:
 draft: false
 ---
 
-- Manual annotation of wildlife camera trap images is time-consuming.
-- A well-tuned deep learning pipeline can automate this task.
-- Upstream object detection boosts classification performance.
-- Active learning helps use human resources efficiently.
-- A ready-to-use Python package ensures practical applicability.
+Camera traps take thousands of photos of wild animals. Before anyone can study them, somebody has to look at each photo
+and note which animal is in it. A computer model can do this, but it usually needs many labelled photos to learn from.
+Small projects rarely have them.
+
+This paper offers a way to train a good model with far fewer labelled photos.
+
+## How it works
+
+1. **Find the animal.** An existing model, MegaDetector, draws a box around each animal and sets aside the empty photos.
+2. **Name the species.** A second model looks only at what is inside the box, so the background matters less.
+3. **Ask for help where it counts.** The model picks the photos it is least sure about, and a person labels those. It
+   learns from the answers and repeats. This is called active learning.
+
+## What we found
+
+We tested it on about 48,000 photos from forests in Bavaria, Germany, with animals such as roe deer, wild boar and red fox.
+
+- Finding the animal first raised the accuracy from 86.5% to 93.3%.
+- At cameras the model had never seen, the accuracy fell to 86.8%.
+- With active learning it rose again to 92.6%, using only 37% of the new photos. Using all of them gave 93.2%.
+
+## Use it yourself
+
+The method is available as a [Python package](https://github.com/slds-lmu/wildlife-ml), made for researchers without
+programming experience. The figures above are from the open [preprint](https://arxiv.org/abs/2303.15823).

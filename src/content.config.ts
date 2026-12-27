@@ -27,7 +27,7 @@ const projects = defineCollection({
       apiKey: z.string().optional(),
       status: z.enum(['active', 'incubating', 'archived']).default('active'),
       featured: z.boolean().default(false),
-      /** Position within its category on the Projects page, lowest first. Projects without one come last. */
+      /** Position on the Projects page, lowest first. Projects without one come last. */
       order: z.number().optional(),
       heroImage: image().optional(),
       relatedPosts: z.array(reference('blogs')).default([])
@@ -51,9 +51,23 @@ const blogs = defineCollection({
 
 const papers = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/papers' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     summary: z.string(),
+    /** One or two short sentences for the home page, which shows the summary without it. */
+    teaser: z.string().optional(),
+    /** Only figures whose licence allows sharing. Show them whole, because some licences forbid changes. */
+    figure: z
+      .object({
+        image: image(),
+        alt: z.string(),
+        caption: z.string(),
+        credit: z.string(),
+        source: z.string().url(),
+        license: z.string(),
+        licenseUrl: z.string().url()
+      })
+      .optional(),
     category: z.string().default('Research'),
     venue: z.string().optional(),
     publishedAt: z

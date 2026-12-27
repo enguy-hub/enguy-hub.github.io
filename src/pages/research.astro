@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
-import { formatDate } from "../utils/formatDate";
+import PaperList from "../components/PaperList.astro";
 
 const papers = (await getCollection("papers"))
   .filter((entry) => !entry.data.draft)
@@ -17,84 +17,23 @@ const categorizedPapers = Object.entries(
 ---
 
 <BaseLayout
-  title="Research – HiEN"
+  title="Research – Hien"
   description="Peer-reviewed publications and technical papers."
 >
-  <section class="surface surface--glow">
-    <div class="eyebrow">Research</div>
-    <h1 class="section-title">Browse by discipline</h1>
-  </section>
+  <header class="page-head">
+    <h1>Browse by discipline</h1>
+  </header>
 
   {
     categorizedPapers.map(([category, entries]) => (
-      <section class="surface" key={category}>
-        <h2 class="section-title" style={{ fontSize: "1.6rem" }}>
-          {category}
-        </h2>
-        <div class="card-grid">
-          {entries.map((paper) => {
-            const href = paper.data.link ?? `/papers/${paper.id}`;
-            const isExternal = href.startsWith("http");
-            return (
-              <article
-                class="surface"
-                style={{
-                  padding: "1.9rem 1.7rem",
-                  borderRadius: "20px",
-                  border: "1px solid var(--border)",
-                  boxShadow: "inset 0 0 24px rgba(18, 43, 34, 0.45)",
-                }}
-              >
-                <a
-                  href={href}
-                  target={isExternal ? "_blank" : undefined}
-                  rel={isExternal ? "noreferrer" : undefined}
-                  style={{
-                    fontSize: "1.22rem",
-                    fontWeight: 600,
-                    color: "var(--fg)",
-                  }}
-                >
-                  {paper.data.title}
-                </a>
-                <time
-                  dateTime={paper.data.publishedAt.toISOString()}
-                  style={{ color: "var(--fg-muted)", fontSize: "0.88rem" }}
-                >
-                  {formatDate(paper.data.publishedAt)}
-                </time>
-                {paper.data.venue && (
-                  <p style={{ margin: "0 0 0.4rem", color: "var(--primary)" }}>
-                    {paper.data.venue}
-                  </p>
-                )}
-                <p style={{ margin: 0, color: "var(--fg-muted)" }}>
-                  {paper.data.summary}
-                </p>
-                <div
-                  style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}
-                >
-                  {paper.data.tags.map((tag) => (
-                    <span class="pill" key={tag}>
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            );
-          })}
-        </div>
+      <section class="category">
+        <h2>{category}</h2>
+        <PaperList papers={entries} detailed />
       </section>
     ))
   }
 
-  {
-    papers.length === 0 && (
-      <section class="surface">
-        <p class="prose" style={{ margin: 0 }}>
-          No publications yet — check back soon.
-        </p>
-      </section>
-    )
-  }
+  <p class="muted figures-note">Figures come from the papers. Each paper’s page has the credit and licence.</p>
+
+  {papers.length === 0 && <p>No publications yet. Check back soon.</p>}
 </BaseLayout>

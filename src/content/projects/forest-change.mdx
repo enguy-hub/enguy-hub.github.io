@@ -12,8 +12,11 @@ liveUrl: "/demos/forest-change/"
 architecture: "forest-change-explorer"
 status: "active"
 featured: true
-order: 2
+heroImage: "../../assets/projects/forest-change.jpg"
+order: 1
 ---
+
+import MethodCompare from '../../components/MethodCompare.astro';
 
 Where have trees been lost, and how much? Pick a place in Thừa Thiên Huế, in central Vietnam, or draw your own area,
 and choose two years. The explorer combines the clear pixels of several Sentinel-2 dates into one cloud-free image per
@@ -23,4 +26,7 @@ The result is *possible* tree loss: harvested plantations look the same as clear
 and has regrown does not show. The change map can be exported as a GeoTIFF for use in GIS software.
 
 The idea follows from research on [forest dynamics in Huế from 1988 to 2022](/papers/erl-2025), which used a far
-longer Landsat record and a different method.
+longer Landsat record and a different method. Their figures should not be compared.
+This is how the two differ:
+
+<MethodCompare />
