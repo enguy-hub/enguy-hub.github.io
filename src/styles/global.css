@@ -187,6 +187,11 @@ main {
   color: var(--color-accent-ink);
 }
 
+.btn-on-dark {
+  border-color: var(--color-on-ink);
+  background: var(--color-on-ink);
+}
+
 .links {
   display: flex;
   flex-wrap: wrap;
@@ -582,7 +587,7 @@ main {
   background: var(--band);
   box-shadow: 0 0 0 100vmax var(--band);
   clip-path: inset(0 -100vmax);
-  padding-block: var(--section-gap-s);
+  padding-block: var(--space-2xl);
   color: var(--color-on-ink);
 }
 
@@ -705,21 +710,20 @@ main {
   list-style: none;
 }
 
-.paper-list li {
+.paper-list > li {
   display: grid;
-  grid-template-columns: minmax(0, 22.5rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   align-items: center;
-  gap: var(--space-lg) var(--space-2xl);
+  gap: var(--space-lg) var(--space-xl);
   padding-block: var(--space-xl);
 }
 
-.paper-list li + li,
-.home .paper-list li {
-  border-top: var(--rule-hair) solid var(--line, var(--color-rule));
+.paper-list > li + li {
+  border-top: var(--rule-hair) solid var(--color-rule);
 }
 
 /* A paper without a figure uses the full width. */
-.paper-list li > .detail:first-child {
+.paper-list > li > .detail:first-child {
   grid-column: 1 / -1;
 }
 
@@ -731,29 +735,55 @@ main {
   height: auto;
 }
 
+.paper-list .detail {
+  gap: var(--space-md);
+}
+
+/* The text fills the panel, like on the Projects page. */
+.paper-list :is(h3, p) {
+  max-width: none;
+}
+
 .paper-list h3 {
-  max-width: 46ch;
+  font-size: var(--text-xl);
+  text-wrap: pretty;
 }
 
-.home .paper-list {
-  margin-top: var(--space-2xl);
-  padding: 0;
-}
-
-.home .paper-list li {
-  padding-block: var(--space-lg);
-}
-
-/* The title and venue on the left, the description on the right. */
-.home .paper-list .detail {
-  grid-template: auto 1fr / repeat(2, minmax(0, 1fr));
-  column-gap: var(--space-2xl);
-}
-
-.home .paper-list .detail > p:not(.muted) {
-  grid-area: 1 / 2 / span 2;
-  max-width: 60ch;
+.paper-list .summary {
   font-size: var(--text-lead);
+}
+
+.publication {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--color-teal);
+  font: 600 var(--text-lg) / 1.3 var(--font-display);
+}
+
+.publication time {
+  align-self: flex-start;
+  padding: var(--space-2xs) var(--space-xs);
+  background: var(--color-teal);
+  color: var(--color-on-ink);
+  font-size: var(--text-md);
+  font-weight: 500;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag-list li {
+  padding: var(--space-2xs) var(--space-sm);
+  border: var(--rule-hair) solid var(--color-muted);
+  border-radius: var(--radius-pill);
+  font: 500 var(--text-sm) / 1.4 var(--font-display);
 }
 
 .paper-figure {
@@ -892,16 +922,8 @@ main {
   }
 
   .papers li,
-  .paper-list li {
+  .paper-list > li {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .home .paper-list .detail {
-    grid-template: none / minmax(0, 1fr);
-  }
-
-  .home .paper-list .detail > p:not(.muted) {
-    grid-area: auto;
   }
 }
 
