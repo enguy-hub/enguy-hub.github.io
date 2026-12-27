@@ -8,6 +8,14 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+**Changed**
+
+- The Projects page is shorter and easier to scan. Each project has its picture next to the text, the question it
+  answers, its tags and a button to the demo. The Forest Change Explorer keeps its wide comparison of two years, and how
+  it differs from the paper is now only on its own page.
+- The solar project on that page shows its modeled energy by month instead of a screenshot of the form.
+- Each project's own page also has a button to the demo, and outlined tags.
+
 ## #31 · 2026-12-27 · Simpler research section and wider Research page
 
 **Changed**

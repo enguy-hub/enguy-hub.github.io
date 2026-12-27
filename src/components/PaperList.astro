@@ -2,6 +2,7 @@
 /** Papers with their figure, journal, year, summary and tags. */
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
+import TagList from './TagList.jsx';
 
 interface Props {
   papers: CollectionEntry<'papers'>[];
@@ -31,11 +32,7 @@ const { papers } = Astro.props;
             {data.venue && <span>{data.venue}</span>}
           </p>
           <p class="summary">{data.summary}</p>
-          {data.tags.length > 0 && (
-            <ul class="tag-list" aria-label="Tags">
-              {data.tags.map((tag) => <li>{tag}</li>)}
-            </ul>
-          )}
+          <TagList tags={data.tags} />
         </div>
       </li>
     ))

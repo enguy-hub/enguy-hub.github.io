@@ -8,7 +8,7 @@ export default function ProjectLinks({ project }) {
   return (
     <div className="links">
       {liveUrl && (
-        <a href={liveUrl} target="_blank" rel="noreferrer">
+        <a className="btn btn-primary" href={liveUrl} target="_blank" rel="noreferrer">
           Open the demo
         </a>
       )}

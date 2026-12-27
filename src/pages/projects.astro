@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.jsx';
+import SolarMonths from '../components/SolarMonths.astro';
 import YearCompare from '../components/YearCompare.astro';
 import { getScreenshot } from '../utils/screenshot';
 
@@ -12,45 +13,36 @@ const projects = await Promise.all(
   entries.map(async ({ id, data }) => ({
     ...data,
     slug: id,
-    image: await getScreenshot(data.heroImage, '(max-width: 60rem) 100vw, (max-width: 90rem) calc(100vw - 13rem), 1232px')
+    image: await getScreenshot(data.heroImage, '(max-width: 60rem) 100vw, 720px')
   }))
 );
-// Has a longer text and a comparison to drag instead of a screenshot.
-const lead = projects.find(({ slug }) => slug === 'forest-change');
 ---
 
 <BaseLayout title="Projects – Hien" description="Catalog of open geospatial tools and experiments.">
   <div class="projects">
     <h1>All builds in one place</h1>
     {
-      projects.map((project) =>
-        project === lead ? (
-          <ProjectCard project={lead}>
-            <p>
-              A simple change detection tool. It compares cloud-free satellite images of two years and maps possible tree loss
-              in any area you draw.
-            </p>
-            <p>
-              This tool was inspired by my earlier <a href="/papers/erl-2025"
-                >research on forest change in Thừa Thiên Huế, Vietnam</a>, so the example shows the same region.
-            </p>
-            <p>The methods are different:</p>
-            <ol class="method-list">
-              <li>
-                <strong>The Forest Change Explorer</strong> compares Sentinel-2 images of two years. It marks trees where NBR,
-                an index of healthy canopy, has clearly dropped since the earlier year.
-              </li>
-              <li><strong>The research paper</strong> uses CCDC-SMA on Landsat time series.</li>
-            </ol>
-            <p>
-              Figures from the two should not be compared. See <a href={`/projects/${lead.slug}`}>how they differ</a>.
-            </p>
-            <YearCompare slot="picture" />
-          </ProjectCard>
-        ) : (
-          <ProjectCard project={project} />
-        )
-      )
+      projects.map((project) => {
+        if (project.slug === 'forest-change') {
+          return (
+            <ProjectCard project={project} wide>
+              <p>
+                It grew out of my <a href="/papers/erl-2025">research on forest change in Huế</a> but works differently, so
+                do not compare their figures. See <a href={`/projects/${project.slug}`}>how they differ</a>.
+              </p>
+              <YearCompare slot="picture" />
+            </ProjectCard>
+          );
+        }
+        if (project.slug === 'factory-56-solar-yield') {
+          return (
+            <ProjectCard project={project}>
+              <SolarMonths slot="picture" />
+            </ProjectCard>
+          );
+        }
+        return <ProjectCard project={project} />;
+      })
     }
   </div>
 </BaseLayout>

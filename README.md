@@ -91,7 +91,7 @@ See [docs/architecture](docs/architecture/README.md) for diagrams and design not
 
 ## Writing Content
 
-- **Projects**: add `src/content/projects/your-project.mdx`. Frontmatter enforces `title`, `summary`, `category`, `tags`, `status`, and optional `heroImage` (a screenshot in `src/assets/projects`), `liveUrl`, `architecture`, `order` (position on the Projects page, lowest first), `apiKey` (shows an API badge on the card) and `relatedPosts` (file names of blog posts, without `.mdx`; drafts are not shown).
+- **Projects**: add `src/content/projects/your-project.mdx`. Frontmatter enforces `title`, `summary`, `category`, `tags`, `status`, and optional `question` (what the project answers, shown on the home and Projects pages), `heroImage` (a screenshot in `src/assets/projects`), `liveUrl`, `architecture`, `order` (position on the Projects page, lowest first), `apiKey` (shows an API badge on the card) and `relatedPosts` (file names of blog posts, without `.mdx`; drafts are not shown).
 - **Blogs**: drop MDX files in `src/content/blogs`. Use `category` for grouping and `publishedAt` for sorting. Set `draft: true` to keep a post hidden. Links to the Blogs page appear once a post is published.
 - **Papers**: add MDX entries in `src/content/papers`. Provide `title`, `summary`, `category`, `venue`, `publishedAt`, and optional `link`, `figure` (an image in `src/assets/papers` with `alt`, `caption`, `credit`, `source`, `license` and `licenseUrl`; only use figures whose licence allows sharing). Use drafts for WIP.
 - **Assets**: static files placed in `public/` are copied as-is and available under the same path at runtime.

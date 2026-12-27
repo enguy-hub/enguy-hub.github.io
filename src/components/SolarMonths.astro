@@ -1,0 +1,23 @@
+---
+/** Modeled solar energy by month, from the solar demo's own data. */
+import { months } from '../utils/solarMonths';
+
+const names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const highest = Math.max(...months);
+const best = months.indexOf(highest);
+---
+
+<figure class="solar-months">
+  <ol>
+    {
+      months.map((value, month) => (
+        <li style={`--share: ${(value / highest).toFixed(3)}`}>
+          <span class:list={['num', { 'visually-hidden': month !== best }]}>{Math.round(value)}</span>
+          <span class="bar" />
+          <span class="month">{names[month][0]}<span>{names[month].slice(1)}</span></span>
+        </li>
+      ))
+    }
+  </ol>
+  <figcaption>Modeled energy by month, in kWh for each kWp of panels. Tilted 20 degrees, facing south.</figcaption>
+</figure>
