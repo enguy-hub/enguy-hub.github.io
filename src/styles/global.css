@@ -268,13 +268,12 @@ main {
   padding-bottom: var(--space-2xl);
 }
 
-.page-head h1 {
-  max-width: 24ch;
+.page-head :is(h1, .lead) {
+  max-width: none;
 }
 
 .page-head h1.long {
   font-size: var(--text-display-s);
-  max-width: 28ch;
 }
 
 .shot {
@@ -915,10 +914,6 @@ main {
   font: 500 var(--text-sm) / 1.4 var(--font-display);
 }
 
-.paper-head h1.long {
-  max-width: none;
-}
-
 .paper-head > div {
   display: grid;
   gap: var(--space-xs);
@@ -981,9 +976,12 @@ main {
 /* Long text: project, paper, blog and architecture pages */
 
 .article {
-  max-width: 68ch;
   font-size: 1.0625rem;
   line-height: 1.7;
+}
+
+.article :is(h1, h2, h3, p) {
+  max-width: none;
 }
 
 .article :is(p, ul, ol, table, pre) {
@@ -1006,6 +1004,25 @@ main {
 .article code {
   font-family: var(--font-outlier);
   font-size: 0.9em;
+}
+
+.article .compare {
+  margin-block: var(--space-lg);
+}
+
+/* Text that runs across the whole page is larger, which keeps the long lines readable. */
+@media (min-width: 60.01rem) {
+  .article:not(.with-figure *) {
+    font-size: 1.25rem;
+  }
+
+  .page-head .lead {
+    font-size: 1.375rem;
+  }
+
+  .article:not(.with-figure *) h2 {
+    font-size: 1.75rem;
+  }
 }
 
 .article-shot {

@@ -84,17 +84,12 @@ if (project) parents.push({ href: `/projects/${project.id}`, label: project.data
 
 <style is:global>
   .architecture {
-    max-width: none;
     min-width: 0;
   }
 
   .architecture h1 {
     margin-bottom: var(--space-lg);
     font-size: var(--text-display-s);
-  }
-
-  .architecture > :is(p, ul, ol) {
-    max-width: 68ch;
   }
 
   .architecture li {

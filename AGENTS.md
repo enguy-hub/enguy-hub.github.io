@@ -39,6 +39,14 @@ This is a personal website: Astro 7, React 18 components, MDX content and TypeSc
 - Do not edit generated files: `dist/`, `.astro/` and
   `public/demos/factory-56-solar-yield/data/demo-data.json`.
 
+## Page design
+
+- Use the full width of the page. Titles, text, pictures and tables start at the left edge of the content and reach the
+  right edge, without an empty strip beside them.
+- Do not split a page into columns by default. Do it only when both sides have something to show, such as text beside a
+  figure. Put headings above their text, not beside it.
+- On phones, use one column.
+
 ## Content and docs
 
 - Content fields are defined in `src/content.config.ts`. Update the README when you change them.
