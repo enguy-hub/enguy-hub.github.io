@@ -734,6 +734,10 @@ main {
   margin-bottom: calc(var(--section-gap) * -1);
 }
 
+.to-research {
+  text-align: center;
+}
+
 .band-teal a {
   text-decoration-color: currentcolor;
 }

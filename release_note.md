@@ -8,6 +8,13 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #40 · 2026-12-28 · End the home page with one button to the research
+
+**Changed**
+
+- The home page ends with a single button to the published research, instead of a heading and a button.
+- The introduction on the home page no longer puts “views” in quotation marks.
+
 ## #39 · 2026-12-27 · Keep the empty Blogs page out of search engines, and a new demo picture
 
 **Changed**
