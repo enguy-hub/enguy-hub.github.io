@@ -8,6 +8,8 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #29 · 2026-12-27 · Website redesign
+
 **Added**
 
 - The Projects page has a panel for each project. The Forest Change Explorer shows a satellite image of Nam Đông in 2020
