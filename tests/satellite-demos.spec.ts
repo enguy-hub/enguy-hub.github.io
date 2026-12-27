@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import { checkOnBothScreens } from './accessibility';
 import { expect, test } from './fixtures';
 import { DATES_PER_SEARCH, IMAGE_HOST, TRUE_COLOUR } from './satellite';
 
@@ -36,6 +37,11 @@ test('Sentinel-2 Explorer analyses the sample area', async ({ page }) => {
   await page.getByRole('button', { name: 'NDVI', exact: true }).click();
   await expect(page.locator('#status')).toHaveText(/^NDVI, \d+ \w+ \d{4}$/);
   await expect(page.locator('#error')).toBeHidden();
+
+  // An index also shows its legend.
+  await expect(page.locator('#legend')).toBeVisible();
+  await page.getByText('Show values').click();
+  await checkOnBothScreens(page);
 });
 
 test('Sentinel-2 Explorer analyses a drawn rectangle', async ({ page }) => {
@@ -89,4 +95,5 @@ test('Forest Change Explorer measures tree loss', async ({ page }) => {
   await expect(page.locator('#status')).toHaveText(/^Nam Đông: 2016 and \d{4}$/);
   await expect(page.locator('#tree-map-note')).toBeVisible();
   await expect(page.locator('#error')).toBeHidden();
+  await checkOnBothScreens(page);
 });

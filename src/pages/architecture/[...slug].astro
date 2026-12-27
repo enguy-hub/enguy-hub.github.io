@@ -71,10 +71,11 @@ if (project) parents.push({ href: `/projects/${project.id}`, label: project.data
         if (figure.scrollWidth > figure.clientWidth) {
           figure.tabIndex = 0;
           figure.setAttribute('role', 'region');
-          figure.setAttribute('aria-label', 'Diagram, scrolls sideways');
+          figure.setAttribute('aria-label', `Diagram ${index + 1}, scrolls sideways`);
         }
       } catch (error) {
-        // The diagram's text stays visible.
+        // The diagram's text stays visible, and has to scroll with the keyboard too.
+        if (code.parentElement) code.parentElement.tabIndex = 0;
         console.warn('Diagram not drawn:', error);
       }
     }

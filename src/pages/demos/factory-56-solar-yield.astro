@@ -163,7 +163,7 @@ import '../../styles/solar-yield.css';
         <p class="static-data-note"><strong>Static demo:</strong> this page loads a bundled data file and makes no backend, weather, or PVGIS requests. Model results are precomputed for whole-number panel tilts from 0° to 60° and south, east, or west; capacity is scaled in your browser. The historical data is not live.</p>
         <div class="estimate-grid">
           <div class="calculation-column">
-            <div class="calc-steps" aria-label="Calculation steps">
+            <div class="calc-steps" role="group" aria-label="Calculation steps">
               <div class="calc-step"><strong>1 · Weather</strong><p>Historical sunshine and temperature near the factory, from Open-Meteo ERA5 for 2014–2023.</p></div>
               <div class="calc-step"><strong>2 · PV model</strong><p>pvlib estimates electricity from that weather for the chosen tilt and direction, including modeled system losses.</p></div>
               <div class="calc-step"><strong>3 · Convert to annual energy</strong><p>Multiply specific yield (kWh/kWp/year) by the chosen peak power (kWp). Divide by 1,000 to convert to MWh/year.</p></div>

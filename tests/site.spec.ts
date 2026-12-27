@@ -1,11 +1,5 @@
-import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from './fixtures';
-
-/** Every built page, except the ones that only redirect. */
-const pages = readdirSync('dist', { recursive: true, encoding: 'utf8' })
-  .filter((file) => file.endsWith('.html'))
-  .map((file) => ({ file, html: readFileSync(`dist/${file}`, 'utf8') }))
-  .filter(({ html }) => !html.includes('http-equiv="refresh"'));
+import { pages } from './pages';
 
 test('every page has a heading and a description', () => {
   expect(pages.length).toBeGreaterThan(0);

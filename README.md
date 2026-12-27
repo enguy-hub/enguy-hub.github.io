@@ -99,13 +99,13 @@ See [docs/architecture](docs/architecture/README.md) for diagrams and design not
 ## Configuration
 
 - `.github/workflows/deploy.yml` builds and deploys `dist/` to GitHub Pages. It lints before building to fail fast.
-- `.github/workflows/ci.yml` runs lint, type check, build and browser tests on every pull request to `main` and every push to `main`.
+- `.github/workflows/ci.yml` runs lint, type check, build and browser tests on every pull request to `main` and every push to `main`. The parts run side by side, and the check "Lint & Build – Quality Checks", which `main` requires, passes only if all of them do.
 
 ## Tooling & Quality
 
 - ESLint configuration lives in `eslint.config.mjs` and covers Astro, JSX/TSX, and accessibility rules.
 - Type safety is enforced through the [Astro content collections](https://docs.astro.build/en/guides/content-collections/) defined in `src/content.config.ts`.
-- Browser tests in `tests/` use [Playwright](https://playwright.dev/). They open each demo and check its results, and check every link within the site. They never use the internet: `tests/satellite.ts` stands in for the satellite archive.
+- Browser tests in `tests/` use [Playwright](https://playwright.dev/). They open each demo and check its results, and check every link within the site. They also check every page for accessibility problems with [axe](https://github.com/dequelabs/axe-core), and that it fits computer and phone screens. Automatic checks find only some accessibility problems, so still try new features with a keyboard. The tests never use the internet: `tests/satellite.ts` stands in for the satellite archive.
 - Install the test browser once with `npx playwright install --only-shell chromium`.
 - Consider running `npm run lint` before every commit/push for immediate feedback.
 
