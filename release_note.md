@@ -8,6 +8,8 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #31 · 2026-12-27 · Simpler research section and wider Research page
+
 **Changed**
 
 - The home page has a slim band with a button to the Research page, instead of a list of all publications.
