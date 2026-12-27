@@ -1,6 +1,6 @@
 # Sentinel-2 Explorer
 
-The visitor draws an area. The explorer finds clear satellite images of it from the last six months, shows them in true
+The visitor draws an area. The explorer finds clear satellite images of it from the last year, shows them in true
 colour or as one of five spectral indices, and charts the index over time.
 
 [Live demo](https://enguy-hub.github.io/demos/s2-explorer/) ·
@@ -50,14 +50,14 @@ sequenceDiagram
   participant P as Planetary Computer
 
   V->>E: Draws an area (1 ha to 250 km²)
-  E->>P: Search the last six months
+  E->>P: Search the last year
   P-->>E: Matching scenes
   Note over E: Keep the best scene per day
-  E->>P: Read the cloud layer for up to 36 dates
+  E->>P: Read the cloud layer of every date
   P-->>E: Pixels over the area only
-  Note over E: Keep clear dates, pick six for the filmstrip
+  Note over E: Keep usable dates, the clearest for the filmstrip
   par Map
-    E->>P: Read tiles for the newest of the six
+    E->>P: Read tiles for the newest one in the filmstrip
     P-->>E: True colour or index bands
   and Chart
     E->>P: Read index bands for every usable date
@@ -72,16 +72,17 @@ Changing the area cancels the work still running for the old one.
 
 ```mermaid
 flowchart TB
-  all["All scenes in six months"] --> day["Best scene per day<br/>overlap, then least cloud"]
+  all["All scenes in one year"] --> day["Best scene per day<br/>overlap, then least cloud"]
   day --> foot["Drop footprints that<br/>miss too much of the area"]
-  foot --> slice["Six time slices,<br/>six least cloudy dates in each"]
-  slice --> scl["Check cloud and shadow<br/>over the drawn area"]
+  foot --> scl["Check cloud and shadow<br/>over the drawn area"]
   scl --> usable["Usable dates<br/>95% or more covered,<br/>20% or less hidden"]
   usable --> chart["All of them: chart"]
-  usable --> strip["Up to six, evenly spread: filmstrip"]
+  usable --> strip["Those with at most 1% cloud<br/>and 100% covered: filmstrip"]
 ```
 
-If no date meets the limits, they are relaxed and the page says so.
+The limit is 1% and not zero because bright ground is often mistaken for a little cloud. If no date meets it, the
+filmstrip shows up to six of the clearest dates, spread over the year. If no date meets the limits for usable dates,
+those are relaxed. The page says so in both cases.
 
 ## Where things are
 
@@ -137,6 +138,8 @@ Each one is `(plus - minus) / (plus + minus)`:
 
 - Each date uses a single scene, so an area across a tile edge may be only partly covered.
 - Cloud is removed from the statistics but not hidden on the map.
-- The cloud layer is an automatic classification and can miss thin cloud.
+- The cloud layer is an automatic classification. It can miss cloud, so a date marked 0% may still show some, and
+  the page says so. It can also mistake bright ground for cloud, which can keep a clear date out of the filmstrip.
+- The filmstrip ignores cloud shadow. The scene details show how much there is.
 - Large areas are measured on a coarser grid (20 to 160 m pixels) to keep downloads small.
 - It depends on Planetary Computer and OpenFreeMap being available.

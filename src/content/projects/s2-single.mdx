@@ -1,7 +1,7 @@
 ---
 title: "Sentinel-2 Explorer"
 question: "How green is this place?"
-summary: "Draw an area, step through six clear Sentinel-2 dates, and compare true colour with five spectral indices, all processed in your browser."
+summary: "Draw an area, step through the clear Sentinel-2 dates of the last year, and compare true colour with five spectral indices, all processed in your browser."
 category: "Earth Observation"
 tags:
   - geospatial
@@ -17,8 +17,8 @@ heroImage: "../../assets/projects/sentinel-2.jpg"
 order: 2
 ---
 
-Draw an area of interest and the explorer checks six months of Sentinel-2 images for cloud and shadow over that
-area, not just the whole scene. It then offers up to six clear dates to step through in true colour, NDVI, NDRE,
+Draw an area of interest and the explorer checks the last year of Sentinel-2 images for cloud and shadow over that
+area, not just the whole scene. It then offers every date with at most 1% cloud that covers the whole area to step through in true colour, NDVI, NDRE,
 NDMI, NDWI or BSI, and charts the chosen index over every usable date.
 
 There is no processing server. The browser reads the needed parts of each Cloud-Optimized GeoTIFF from Microsoft

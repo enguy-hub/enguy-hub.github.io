@@ -166,8 +166,10 @@ button:disabled {
   color: var(--ink-muted);
 }
 
+/* The script adds the buttons, so keep their height free. */
 .views {
   display: flex;
+  min-height: 2.5rem;
   gap: 0.35rem;
 }
 

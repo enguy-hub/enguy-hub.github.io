@@ -12,6 +12,7 @@ const MUTED = '#adb5bd';
 const GRID = '#27313a';
 
 const shortDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const monthYear = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 const longDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
 
 export const formatDay = (date: string) => longDate.format(Date.parse(date));
@@ -64,7 +65,7 @@ export class TimeSeriesChart {
               color: MUTED,
               maxRotation: 0,
               autoSkipPadding: 12,
-              callback: (value) => shortDate.format(Number(value))
+              callback: (value) => monthYear.format(Number(value))
             }
           },
           y: {

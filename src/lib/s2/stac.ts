@@ -5,7 +5,7 @@ import { pointInRing, samplePoints } from './geo';
 export const COLLECTION = 'sentinel-2-l2a';
 const STAC_URL = 'https://planetarycomputer.microsoft.com/api/stac/v1';
 const PAGE_SIZE = 200;
-const MAX_PAGES = 4;
+const MAX_PAGES = 8;
 
 export type SceneItem = {
   id: string;

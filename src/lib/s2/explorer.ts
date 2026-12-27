@@ -4,9 +4,17 @@ import { GeoJsonLayer } from '@deck.gl/layers';
 import { MapLibreOverlay } from '@deck.gl/maplibre';
 import { COGLayer, COGSource, MultiCOGLayer, MultiCOGSource } from '@developmentseed/deck.gl-geotiff';
 import type { Feature, Polygon } from 'geojson';
-import { drawThumbnail, selectScenes, timeSeries, type CheckedScene, type IndexStats, type SceneSelection } from './analysis';
-import { errorMessage } from './async';
-import { formatDay, formatShortDay, TimeSeriesChart } from './chart';
+import {
+  drawThumbnail,
+  MAX_STRIP_CLOUD,
+  selectScenes,
+  timeSeries,
+  type CheckedScene,
+  type IndexStats,
+  type SceneSelection
+} from './analysis';
+import { errorMessage, mapLimit } from './async';
+import { formatDay, TimeSeriesChart } from './chart';
 import { downloadAoi, downloadSeries } from './download';
 import { bandsOf, INDICES, indexShader, type SpectralIndex } from './indices';
 import { setUpDrawing } from './drawing';
@@ -15,7 +23,8 @@ import { clearError, element, setStatus, showError } from './messages';
 import { clearOpenedAssets, getSas, openAsset, RENEW_MARGIN_MS } from './raster';
 import { bestScenePerDay, reflectanceOffset, sceneTile, sceneUrl, searchScenes, sunElevation } from './stac';
 
-const SEARCH_DAYS = 183;
+const SEARCH_DAYS = 365;
+const THUMBNAILS_AT_ONCE = 6;
 const MAX_AREA_KM2 = 250;
 const START_HINT = 'Draw a rectangle or polygon to begin.';
 const SAMPLE_AOI: Polygon = {
@@ -61,7 +70,8 @@ let seriesWork = new AbortController();
 let displayRequest = 0;
 let renewTimer: ReturnType<typeof setTimeout> | undefined;
 
-const percent = (share: number) => `${(share * 100).toFixed(share > 0 && share < 0.1 ? 1 : 0)}%`;
+const percent = (share: number) =>
+  share > 0 && share < 0.0005 ? '<0.1%' : `${(share * 100).toFixed(share > 0 && share < 0.1 ? 1 : 0)}%`;
 const chart = new TimeSeriesChart(element<HTMLCanvasElement>('series-chart'));
 
 // ---------------------------------------------------------------- map
@@ -131,7 +141,7 @@ async function findScenes(polygon: Polygon) {
   const end = new Date();
   const start = new Date(end.getTime() - SEARCH_DAYS * 86_400_000);
   clearError();
-  setStatus('Searching the last six months…', true);
+  setStatus('Searching the last year…', true);
   try {
     const found = await searchScenes(polygon, start, end, signal);
     const result = await selectScenes(bestScenePerDay(found, polygon), polygon, start, end, signal, (done, total) =>
@@ -139,7 +149,7 @@ async function findScenes(polygon: Polygon) {
     );
     signal.throwIfAborted();
     if (!result.strip.length) {
-      setStatus('No Sentinel-2 images found here in the last six months. Try another area.');
+      setStatus('No Sentinel-2 images found here in the last year. Try another area.');
       return;
     }
     selection = result;
@@ -160,8 +170,11 @@ async function findScenes(polygon: Polygon) {
 // ---------------------------------------------------------------- filmstrip
 
 function stripMessage(result: SceneSelection): string {
-  const shown = result.strip.length;
-  const notes = [`${shown} of ${result.usable.length} usable ${result.usable.length === 1 ? 'date' : 'dates'}`];
+  const count = result.strip.length;
+  const limit = `with at most ${percent(MAX_STRIP_CLOUD).replace('.0', '')} cloud`;
+  const notes = result.withinLimit
+    ? [count === 1 ? `1 date ${limit} that covers the whole area` : `${count} dates ${limit} that cover the whole area`]
+    : [`No date ${limit} covers the whole area. Showing ${count} of ${result.usable.length} usable dates`];
   if (result.relaxed === 'cloud') notes.push('every date is over 20% cloud or shadow, so expect gaps');
   if (result.relaxed === 'coverage') notes.push('no single scene covers the whole area');
   if (result.failed) notes.push(`${result.failed} could not be checked`);
@@ -171,27 +184,36 @@ function stripMessage(result: SceneSelection): string {
 function renderFilmstrip(polygon: Polygon, signal: AbortSignal) {
   if (!selection) return;
   ui.stripNote.textContent = stripMessage(selection);
+  const previews: (() => Promise<void>)[] = [];
   const frames = selection.strip.map((scene) => {
     const frame = document.createElement('button');
     frame.type = 'button';
     frame.className = 'frame';
     frame.dataset.sceneId = scene.scene.id;
     frame.setAttribute('role', 'radio');
-    frame.setAttribute('aria-label', `${formatDay(scene.date)}, ${percent(1 - scene.obscured)} clear`);
+    const clarity = selection?.withinLimit ? `${percent(scene.cloud)} cloud` : `${percent(1 - scene.obscured)} clear`;
+    frame.setAttribute('aria-label', `${formatDay(scene.date)}, ${clarity}`);
     const canvas = document.createElement('canvas');
     canvas.setAttribute('aria-hidden', 'true');
     const date = document.createElement('strong');
-    date.textContent = formatShortDay(scene.date);
+    date.textContent = formatDay(scene.date);
     const cloud = document.createElement('span');
-    cloud.textContent = `${percent(1 - scene.obscured)} clear`;
+    cloud.textContent = clarity;
     frame.append(canvas, date, cloud);
     frame.addEventListener('click', () => selectScene(scene));
-    drawThumbnail(scene, polygon, canvas, signal).catch(() => {
-      if (!signal.aborted) frame.classList.add('no-preview');
+    previews.push(async () => {
+      if (signal.aborted) return;
+      try {
+        await drawThumbnail(scene, polygon, canvas, signal);
+      } catch {
+        if (!signal.aborted) frame.classList.add('no-preview');
+      }
     });
     return frame;
   });
   ui.frames.replaceChildren(...frames);
+  // Newest first: the strip opens at that end.
+  void mapLimit(previews.reverse(), THUMBNAILS_AT_ONCE, (draw) => draw());
 }
 
 function selectScene(scene: CheckedScene, focus = false) {

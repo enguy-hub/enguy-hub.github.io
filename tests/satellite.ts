@@ -97,7 +97,12 @@ export function image(path: string): Buffer {
       north: y + half,
       pixelSize: PIXEL,
       value: (col, row, band) => {
-        if (asset === 'SCL') return kind === 'cloudy' ? 9 : 4;
+        if (asset === 'SCL') {
+          // In the sample area, the small cloud hides about 0.2% and the large one about 7%.
+          const reach = kind === 'small-cloud' ? 4 : kind === 'large-cloud' ? 20 : 0;
+          const inCloud = Math.abs(col - SIZE / 2) < reach && Math.abs(row - SIZE / 2) < reach;
+          return kind === 'cloudy' || inCloud ? 9 : 4;
+        }
         if (asset === 'visual') return TRUE_COLOUR[band];
         return (kind === 'after' && inLoss(col) && inLoss(row) ? CLEARED : HEALTHY)[asset] ?? 3000;
       }
