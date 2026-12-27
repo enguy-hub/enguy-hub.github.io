@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from './fixtures';
 import { pages } from './pages';
 
@@ -29,6 +30,13 @@ test('every page below the main ones shows the way back', () => {
     const section = file.startsWith('papers/') ? 'research' : 'projects';
     expect.soft(html, file).toMatch(new RegExp(`<main[^]*?<a href="/${section}"[^>]*>[^]*?<h1[ >]`));
   }
+});
+
+test('the sitemap lists every page that search engines may show', () => {
+  const sitemap = readFileSync('dist/sitemap-0.xml', 'utf8');
+  const listed = [...sitemap.matchAll(/<loc>([^<]+)/g)].map(([, url]) => new URL(url).pathname);
+  const allowed = pages.filter(({ html }) => !html.includes('<meta name="robots" content="noindex"'));
+  expect(listed.sort()).toEqual(allowed.map(({ path }) => path).sort());
 });
 
 test('links and files within the site exist', async ({ request }) => {

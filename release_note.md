@@ -8,6 +8,13 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #39 · 2026-12-27 · Keep the empty Blogs page out of search engines, and a new demo picture
+
+**Changed**
+
+- The Blogs page stays out of the sitemap, and asks search engines not to list it, until the first post is published.
+- The Forest Change project page shows a new picture of the demo.
+
 ## #38 · 2026-12-27 · Check every page for accessibility and phone screens
 
 **Added**
