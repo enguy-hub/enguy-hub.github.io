@@ -19,7 +19,7 @@ const { title, summary, venue, figure, authors } = paper.data;
 const description = summary || (venue ? `Research paper published in ${venue}.` : undefined);
 ---
 
-<BaseLayout title={`${title} – Research`} description={description} ogImage={figure && `/og/${paper.id}.jpg`} ogImageAlt={figure?.alt} breadcrumbs={{ parents: [{ href: '/research', label: 'Research' }], current: title }}>
+<BaseLayout title={`${title} – Research`} description={description} ogImage={figure && `/og/${paper.id}.jpg`} ogImageAlt={figure?.alt} breadcrumbs={{ parents: [{ href: '/research/', label: 'Research' }], current: title }}>
   <CitationMeta slot="head" paper={paper.data} />
   <header class="page-head paper-head">
     <h1 class="long">{title}</h1>

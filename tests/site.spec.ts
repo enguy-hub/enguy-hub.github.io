@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from './fixtures';
-import { pages } from './pages';
+import { GOOGLE_FILE, pages } from './pages';
 
 test('every page has a heading and a description', () => {
   expect(pages.length).toBeGreaterThan(0);
@@ -51,12 +51,37 @@ test('paper pages have citation tags and their own preview image', async ({ requ
   for (const image of images) expect.soft((await request.get(image)).status(), image).toBe(200);
 });
 
+test('projects, demos and blog posts have their own preview image', async ({ request }) => {
+  const shared = pages.filter(({ file }) => /^(blogs|demos|projects)\/.+\/index\.html$/.test(file));
+  expect(shared.length).toBeGreaterThan(0);
+  for (const { file, html } of shared) {
+    const image = new URL(html.match(/<meta property="og:image" content="([^"]+)"/)?.[1] ?? '').pathname;
+    expect.soft(image, file).not.toBe('/og/default.jpg');
+    expect.soft((await request.get(image)).status(), image).toBe(200);
+  }
+});
+
+test('every page has its own title and description', () => {
+  for (const pattern of [/<title>([^<]+)/, /<meta name="description" content="([^"]+)"/]) {
+    const listed = pages.filter(({ html }) => !html.includes('<meta name="robots" content="noindex"'));
+    const texts = listed.map(({ html }) => html.match(pattern)?.[1]);
+    expect(texts.filter((text, index) => !text || texts.indexOf(text) !== index)).toEqual([]);
+  }
+});
+
+test('links to pages end with a slash, so they do not need a redirect', () => {
+  for (const { file, html } of pages) {
+    const links = [...html.matchAll(/<a\s[^>]*?href="(\/[^"#?]*)/g)].map(([, link]) => link);
+    expect.soft(links.filter((link) => !link.endsWith('/') && !/\.\w+$/.test(link)), file).toEqual([]);
+  }
+});
+
 test('every page below the main ones shows the way back', () => {
   const below = pages.filter(({ file }) => /^(architecture|demos|papers|projects)\/.+/.test(file) && file !== 'projects/index.html');
   expect(below.length).toBeGreaterThan(0);
   for (const { file, html } of below) {
     const section = file.startsWith('papers/') ? 'research' : 'projects';
-    expect.soft(html, file).toMatch(new RegExp(`<main[^]*?<a href="/${section}"[^>]*>[^]*?<h1[ >]`));
+    expect.soft(html, file).toMatch(new RegExp(`<main[^]*?<a href="/${section}/"[^>]*>[^]*?<h1[ >]`));
   }
 });
 
@@ -65,6 +90,10 @@ test('the sitemap lists every page that search engines may show', () => {
   const listed = [...sitemap.matchAll(/<loc>([^<]+)/g)].map(([, url]) => new URL(url).pathname);
   const allowed = pages.filter(({ html }) => !html.includes('<meta name="robots" content="noindex"'));
   expect(listed.sort()).toEqual(allowed.map(({ path }) => path).sort());
+});
+
+test('the file for Google Search Console holds only its own line', () => {
+  expect(readFileSync(`dist/${GOOGLE_FILE}`, 'utf8')).toBe(`google-site-verification: ${GOOGLE_FILE}`);
 });
 
 test('links and files within the site exist', async ({ request }) => {

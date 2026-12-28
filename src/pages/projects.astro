@@ -18,7 +18,10 @@ const projects = await Promise.all(
 );
 ---
 
-<BaseLayout title="Projects – Hien" description="Catalog of open geospatial tools and experiments.">
+<BaseLayout
+  title="Projects: satellite image and solar energy tools – Hien"
+  description="Free tools that run in your browser: map possible tree loss, follow plant cover with Sentinel-2 satellite images, and explore modeled rooftop solar energy."
+>
   <div class="projects">
     <h1>All builds in one place</h1>
     {
@@ -27,8 +30,8 @@ const projects = await Promise.all(
           return (
             <ProjectCard project={project} wide>
               <p>
-                It grew out of my <a href="/papers/erl-2025">research on forest change in Huế</a> but works differently, so
-                do not compare their figures. See <a href={`/projects/${project.slug}`}>how they differ</a>.
+                It grew out of my <a href="/papers/erl-2025/">research on forest change in Huế</a> but works differently, so
+                do not compare their figures. See <a href={`/projects/${project.slug}/`}>how they differ</a>.
               </p>
               <YearCompare slot="picture" />
             </ProjectCard>

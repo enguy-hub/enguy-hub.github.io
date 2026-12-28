@@ -83,7 +83,8 @@ docs/
 └─ architecture/      # How each demo is built, with diagrams
 tests/                # Browser tests and the sample data they use
 public/
-├─ og/                # General preview image for shared links; papers get their own from `src/pages/og`
+├─ google….html       # Proves to Google Search Console who owns the site; keep it
+├─ og/                # General preview image for shared links; papers and projects get their own from `src/pages/og`
 └─ robots.txt         # Points search engines to the sitemap
 ```
 
@@ -91,8 +92,8 @@ See [docs/architecture](docs/architecture/README.md) for diagrams and design not
 
 ## Writing Content
 
-- **Projects**: add `src/content/projects/your-project.mdx`. Frontmatter enforces `title`, `summary`, `category`, `tags`, `status`, and optional `question` (what the project answers, shown on the home and Projects pages), `heroImage` (a screenshot in `src/assets/projects`), `liveUrl`, `architecture`, `order` (position on the Projects page, lowest first) and `relatedPosts` (file names of blog posts, without `.mdx`; drafts are not shown).
-- **Blogs**: drop MDX files in `src/content/blogs`. Use `category` for grouping and `publishedAt` for sorting. Set `draft: true` to keep a post hidden. Links to the Blogs page appear, and search engines may list it, once a post is published.
+- **Projects**: add `src/content/projects/your-project.mdx`. Frontmatter enforces `title`, `summary`, `category`, `tags`, `status`, and optional `searchTitle` (title for search results and browser tabs), `question` (what the project answers, shown on the home and Projects pages), `heroImage` (a screenshot in `src/assets/projects`, also shown when someone shares the page), `liveUrl`, `architecture`, `order` (position on the Projects page, lowest first) and `relatedPosts` (file names of blog posts, without `.mdx`; drafts are not shown).
+- **Blogs**: drop MDX files in `src/content/blogs`. Use `category` for grouping and `publishedAt` for sorting. Set `previewProject` to the file name of a project, without `.mdx`, to show its picture when someone shares the post. Set `draft: true` to keep a post hidden. Links to the Blogs page appear, and search engines may list it, once a post is published.
 - **Papers**: add MDX entries in `src/content/papers`. Provide `title`, `summary`, `category`, `venue`, `publishedAt`, `authors` (in the order of the publication), and optional `doi`, `volume`, `issue`, `pages`, `link`, `figure` (an image in `src/assets/papers` with `alt`, `caption`, `credit`, `source`, `license` and `licenseUrl`; only use figures whose licence allows sharing). Use drafts for WIP.
 - **Other sites**: the built pages may only load data from the hosts in `src/utils/contentSecurityPolicy.ts`. When a demo needs a new one, add it there. The dev server does not apply this, so check with `npm run build` and `npm run preview`.
 - **Assets**: static files placed in `public/` are copied as-is and available under the same path at runtime.

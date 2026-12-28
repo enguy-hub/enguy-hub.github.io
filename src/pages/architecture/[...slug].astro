@@ -15,8 +15,8 @@ const { Content, headings } = await render(doc);
 const isOverview = doc.id === 'readme';
 const heading = headings.find(({ depth }) => depth === 1)?.text ?? 'Project architecture';
 const project = (await getCollection('projects')).find(({ data }) => data.architecture?.id === doc.id);
-const parents = [{ href: '/projects', label: 'Projects' }];
-if (project) parents.push({ href: `/projects/${project.id}`, label: project.data.title });
+const parents = [{ href: '/projects/', label: 'Projects' }];
+if (project) parents.push({ href: `/projects/${project.id}/`, label: project.data.title });
 ---
 
 <BaseLayout

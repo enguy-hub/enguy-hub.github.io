@@ -12,7 +12,7 @@ export default function ProjectCard({ project, children, picture, wide = false }
       <div className="project-text">
         <div>
           <h2>
-            <a href={`/projects/${slug}`}>{title}</a>
+            <a href={`/projects/${slug}/`}>{title}</a>
           </h2>
           {question && <p className="question">{question}</p>}
         </div>

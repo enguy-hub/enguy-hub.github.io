@@ -17,8 +17,8 @@ const categorizedPosts = Object.entries(
 ---
 
 <BaseLayout
-  title="Blogs – Hien"
-  description="Collected field notes and architecture write-ups."
+  title="Blog: satellite images and environmental data – Hien"
+  description="Articles on what free satellite images can show about the environment, how the tools on this site work, and how far to trust their results."
   noindex={posts.length === 0}
 >
   <header class="page-head">
@@ -36,7 +36,7 @@ const categorizedPosts = Object.entries(
             </time>
             <div class="detail">
               <h3>
-                <a href={`/blogs/${post.id}`}>{post.data.title}</a>
+                <a href={`/blogs/${post.id}/`}>{post.data.title}</a>
               </h3>
               <p>{post.data.summary}</p>
             </div>
