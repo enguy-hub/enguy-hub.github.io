@@ -1,13 +1,14 @@
 ---
 title: "Forest Change Explorer"
 question: "Where did trees disappear?"
-summary: "Compare cloud-free satellite images of two years and map possible tree loss in Thừa Thiên Huế, Vietnam, or any area you draw."
+summary: "Compare cloud-free satellite images of two years and map possible tree loss on your own site or at six example sites in Vietnam, with a first look at the EU Deforestation Regulation (EUDR)."
 category: "Earth Observation"
 tags:
   - geospatial
   - sentinel-2
   - forest
   - change detection
+  - EUDR
   - maplibre
 liveUrl: "/demos/forest-change/"
 architecture: "forest-change-explorer"
@@ -21,12 +22,53 @@ relatedPosts:
 
 import MethodCompare from '../../components/MethodCompare.astro';
 
-Where have trees been lost, and how much? Pick a place in Thừa Thiên Huế, in central Vietnam, or draw your own area,
-and choose two years. The explorer combines the clear pixels of several Sentinel-2 dates into one cloud-free image per
-year, then marks trees whose canopy signal dropped in between. A divider lets you compare the two years side by side.
+Where have trees been lost, and how much? Draw your own site, open a GeoJSON file or pick one of six example sites in
+Vietnam: three near Pleiku and three in Thừa Thiên Huế. The comparison starts by itself, from 2020 to the latest year, and
+you can change both years. The explorer combines the clear pixels of several Sentinel-2 dates into one cloud-free image per
+year, then marks where trees lost much of their green canopy in between. A divider lets you compare the two years side by
+side.
 
 The result is *possible* tree loss: harvested plantations look the same as cleared forest, and land that was cleared
 and has regrown does not show. The change map can be exported as a GeoTIFF for use in GIS software.
+
+## A quick introduction to the EUDR
+
+The [EU Deforestation Regulation](https://environment.ec.europa.eu/topics/forests/eu-deforestation-regulation-eudr_en)
+covers cattle, cocoa, coffee, oil palm, rubber, soya and wood, and many products made from them. To be sold in the EU,
+they must not come from land that was deforested after **31 December 2020**. They must also be legally produced, and come
+with a due diligence statement or a simplified declaration. The rules apply from 30 December 2026 for large and
+medium-sized companies, and from 30 June 2027 for most micro and small ones.
+
+The explorer makes the first question easy to picture: were there trees in 2020, and are they still there? Its three
+example plots are near Pleiku in Vietnam's Central Highlands: a coffee area with no loss found, a rubber estate that is
+partly cut, and a tea estate that is mostly bare by 2026. They also show why a closer look matters. The tool can
+count such crops as trees, but the EUDR treats rubber and coffee plantations as farmland, so cutting them is not
+deforestation by itself. Tea is not covered at all.
+
+**Check your own site.** Growers, cooperatives, buyers and importers can draw a plot, or open a GeoJSON file with up to
+100 of them, and quickly see which ones need a closer look. There is no account and nothing to install. A file is read
+in the browser and is not uploaded. To find images, only the location of the site goes to Microsoft Planetary Computer: the
+shape you draw, or the box around a plot from your file.
+
+No GeoJSON file yet? The demo has a short guide to making one with [geojson.io](https://geojson.io/).
+
+This is a first look, not proof that a plot complies or fails to comply. A satellite image cannot show why trees were
+lost, how the land is used now or whether production was legal.
+
+## Three kinds of loss in Huế
+
+The examples in Huế each lost trees in a different setting: Phú Bài beside an industrial zone, Bình Điền in plantation hills
+and Khe Tre along a river. At Khe Tre, the bed of the Tả Trạch is much wider in 2026 than in 2020, with bare gravel where
+trees stood. Dams may be part of the cause: in 2024, one commune
+[blamed bank erosion](https://cand.vn/noi-lo-sat-lo-dat-doi-khe-suoi-o-mien-nui-thua-thien-hue-post752219.html) on releases
+from the Thượng Nhật dam and high water from the Tả Trạch reservoir. In 2025, another
+[named sediment](https://cand.vn/bat-an-khi-sat-lo-lam-sap-cong-trinh-nha-dan-vung-ven-song-ven-bien-o-tp-hue-post790046.html)
+that pushed the river against its banks. The images show the change, not its cause.
+
+The six example sites only show how the tool works. Their results and descriptions may contain mistakes, and nobody has
+checked them on the ground. To know the real state of a place, someone needs to visit it.
+
+## The research behind it
 
 The idea follows from research on [forest dynamics in Huế from 1988 to 2022](/papers/erl-2025), which used a far
 longer Landsat record and a different method. Their figures should not be compared.

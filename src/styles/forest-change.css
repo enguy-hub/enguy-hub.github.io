@@ -153,6 +153,151 @@ input {
   font-weight: 400;
 }
 
+/* A file can hold many plots, so they scroll in their own box. */
+#plots {
+  max-height: 20rem;
+  padding: 3px;
+  overflow-y: auto;
+}
+
+#plots strong {
+  overflow-wrap: anywhere;
+}
+
+.finding {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--control);
+}
+
+.panel h3,
+.panel h4 {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.finding h3 {
+  font-size: 1rem;
+}
+
+.finding h3::before {
+  margin-right: 0.4rem;
+}
+
+.finding[data-kind='clear'] h3 {
+  color: oklch(84% 0.13 155);
+}
+
+.finding[data-kind='clear'] h3::before {
+  content: '✓' / '';
+}
+
+.finding[data-kind='look'] h3 {
+  color: oklch(85% 0.13 80);
+}
+
+.finding[data-kind='look'] h3::before {
+  content: '!' / '';
+}
+
+.finding[data-kind='unclear'] h3::before {
+  content: '?' / '';
+}
+
+/* The visitor's own site is blue and the examples are magenta, as on the map. */
+.own-site {
+  border-left: 4px solid #0ea5e9;
+  background: oklch(24% 0.035 240);
+}
+
+.examples {
+  border-left: 4px solid #db2777;
+}
+
+.guide {
+  border: 1px solid #38bdf8;
+  border-radius: 2px;
+  background: oklch(31% 0.06 240);
+}
+
+.guide summary {
+  padding: 0.6rem 0.8rem;
+  color: #7dd3fc;
+  font-weight: 600;
+}
+
+.guide summary:hover {
+  text-decoration: underline;
+}
+
+.panel .guide ol {
+  padding: 0 0.8rem 0.7rem 2rem;
+}
+
+.disclaimer {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  font-size: 0.85rem;
+}
+
+.own-plots {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.own-site h3,
+.examples h3 {
+  margin-top: 0.5rem;
+}
+
+.examples .presets button {
+  grid-template-columns: auto 1fr;
+  column-gap: 0.7rem;
+}
+
+.number {
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  color: #fff;
+  background: #be185d;
+  font: 700 0.75rem/1 var(--font);
+}
+
+.presets button .number {
+  grid-row: span 2;
+  align-self: center;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.place-marker {
+  cursor: pointer;
+}
+
+.place-marker .number {
+  position: relative;
+}
+
+/* Leads from a number that had to move to its place. */
+.place-marker i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: #be185d;
+  transform-origin: 0 50%;
+}
+
 .big-number {
   font-size: 2rem;
   font-weight: 600;
@@ -179,7 +324,8 @@ input {
   width: 100%;
 }
 
-.panel ul {
+.panel ul,
+.panel ol {
   display: grid;
   gap: 0.35rem;
   margin: 0;

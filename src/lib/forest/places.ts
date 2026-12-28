@@ -1,38 +1,65 @@
 import type { Polygon } from 'geojson';
+import { box } from '../s2/geo';
 
-const box = (west: number, south: number, east: number, north: number): Polygon => ({
-  type: 'Polygon',
-  coordinates: [[[west, south], [east, south], [east, north], [west, north], [west, south]]]
-});
+/** A place is always compared from 2020 to `lastYear` first, because its description depends on it. */
+export type Preset = { id: string; label: string; note: string; area: Polygon; lastYear: number };
 
-/** Thừa Thiên Huế, simplified from Natural Earth (public domain). */
-export const HUE: Polygon = {
-  type: 'Polygon',
-  // prettier-ignore
-  coordinates: [
-    [[107.136, 16.185], [107.117, 16.255], [107.108, 16.267], [107.068, 16.291], [107.063, 16.344], [107.081, 16.375], [107.126, 16.413], [107.167, 16.464], [107.167, 16.471], [107.142, 16.489], [107.119, 16.516], [107.108, 16.553], [107.13, 16.574], [107.174, 16.588], [107.269, 16.6], [107.309, 16.62], [107.338, 16.647], [107.412, 16.75], [107.498, 16.689], [107.605, 16.596], [107.635, 16.587], [107.635, 16.58], [107.596, 16.591], [107.474, 16.653], [107.443, 16.648], [107.52, 16.606], [107.555, 16.597], [107.564, 16.583], [107.586, 16.582], [107.594, 16.587], [107.611, 16.569], [107.635, 16.559], [107.635, 16.552], [107.615, 16.559], [107.608, 16.545], [107.663, 16.552], [107.649, 16.521], [107.66, 16.513], [107.663, 16.497], [107.673, 16.497], [107.697, 16.52], [107.711, 16.497], [107.759, 16.463], [107.782, 16.428], [107.8, 16.416], [107.822, 16.388], [107.841, 16.38], [107.827, 16.374], [107.797, 16.387], [107.794, 16.379], [107.807, 16.323], [107.824, 16.305], [107.848, 16.292], [107.873, 16.296], [107.882, 16.278], [107.891, 16.284], [107.896, 16.278], [107.938, 16.312], [107.93, 16.353], [107.945, 16.357], [107.99, 16.325], [108.012, 16.319], [108.031, 16.343], [108.043, 16.346], [108.053, 16.305], [108.094, 16.237], [108.052, 16.262], [108.046, 16.247], [108.054, 16.236], [108.091, 16.227], [108.108, 16.23], [108.151, 16.217], [108.204, 16.217], [108.199, 16.211], [108.133, 16.202], [108.022, 16.223], [107.953, 16.216], [107.921, 16.18], [107.886, 16.113], [107.856, 16.088], [107.835, 16.093], [107.803, 16.084], [107.73, 16.014], [107.709, 16.034], [107.688, 16.077], [107.677, 16.088], [107.662, 16.091], [107.597, 16.056], [107.507, 16.06], [107.433, 16.055], [107.431, 16.074], [107.327, 16.056], [107.299, 16.064], [107.239, 16.13], [107.213, 16.147], [107.17, 16.157], [107.136, 16.185]]
-  ]
-};
+/**
+ * Plots near Pleiku in Vietnam's Central Highlands, checked with the explorer in December 2026. They follow no property
+ * lines. OpenStreetMap maps the crop of the rubber and tea estates. For the coffee area, only the region is known.
+ */
+export const EUDR_EXAMPLES: Preset[] = [
+  {
+    id: 'eudr-coffee',
+    label: 'Coffee area in Ia Grai, no loss found',
+    note: 'Small farms west of Pleiku that kept their tree cover. The crop on this plot is not confirmed',
+    area: box(107.8815, 13.9914, 107.8859, 13.9958),
+    lastYear: 2026
+  },
+  {
+    id: 'eudr-rubber-cut',
+    label: 'Rubber estate, partly cut',
+    note: 'More than half of the trees were gone by 2026. A buyer would ask when and why',
+    area: box(107.9987, 13.7782, 108.0047, 13.7842),
+    lastYear: 2026
+  },
+  {
+    id: 'eudr-tea',
+    label: 'Biển Hồ tea estate, large loss',
+    note: 'Mostly bare by 2026, with a new road. Tea is not covered by the EUDR',
+    area: box(107.9939, 14.0682, 108.0019, 14.0762),
+    lastYear: 2026
+  }
+];
 
-export type Preset = { id: string; label: string; note: string; area: Polygon };
-
+/**
+ * Places in Huế with much possible loss from 2020 to 2026, each of a different kind, checked in December 2026. Khe Tre
+ * follows the river, so that harvests nearby are not counted.
+ */
 export const PRESETS: Preset[] = [
   {
-    id: 'nam-dong',
-    label: 'Nam Đông',
-    note: 'Valley farms and plantations between natural forest',
-    area: box(107.63, 16.11, 107.73, 16.2)
+    id: 'phu-bai',
+    label: 'Phú Bài',
+    note: 'Large bare site beside the industrial zone, where trees stood in 2020',
+    area: box(107.678, 16.345, 107.712, 16.378),
+    lastYear: 2026
   },
   {
     id: 'binh-dien',
     label: 'Bình Điền',
     note: 'Plantation hills by the Hương Điền reservoir',
-    area: box(107.43, 16.33, 107.53, 16.42)
+    area: box(107.43, 16.33, 107.53, 16.42),
+    lastYear: 2026
   },
   {
-    id: 'province',
-    label: 'Whole province',
-    note: 'Coarse overview with 160 m pixels; the slowest option',
-    area: HUE
+    id: 'river-khe-tre',
+    label: 'Khe Tre',
+    note: 'Where a side river joins the Tả Trạch, a wide gravel bed has replaced trees',
+    // prettier-ignore
+    area: { type: 'Polygon', coordinates: [[[107.7059, 16.1753], [107.7118, 16.175], [107.7133, 16.1734], [107.7145, 16.1743], [107.7155, 16.1795], [107.7177, 16.1795], [107.7169, 16.1757], [107.7155, 16.1725], [107.715, 16.1665], [107.7125, 16.1665], [107.7123, 16.1706], [107.7108, 16.1727], [107.7059, 16.1725], [107.7059, 16.1753]]] },
+    lastYear: 2026
   }
 ];
+
+/** In the order of their numbers in the list and on the map. */
+export const EXAMPLES: Preset[] = [...EUDR_EXAMPLES, ...PRESETS];

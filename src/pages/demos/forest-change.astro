@@ -1,7 +1,7 @@
 ---
 import Fonts from '../../components/Fonts.astro';
 import PageMeta from '../../components/PageMeta.astro';
-import { PRESETS } from '../../lib/forest/places';
+import { EUDR_EXAMPLES, PRESETS } from '../../lib/forest/places';
 import { SEASONS } from '../../lib/forest/seasons';
 import '../../styles/s2-explorer.css';
 import '../../styles/forest-change.css';
@@ -17,7 +17,7 @@ import '../../styles/forest-change.css';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <PageMeta
       title="Forest Change Explorer"
-      description="Compare cloud-free Sentinel-2 images of two years and map possible tree loss in Thừa Thiên Huế, Vietnam, or anywhere else, in the browser."
+      description="Compare cloud-free Sentinel-2 images of two years, map possible tree loss and take a first look at a plot for the EU Deforestation Regulation (EUDR), in the browser."
     />
     <Fonts bodyFont={false} />
     <link rel="icon" type="image/png" href="/images/icon.png" />
@@ -33,6 +33,8 @@ import '../../styles/forest-change.css';
         <div class="actions" role="group" aria-label="Area of interest">
           <button id="draw-rectangle" type="button" aria-pressed="false" disabled>Draw rectangle</button>
           <button id="draw-polygon" type="button" aria-pressed="false" disabled>Draw polygon</button>
+          <button id="open-file" type="button" disabled>Open GeoJSON</button>
+          <input id="file" type="file" accept=".geojson,.json,application/geo+json" aria-label="GeoJSON file" hidden />
           <button id="clear-aoi" type="button" disabled>Clear area</button>
         </div>
       </header>
@@ -75,6 +77,11 @@ import '../../styles/forest-change.css';
             <p id="loss-area" class="big-number"></p>
             <p id="loss-share"></p>
           </div>
+          <div id="eudr-finding" class="finding" aria-live="polite">
+            <h3 id="eudr-title"></h3>
+            <p id="eudr-text"></p>
+            <p class="fine">A first look for the EUDR, not proof that a plot complies.</p>
+          </div>
           <p id="coarse-note" class="fine" hidden>
             These pixels are larger than many clearings, so treat the area as a rough guide. Smaller areas give better
             figures.
@@ -83,53 +90,19 @@ import '../../styles/forest-change.css';
             The tree-cover map is from 2020, so trees lost before then may be missing from this figure.
           </p>
           <label class="check"><input id="highlight" type="checkbox" checked /> Highlight on the map</label>
-          <label class="slider">
-            <span>Smallest drop to count: <output id="threshold-value" for="threshold"></output></span>
-            <input id="threshold" type="range" min="0.1" max="0.6" step="0.05" value="0.25" />
-            <span class="fine">Lower finds more, including false alarms. Higher keeps only clear-cut changes.</span>
-          </label>
+          <div class="slider">
+            <label for="threshold">Smallest NBR drop to count: <output id="threshold-value" for="threshold"></output></label>
+            <input id="threshold" type="range" min="0.1" max="0.6" step="0.05" value="0.25" aria-describedby="threshold-note" />
+            <p id="threshold-note" class="fine">
+              NBR is an index from −1 to 1. It is high for healthy trees and falls when they are cut or burnt. At 0.25, a spot
+              counts as possible loss if its NBR fell by at least 0.25, for example from 0.65 to 0.40. A lower value finds
+              more, including false alarms. A higher value keeps only strong changes.
+            </p>
+          </div>
           <div class="exports">
             <button id="export-map" type="button">Export change (GeoTIFF)</button>
             <button id="export-aoi" type="button">Export area (GeoJSON)</button>
           </div>
-        </section>
-
-        <section class="intro">
-          <h2>Places in Thừa Thiên Huế</h2>
-          <div id="presets" class="presets">
-            {
-              PRESETS.map(({ label, note }) => (
-                <button type="button" disabled>
-                  <strong>{label}</strong>
-                  <span>{note}</span>
-                </button>
-              ))
-            }
-          </div>
-          <p class="fine">
-            Or draw an area up to 400 km², anywhere. A comparison downloads roughly 50 to 150 MB of imagery, so Wi-Fi is
-            best.
-          </p>
-        </section>
-
-        <section>
-          <h2>Reading the map</h2>
-          <p>
-            Each side combines the clear pixels from several dates into one cloud-free image. The colours mark trees
-            whose NBR, an index of healthy canopy, fell between the two years.
-          </p>
-          <ul>
-            <li><strong>Loss is not always deforestation.</strong> Harvested plantations look the same.</li>
-            <li><strong>Only the net change shows.</strong> Land cleared and regrown in between does not appear.</li>
-            <li>
-              <strong>The hectares are estimates.</strong> They can shift by a quarter depending on which dates were clear.
-            </li>
-            <li><strong>Patches under 0.5 ha are left out</strong>, as most are noise.</li>
-            <li>
-              <strong>This is not the method of my paper on Huế.</strong> The paper applies CCDC-SMA to Landsat images from
-              1988 to 2022. See <a href="/projects/forest-change">how they differ</a>.
-            </li>
-          </ul>
         </section>
 
         <section class="when-ready">
@@ -137,6 +110,148 @@ import '../../styles/forest-change.css';
           <dl id="details"></dl>
           <p class="fine">
             Contains modified Copernicus Sentinel data and ESA WorldCover (CC BY 4.0), via Microsoft Planetary Computer.
+          </p>
+        </section>
+
+        <section class="own-site">
+          <h2>Check your own site</h2>
+          <h3>1. Choose your site</h3>
+          <p>
+            Use the buttons at the top. A site can be anywhere in the world, from 1 to 40,000 hectares (ha).
+          </p>
+          <p class="fine">100 ha = 1 km², so 40,000 ha is 400 km².</p>
+          <ul>
+            <li><strong>Draw rectangle</strong> or <strong>Draw polygon</strong> to mark it on the map.</li>
+            <li><strong>Open GeoJSON</strong> to use your own file, with up to 100 plots.</li>
+          </ul>
+          <details class="guide">
+            <summary>No GeoJSON file? Make one with geojson.io</summary>
+            <ol>
+              <li>Open <a href="https://geojson.io/">geojson.io</a>, a free website by Mapbox, and find your site on the map.</li>
+              <li>
+                Choose the <strong>Polygon</strong> tool at the top. Click each corner of your plot, then the first corner again
+                to finish. Repeat for more plots.
+              </li>
+              <li>
+                To name a plot, select it. In the <strong>Feature Editor</strong>, add a property called <strong>name</strong> with
+                the name as its value.
+              </li>
+              <li>
+                Click <strong>Export</strong>, keep <strong>GeoJSON</strong> as the file format and click
+                <strong>Export</strong> again.
+              </li>
+              <li>Come back here, click <strong>Open GeoJSON</strong> and choose the file.</li>
+            </ol>
+          </details>
+          <div id="plots-section" class="own-plots" hidden>
+            <h4>Your plots</h4>
+            <div id="plots" class="presets"></div>
+            <p id="plots-skipped" class="fine"></p>
+          </div>
+          <p class="fine">
+            A file is read in your browser and is not uploaded. To find images, only the location of your site goes to Microsoft
+            Planetary Computer: the shape you draw, or the box around a plot from your file.
+          </p>
+          <h3>2. The comparison starts by itself</h3>
+          <p>
+            For each of the two years, the tool combines the clear pixels from several satellite dates into one cloud-free
+            image. It then marks where trees lost much of their green canopy, measured with an index called NBR.
+          </p>
+          <p>
+            To compare other years or another season, set them above the map and press <strong>Compare</strong>.
+          </p>
+          <p class="fine">A site of 20 ha downloads about 20 MB, a large area 150 MB or more.</p>
+          <h3>3. Read the result</h3>
+          <p>
+            Move the divider to compare the earlier year on the left with the later one on the right. Coloured patches mark
+            possible tree loss, and this panel shows the area in hectares.
+          </p>
+          <ul>
+            <li><strong>Loss is not always deforestation.</strong> Harvested plantations look the same.</li>
+            <li><strong>Only the net change shows.</strong> Land cleared and regrown in between does not appear.</li>
+            <li>
+              <strong>The hectares are estimates.</strong> They can shift by a quarter depending on which dates were clear.
+              Patches under 0.5 ha are left out, as most are noise.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Why check? A first look at the EUDR</h2>
+          <p>
+            The <a href="https://environment.ec.europa.eu/topics/forests/eu-deforestation-regulation-eudr_en">EU Deforestation
+            Regulation</a> covers cattle, cocoa, coffee, oil palm, rubber, soya and wood. To be sold in the EU, they must not
+            come from land deforested after 31 December 2020.
+          </p>
+          <p>
+            Comparing 2020 with a recent year shows where trees may have been lost since then. If you grow, buy or import these
+            goods, you can quickly see which plots need a closer look.
+          </p>
+          <ul>
+            <li>
+              <strong>The map cannot prove that a plot complies.</strong> It does not show whether forest became farmland or was
+              damaged by logging, which is what the rules are about. Goods must also be legally produced and come with a due
+              diligence statement or declaration.
+            </li>
+            <li>
+              <strong>Some loss may be from before the cut-off date.</strong> The 2020 image shows February to August by default, so
+              trees cut later that year also count as loss.
+            </li>
+          </ul>
+        </section>
+
+        <section class="examples">
+          <h2>Explore an example site</h2>
+          <p>Pick one from the list, or click its number on the map.</p>
+          <p class="disclaimer">
+            <strong>These sites only show how the tool works.</strong> The results and descriptions may contain mistakes, and
+            nobody has checked them on the ground. To know the real state of a place, someone needs to visit it.
+          </p>
+          <h3>Crops near Pleiku, Central Highlands</h3>
+          <p>
+            These plots show what an EUDR check can look like. Most of Vietnam’s coffee grows in the Central Highlands, next to
+            rubber, tea and pepper. The tool can count such crops as trees, so replacing old plants may show as loss. The EUDR
+            treats rubber and coffee plantations as farmland, not forest, so cutting them is not deforestation by itself.
+          </p>
+          <div id="eudr-examples" class="presets">
+            {
+              EUDR_EXAMPLES.map(({ label, note }, i) => (
+                <button type="button" disabled>
+                  <span class="number">{i + 1}</span>
+                  <strong>{label}</strong>
+                  <span>{note}</span>
+                </button>
+              ))
+            }
+          </div>
+          <h3>Forest change in Thừa Thiên Huế</h3>
+          <p>
+            This tool grew out of my <a href="/papers/erl-2025">research on forest change in Thừa Thiên Huế</a>, Vietnam, so I
+            also use places from this region as examples. My paper, published in 2025, uses a different method: it applies
+            CCDC-SMA to Landsat images from 1988 to 2022. If you are interested in the differences, see
+            <a href="/projects/forest-change">how the two methods compare</a>.
+          </p>
+          <p>
+            Each of these three places lost trees in a different setting: beside an industrial zone, in plantation hills and
+            along a river that has grown much wider. Open one, move the divider and see what might explain each patch.
+          </p>
+          <div id="presets" class="presets">
+            {
+              PRESETS.map(({ label, note }, i) => (
+                <button type="button" disabled>
+                  <span class="number">{i + 1 + EUDR_EXAMPLES.length}</span>
+                  <strong>{label}</strong>
+                  <span>{note}</span>
+                </button>
+              ))
+            }
+          </div>
+          <p class="fine">
+            Dams may be one reason why the Tả Trạch river (number 6) grew wider. In 2024, one commune <a href="https://cand.vn/noi-lo-sat-lo-dat-doi-khe-suoi-o-mien-nui-thua-thien-hue-post752219.html">blamed
+            bank erosion</a> on releases from the Thượng Nhật dam and high water from the Tả Trạch reservoir. In 2025, another
+            <a href="https://cand.vn/bat-an-khi-sat-lo-lam-sap-cong-trinh-nha-dan-vung-ven-song-ven-bien-o-tp-hue-post790046.html">named
+            sediment</a> that pushed the river against its banks. These are news reports, not
+            scientific studies. The images show the change, not its cause.
           </p>
         </section>
       </aside>

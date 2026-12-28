@@ -25,7 +25,7 @@ import { bestScenePerDay, reflectanceOffset, sceneTile, sceneUrl, searchScenes, 
 
 const SEARCH_DAYS = 365;
 const THUMBNAILS_AT_ONCE = 6;
-const MAX_AREA_KM2 = 250;
+const MAX_AREA_HA = 25_000;
 const START_HINT = 'Draw a rectangle or polygon to begin.';
 const SAMPLE_AOI: Polygon = {
   type: 'Polygon',
@@ -89,7 +89,7 @@ const overlay = new MapLibreOverlay({
 map.addControl(overlay);
 
 const stopDrawing = setUpDrawing(map, {
-  maxKm2: MAX_AREA_KM2,
+  maxHa: MAX_AREA_HA,
   startHint: START_HINT,
   onReady: () => {
     ui.sample.disabled = false;

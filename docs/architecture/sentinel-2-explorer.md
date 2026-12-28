@@ -49,7 +49,7 @@ sequenceDiagram
   participant E as Explorer
   participant P as Planetary Computer
 
-  V->>E: Draws an area (1 ha to 250 km²)
+  V->>E: Draws an area (1 to 25,000 ha,<br/>at most 100 km long)
   E->>P: Search the last year
   P-->>E: Matching scenes
   Note over E: Keep the best scene per day
