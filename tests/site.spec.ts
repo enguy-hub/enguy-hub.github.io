@@ -10,6 +10,34 @@ test('every page has a heading and a description', () => {
   }
 });
 
+test('every page has a security policy before its scripts, and no scripts inside the page', () => {
+  for (const { file, html } of pages) {
+    const policy = html.indexOf('<meta http-equiv="Content-Security-Policy"');
+    const script = html.indexOf('<script');
+    expect.soft(policy, file).toBeGreaterThan(0);
+    if (script !== -1) expect.soft(policy, file).toBeLessThan(script);
+    expect.soft(html, file).not.toMatch(/<script(?![^>]*\ssrc=)/);
+  }
+});
+
+test('the security policy blocks scripts and requests from elsewhere', async ({ page }) => {
+  // Errors are expected here, so use a page without the checks for them.
+  const other = await page.context().browser()!.newPage();
+  await other.goto(new URL('/', test.info().project.use.baseURL).href);
+  const blocked = await other.evaluate(async () => {
+    const found: string[] = [];
+    document.addEventListener('securitypolicyviolation', (event) => found.push(event.effectiveDirective));
+    const script = document.createElement('script');
+    script.textContent = 'window.injected = true';
+    document.body.append(script);
+    await fetch('https://example.com/').catch(() => {});
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    return { found, injected: 'injected' in window };
+  });
+  await other.close();
+  expect(blocked).toEqual({ found: ['script-src-elem', 'connect-src'], injected: false });
+});
+
 test('paper pages have citation tags and their own preview image', async ({ request }) => {
   const papers = pages.filter(({ file }) => file.startsWith('papers/'));
   expect(papers.length).toBeGreaterThan(0);

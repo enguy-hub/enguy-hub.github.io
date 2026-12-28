@@ -60,6 +60,10 @@ export default defineConfig({
   integrations: [react(), mdx(), sitemap({ filter: isListed })],
   vite: {
     plugins: [dropBrokenSourcemaps],
+    build: {
+      // The content security policy blocks scripts inside the page, so keep small ones in files too.
+      assetsInlineLimit: (file) => (/\.m?js$/.test(file) ? false : undefined)
+    },
     optimizeDeps: {
       exclude: ['@developmentseed/geotiff'],
       include: ['@deck.gl/geo-layers']
