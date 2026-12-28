@@ -8,6 +8,8 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #47 · 2026-12-28 · Make the site easier to find and share
+
 **Added**
 
 - Shared links to the projects, the demos and the blog post show a picture of the tool, instead of the same general image.
