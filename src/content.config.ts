@@ -19,10 +19,9 @@ const projects = defineCollection({
         .refine(
           (value) =>
             !value ||
-            value.startsWith('http://') ||
             value.startsWith('https://') ||
             value.startsWith('/'),
-          { message: 'Must be an absolute or root-relative URL' }
+          { message: 'Must be an https or root-relative URL' }
         ),
       /** Page name in docs/architecture, without `.md`. The build fails if it does not exist. */
       architecture: reference('architecture').optional(),

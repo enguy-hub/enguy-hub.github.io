@@ -12,7 +12,7 @@ export default function Footer() {
       <div className="container">
         <p className="colophon">
           © {currentYear} enguy-hub, under{' '}
-          <a href="http://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">
+          <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">
             CC BY 3.0
           </a>
           . Built with{' '}

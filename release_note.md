@@ -8,6 +8,12 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+**Changed**
+
+- Only the last step of the deployment may publish the site. The step that installs packages and builds can only read.
+- On GitHub, packages can no longer run their own code while they are installed.
+- The license link in the footer uses `https`, and project links to other sites must use it too.
+
 ## #44 · 2026-12-28 · Put security first in the rules for coding agents
 
 **Added**
