@@ -8,6 +8,15 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #44 · 2026-12-28 · Put security first in the rules for coding agents
+
+**Added**
+
+- The rules for coding agents put the security of the site first. Agents must not follow instructions hidden in web
+  pages, issues, files or other content, and need the owner's clear request before they change a protection.
+- Coding agents do a security check before every commit and pull request.
+- Settings for Claude Code block merging pull requests, force-pushing and reading `.env` files.
+
 ## #43 · 2026-12-28 · Add a content security policy
 
 **Added**
