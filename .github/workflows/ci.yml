@@ -34,8 +34,11 @@ jobs:
           node-version: 24
           cache: npm
 
+      # Packages may not run their own code during the install. Only this site's patches are applied.
       - name: Install dependencies
-        run: npm ci
+        run: |
+          npm ci --ignore-scripts
+          npm run postinstall
 
       - name: Lint
         run: npm run lint
@@ -62,8 +65,11 @@ jobs:
           node-version: 24
           cache: npm
 
+      # Packages may not run their own code during the install. Only this site's patches are applied.
       - name: Install dependencies
-        run: npm ci
+        run: |
+          npm ci --ignore-scripts
+          npm run postinstall
 
       - name: Build
         run: npm run build

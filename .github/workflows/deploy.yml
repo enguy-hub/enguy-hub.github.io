@@ -7,8 +7,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -27,8 +25,11 @@ jobs:
           node-version: 24
           cache: npm
 
+      # Packages may not run their own code during the install. Only this site's patches are applied.
       - name: Install dependencies
-        run: npm ci
+        run: |
+          npm ci --ignore-scripts
+          npm run postinstall
 
       - name: Lint
         run: npm run lint
@@ -44,6 +45,10 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    # Only this job may publish. The build runs code from packages, so it can only read.
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
