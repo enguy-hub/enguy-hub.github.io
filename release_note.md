@@ -8,6 +8,8 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #45 · 2026-12-28 · Limit what the build can do on GitHub
+
 **Changed**
 
 - Only the last step of the deployment may publish the site. The step that installs packages and builds can only read.
