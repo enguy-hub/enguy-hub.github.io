@@ -26,7 +26,6 @@ const projects = defineCollection({
         ),
       /** Page name in docs/architecture, without `.md`. The build fails if it does not exist. */
       architecture: reference('architecture').optional(),
-      apiKey: z.string().optional(),
       status: z.enum(['active', 'incubating', 'archived']).default('active'),
       featured: z.boolean().default(false),
       /** Position on the Projects page, lowest first. Projects without one come last. */

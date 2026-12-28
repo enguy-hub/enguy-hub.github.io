@@ -1,0 +1,10 @@
+version: 2
+updates:
+  # The workflows name exact commits, so they only get new versions of the GitHub Actions through these pull requests.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ['*']
