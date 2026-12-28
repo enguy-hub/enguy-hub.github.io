@@ -8,6 +8,8 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #42 · 2026-12-28 · Remove the public apiKey field and pin the GitHub Actions
+
 **Added**
 
 - Dependabot opens one pull request a month when the GitHub Actions have new versions.
