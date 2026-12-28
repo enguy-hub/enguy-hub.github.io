@@ -20,9 +20,11 @@ const { Content } = await render(project);
 ---
 
 <BaseLayout
-  title={`${project.data.title} – Project Overview`}
+  title={project.data.searchTitle ?? `${project.data.title} – Project Overview`}
   description={project.data.summary}
-  breadcrumbs={{ parents: [{ href: '/projects', label: 'Projects' }], current: project.data.title }}
+  ogImage={image && `/og/${project.id}.jpg`}
+  ogImageAlt={image && `${project.data.title}, screenshot`}
+  breadcrumbs={{ parents: [{ href: '/projects/', label: 'Projects' }], current: project.data.title }}
 >
   <header class="page-head">
     <h1>{project.data.title}</h1>
@@ -52,7 +54,7 @@ const { Content } = await render(project);
         <ul>
           {relatedPosts.map((post) => (
             <li>
-              <a href={`/blogs/${post.id}`}>{post.data.title}</a>
+              <a href={`/blogs/${post.id}/`}>{post.data.title}</a>
             </li>
           ))}
         </ul>

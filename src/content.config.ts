@@ -7,6 +7,8 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      /** Title for search results and browser tabs: the name, then what it does. */
+      searchTitle: z.string().optional(),
       /** The question the project answers, shown on the home page and the Projects page. */
       question: z.string().optional(),
       summary: z.string(),
@@ -39,6 +41,8 @@ const blogs = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
+    /** The project whose picture shows when someone shares the post. */
+    previewProject: reference('projects').optional(),
     category: z.string().default('Other'),
     tags: z.array(z.string()).default([]),
     publishedAt: z

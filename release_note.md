@@ -8,6 +8,19 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+**Added**
+
+- Shared links to the projects, the demos and the blog post show a picture of the tool, instead of the same general image.
+- A small file proves to Google Search Console who owns the site. It must stay in place.
+- Tests check that pages have their own title and description, and that links to pages do not need a redirect.
+
+**Changed**
+
+- The titles and descriptions of the project, demo, blog and research pages say what the page offers, so people can find
+  them with a search. The home page keeps its title.
+- Links within the site go straight to the page, instead of through a redirect.
+- The blog post tells search engines and other sites that it is an article, and when it was published.
+
 ## #46 · 2026-12-28 · Add an EUDR first look and own plots to the Forest Change Explorer
 
 **Added**

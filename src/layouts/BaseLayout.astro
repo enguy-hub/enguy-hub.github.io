@@ -12,6 +12,8 @@ const {
   description,
   ogImage,
   ogImageAlt,
+  /** Only for articles. */
+  publishedAt,
   /** Props of Breadcrumbs, for pages below the main ones. */
   breadcrumbs,
   noindex = false
@@ -33,6 +35,7 @@ const showBlogs = (await getPublishedPosts()).length > 0;
       description={description || defaultDescription}
       image={ogImage}
       imageAlt={ogImageAlt}
+      publishedAt={publishedAt}
       noindex={noindex}
     />
     <Fonts />

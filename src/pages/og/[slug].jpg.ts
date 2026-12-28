@@ -2,16 +2,24 @@ import type { APIRoute, GetStaticPaths, ImageMetadata } from 'astro';
 import { getCollection } from 'astro:content';
 import sharp from 'sharp';
 
-/** Preview images for links to papers. Apps cut them to this shape, so the whole figure sits on the colour of the sheet. */
-export const getStaticPaths = (async () =>
-  (await getCollection('papers', ({ data }) => !data.draft && data.figure !== undefined)).map(({ id, data }) => ({
-    params: { slug: id },
-    props: { figure: data.figure?.image }
-  }))) satisfies GetStaticPaths;
+type Picture = ImageMetadata & { fsPath: string };
 
-export const GET: APIRoute<{ figure: ImageMetadata & { fsPath: string } }> = async ({ props }) => {
-  const image = await sharp(props.figure.fsPath)
-    .resize({ width: 1200, height: 630, fit: 'contain', background: '#e7ebef' })
+/**
+ * Preview images for links to papers and projects, in the shape that apps cut them to. A paper's figure stays whole, on
+ * the colour of the sheet, because some licences forbid changes. A project's screenshot fills the shape from the top.
+ */
+export const getStaticPaths = (async () => {
+  const papers = await getCollection('papers', ({ data }) => !data.draft && data.figure !== undefined);
+  const projects = await getCollection('projects', ({ data }) => data.heroImage !== undefined);
+  return [
+    ...papers.map(({ id, data }) => ({ params: { slug: id }, props: { picture: data.figure?.image, whole: true } })),
+    ...projects.map(({ id, data }) => ({ params: { slug: id }, props: { picture: data.heroImage, whole: false } }))
+  ];
+}) satisfies GetStaticPaths;
+
+export const GET: APIRoute<{ picture: Picture; whole: boolean }> = async ({ props }) => {
+  const image = await sharp(props.picture.fsPath)
+    .resize({ width: 1200, height: 630, fit: props.whole ? 'contain' : 'cover', position: props.whole ? 'centre' : 'top', background: '#e7ebef' })
     .flatten({ background: '#e7ebef' })
     .jpeg({ quality: 85 })
     .toBuffer();

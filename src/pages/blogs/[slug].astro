@@ -1,5 +1,5 @@
 ---
-import { render } from 'astro:content';
+import { getEntry, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getPublishedPosts } from '../../utils/blogPosts';
 import { formatDate } from '../../utils/formatDate';
@@ -14,9 +14,18 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const preview = post.data.previewProject && (await getEntry(post.data.previewProject));
+const hasPicture = preview?.data.heroImage !== undefined;
 ---
 
-<BaseLayout title={`${post.data.title} – Hien`} description={post.data.summary} breadcrumbs={{ parents: [{ href: '/blogs', label: 'Blogs' }], current: post.data.title }}>
+<BaseLayout
+  title={`${post.data.title} – Hien`}
+  description={post.data.summary}
+  ogImage={hasPicture ? `/og/${preview.id}.jpg` : undefined}
+  ogImageAlt={hasPicture ? `${preview.data.title}, screenshot` : undefined}
+  publishedAt={post.data.publishedAt}
+  breadcrumbs={{ parents: [{ href: '/blogs/', label: 'Blogs' }], current: post.data.title }}
+>
   <header class="page-head">
     <h1 class="long">{post.data.title}</h1>
     <time class="num muted" datetime={post.data.publishedAt.toISOString()}>{formatDate(post.data.publishedAt)}</time>

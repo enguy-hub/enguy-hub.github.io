@@ -25,7 +25,7 @@ const { papers } = Astro.props;
         )}
         <div class="detail">
           <h3>
-            <a href={`/papers/${id}`}>{data.title}</a>
+            <a href={`/papers/${id}/`}>{data.title}</a>
           </h3>
           <p class="publication">
             <time class="num" datetime={data.publishedAt.toISOString()}>{data.publishedAt.getUTCFullYear()}</time>
