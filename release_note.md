@@ -8,6 +8,22 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #42 · 2026-12-28 · Remove the public apiKey field and pin the GitHub Actions
+
+**Added**
+
+- Dependabot opens one pull request a month when the GitHub Actions have new versions.
+
+**Changed**
+
+- The checks and the deployment on GitHub use exact versions of the GitHub Actions, so a changed tag cannot alter them.
+- Git ignores `.env` files, so keys kept in them are not committed by accident.
+
+**Removed**
+
+- Projects no longer have an `apiKey` field. It printed its value on the project card, so a real key would have become
+  public. No project used it.
+
 ## #41 · 2026-12-28 · Publish the first blog post and use the full width of the page
 
 **Added**

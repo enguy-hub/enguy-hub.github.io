@@ -5,7 +5,7 @@ import TagList from './TagList.jsx';
 
 /** `children` adds a note below the summary, `picture` replaces the screenshot, and `wide` puts it below the text. */
 export default function ProjectCard({ project, children, picture, wide = false }) {
-  const { title, question, summary, slug, image, apiKey, status = 'active', tags } = project;
+  const { title, question, summary, slug, image, status = 'active', tags } = project;
 
   return (
     <article className={wide ? 'sheet project project-wide' : 'sheet project'}>
@@ -20,7 +20,7 @@ export default function ProjectCard({ project, children, picture, wide = false }
           <p>{summary}</p>
           {children}
           <TagList tags={tags} />
-          <IntegrationsBadge apiKey={apiKey} status={status} />
+          <IntegrationsBadge status={status} />
         </div>
         <ProjectLinks project={project} />
       </div>
@@ -37,7 +37,6 @@ ProjectCard.propTypes = {
     slug: PropTypes.string.isRequired,
     /** Attributes for the <img>, from getScreenshot(). */
     image: PropTypes.object,
-    apiKey: PropTypes.string,
     status: PropTypes.oneOf(['active', 'incubating', 'archived']),
     tags: PropTypes.arrayOf(PropTypes.string)
   }).isRequired,
