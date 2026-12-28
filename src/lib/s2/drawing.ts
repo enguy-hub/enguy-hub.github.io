@@ -9,12 +9,26 @@ import {
   ValidateMinAreaSquareMeters
 } from 'terra-draw';
 import { TerraDrawMapLibreGLAdapter } from 'terra-draw-maplibre-gl-adapter';
+import { ringBounds } from './geo';
 import { clearError, element, setStatus, showError } from './messages';
 
 const MIN_AREA = 10_000;
+/** A long, thin area needs a huge pixel grid, however small its surface. */
+const MAX_SPAN_KM = 100;
+const KM_PER_DEGREE = 111.32;
+
+/** Why an area cannot be analysed, or null when it can. */
+export function areaProblem(polygon: Polygon, maxHa: number): 'large' | 'small' | null {
+  const feature = { type: 'Feature' as const, properties: {}, geometry: polygon };
+  const [west, south, east, north] = ringBounds(polygon.coordinates[0]);
+  const width = (east - west) * Math.cos((((south + north) / 2) * Math.PI) / 180);
+  if (Math.max(width, north - south) * KM_PER_DEGREE > MAX_SPAN_KM) return 'large';
+  if (!ValidateMaxAreaSquareMeters(feature, maxHa * 10_000).valid) return 'large';
+  return ValidateMinAreaSquareMeters(feature, MIN_AREA).valid ? null : 'small';
+}
 
 type AreaDrawing = {
-  maxKm2: number;
+  maxHa: number;
   startHint: string;
   onReady: () => void;
   /** Runs before each new drawing. */
@@ -74,13 +88,15 @@ export function setUpDrawing(map: MapLibreMap, options: AreaDrawing): () => void
     setTimeout(() => {
       stop();
       if (feature?.geometry.type !== 'Polygon') return;
-      if (!ValidateMaxAreaSquareMeters(feature, options.maxKm2 * 1_000_000).valid) {
-        reject(`That area is larger than ${options.maxKm2} km². Draw a smaller one.`);
-      } else if (!ValidateMinAreaSquareMeters(feature, MIN_AREA).valid) {
-        reject('That area is smaller than 1 hectare. Draw a larger one.');
+      const polygon = feature.geometry as Polygon;
+      const problem = areaProblem(polygon, options.maxHa);
+      if (problem === 'large') {
+        reject(`That area is larger than ${options.maxHa.toLocaleString('en-GB')} ha or longer than ${MAX_SPAN_KM} km. Draw a smaller one.`);
+      } else if (problem === 'small') {
+        reject('That area is smaller than 1 ha. Draw a larger one.');
       } else {
         clearError();
-        options.onArea(feature.geometry as Polygon);
+        options.onArea(polygon);
       }
     }, 0);
   });

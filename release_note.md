@@ -8,6 +8,38 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+**Added**
+
+- The Forest Change Explorer introduces the EU Deforestation Regulation (EUDR). After a comparison from 2020 it says
+  whether a plot needs a closer look, and it states that this is not proof of compliance.
+- Three example plots near Pleiku in Vietnam's Central Highlands show coffee, rubber and tea, with and without loss after
+  2020.
+- Visitors can open a GeoJSON file with up to 100 of their own plots. The file stays in the browser, and only the box
+  around the chosen plot is sent to the image search.
+
+**Changed**
+
+- The map of the Forest Change Explorer opens on central Vietnam and marks the examples with the same numbers as the list,
+  instead of outlining Huế. A click on a number opens its place.
+- The panel separates the visitor's own site, in blue, from the examples, in magenta. The map uses the same colours.
+- The panel opens with three steps: choose a site, what happens next, and how to read the result. The limits for the EUDR
+  now stand with its introduction.
+- The places in Huế are now Phú Bài, Bình Điền and Khe Tre, which lost trees in different settings. At Khe Tre the river
+  grew wider, and the page names the causes that local reports give. A short introduction says why Huế is the example and
+  links to a comparison with the method of the 2025 paper.
+- The project page of the Forest Change Explorer explains the EUDR and who can use a quick check of their own site. Its
+  picture, the blog post and the architecture page match the new examples and limits.
+- The dates and data behind a comparison now stand right below its result.
+- A note in the Forest Change Explorer explains what the NBR drop means and how to choose it.
+- Both satellite demos give every area in hectares, instead of mixing hectares and square kilometres.
+  The Forest Change Explorer also says how to convert them.
+- Areas longer than 100 km are refused in both satellite demos, because they need too much memory.
+
+**Removed**
+
+- The Forest Change Explorer no longer offers Nam Đông and the whole province as ready-made places. Visitors can still draw
+  Nam Đông themselves.
+
 ## #45 · 2026-12-28 · Limit what the build can do on GitHub
 
 **Changed**

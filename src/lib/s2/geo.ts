@@ -20,6 +20,11 @@ export function ringBounds(ring: Ring): [number, number, number, number] {
   return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
 }
 
+export const box = (west: number, south: number, east: number, north: number): Polygon => ({
+  type: 'Polygon',
+  coordinates: [[[west, south], [east, south], [east, north], [west, north], [west, south]]]
+});
+
 /** Regular sample points inside a ring, for quick overlap estimates. */
 export function samplePoints(ring: Ring, perSide = 24): number[][] {
   const [west, south, east, north] = ringBounds(ring);
@@ -52,8 +57,8 @@ const RESOLUTIONS = [10, 20, 40, 80, 160];
 
 export function makeGrid(aoi: Polygon, epsg: number, minResolution: number, maxPixels: number): AoiGrid {
   const project = proj4('EPSG:4326', `EPSG:${epsg}`);
-  const ring = aoi.coordinates[0].map((point) => project.forward([point[0], point[1]]));
-  const [west, south, east, north] = ringBounds(ring);
+  const rings = aoi.coordinates.map((ring) => ring.map((point) => project.forward([point[0], point[1]])));
+  const [west, south, east, north] = ringBounds(rings[0]);
   const extent = Math.max(east - west, north - south);
   const resolution =
     RESOLUTIONS.find((size) => size >= minResolution && extent / size <= maxPixels) ??
@@ -66,10 +71,21 @@ export function makeGrid(aoi: Polygon, epsg: number, minResolution: number, maxP
   const inside = new Uint8Array(cols * rows);
   let insideCount = 0;
   for (let row = 0; row < rows; row++) {
-    for (let col = 0; col < cols; col++) {
+    // Find where the outline and any holes cross this row once, instead of testing every pixel against every corner.
+    const y = gridNorth - (row + 0.5) * resolution;
+    const crossings: number[] = [];
+    for (const ring of rings) {
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [xi, yi] = ring[i];
+        const [xj, yj] = ring[j];
+        if (yi > y !== yj > y) crossings.push(((xj - xi) * (y - yi)) / (yj - yi) + xi);
+      }
+    }
+    crossings.sort((a, b) => a - b);
+    for (let col = 0, passed = 0; col < cols; col++) {
       const x = gridWest + (col + 0.5) * resolution;
-      const y = gridNorth - (row + 0.5) * resolution;
-      if (pointInRing(x, y, ring)) {
+      while (passed < crossings.length && crossings[passed] <= x) passed++;
+      if (passed % 2) {
         inside[row * cols + col] = 1;
         insideCount++;
       }

@@ -1,27 +1,33 @@
-import type { Feature, Polygon } from 'geojson';
+import type { FeatureCollection, Polygon } from 'geojson';
 import { Map as MapLibreMap, type GeoJSONSource, type ImageSource } from 'maplibre-gl';
 import proj4 from 'proj4';
 import { errorMessage } from '../s2/async';
 import { formatShortDay } from '../s2/chart';
 import { download, downloadAoi } from '../s2/download';
-import { makeGrid, ringBounds, type AoiGrid } from '../s2/geo';
+import { box, makeGrid, ringBounds, type AoiGrid } from '../s2/geo';
 import { setUpDrawing } from '../s2/drawing';
 import { createBaseMap, fitMap, foldCredits } from '../s2/map';
 import { clearError, element, setStatus, showError } from '../s2/messages';
 import { clearOpenedAssets } from '../s2/raster';
 import { compare, findLoss, readTrees, treeMapYear, type Change } from './change';
 import { buildComposite, type Composite, type Season } from './composite';
+import { CUT_OFF_YEAR, eudrFinding } from './eudr';
 import { writeGeoTiff } from './geotiff';
-import { HUE, PRESETS } from './places';
+import { addNumbers } from './markers';
+import { EXAMPLES } from './places';
+import { describeSkipped, MAX_FILE_BYTES, readPlots, type Plot } from './plots';
 import { SEASONS } from './seasons';
 import { gridPointsIn, type GridPoints } from './warp';
 
-const MAX_AREA_KM2 = 400;
+const MAX_AREA_HA = 40_000;
 /** Areas wider than this many 20 m pixels use coarser ones. */
 const MAX_PIXELS = 640;
 /** The archive's first full year. Images begin in June 2015, but only a few exist for that year. */
 const FIRST_YEAR = 2016;
-const START_HINT = 'Choose a place in Huế, or draw your own area.';
+/** The visitor's own areas and the examples have different colours, on the map and in the panel. */
+const OWN_COLOUR = '#0284c7';
+const EXAMPLE_COLOUR = '#be185d';
+const START_HINT = 'Pick a number, draw an area or open a GeoJSON file.';
 /** Colours for a small to a large fall in NBR. */
 const RAMP = [[255, 225, 77], [255, 128, 26], [214, 20, 60]];
 const RAMP_END = 0.8;
@@ -29,7 +35,9 @@ const RAMP_END = 0.8;
 const ui = {
   root: element('explorer'),
   clear: element<HTMLButtonElement>('clear-aoi'),
-  presets: element('presets'),
+  openFile: element<HTMLButtonElement>('open-file'),
+  file: element<HTMLInputElement>('file'),
+  plots: element('plots'),
   before: element<HTMLSelectElement>('before'),
   after: element<HTMLSelectElement>('after'),
   season: element<HTMLSelectElement>('season'),
@@ -42,7 +50,8 @@ const ui = {
   exportAoi: element<HTMLButtonElement>('export-aoi')
 };
 
-type Area = { polygon: Polygon; name: string; grid: AoiGrid; pointsIn: (epsg: number) => GridPoints };
+/** `search` is the shape sent to the image search. */
+type Area = { polygon: Polygon; search: Polygon; name: string; note?: HTMLElement; grid: AoiGrid; pointsIn: (epsg: number) => GridPoints };
 type Result = { before: Composite; after: Composite; change: Change; season: Season; treeYear: number };
 
 let area: Area | null = null;
@@ -55,10 +64,16 @@ let work = new AbortController();
 // ---------------------------------------------------------------- maps
 
 const beforeMap = createBaseMap(
-  [107.6, 16.35],
-  8.6,
+  [107.7, 14.3],
+  6,
   'Contains modified Copernicus Sentinel data and ESA WorldCover, via Microsoft Planetary Computer'
 );
+/** Show all the examples, clear of the messages above and below them. */
+function showStart(duration: number) {
+  const bounds = ringBounds(EXAMPLES.flatMap(({ area }) => area.coordinates[0]));
+  beforeMap.fitBounds(bounds, { padding: { top: 120, bottom: 80, left: 40, right: 40 }, maxZoom: 6, duration });
+}
+showStart(0);
 /** Lies on top and shows the second year right of the divider. It has no basemap and follows the other map. */
 const afterMap = new MapLibreMap({
   container: 'after-map',
@@ -79,21 +94,68 @@ beforeMap.on('move', () =>
 const loaded = (map: MapLibreMap) => new Promise<void>((resolve) => void map.once('load', () => resolve()));
 const mapsReady = Promise.all([loaded(beforeMap), loaded(afterMap)]);
 
-const outline = (polygon: Polygon): Feature<Polygon> => ({ type: 'Feature', properties: {}, geometry: polygon });
+const outline = (polygon: Polygon | null): FeatureCollection => ({
+  type: 'FeatureCollection',
+  features: polygon ? [{ type: 'Feature', properties: {}, geometry: polygon }] : []
+});
 void mapsReady.then(() => {
+  // On a phone, the open credits would cover some of the numbers.
+  if (beforeMap.getContainer().clientWidth < 640) foldCredits(beforeMap);
   for (const map of [beforeMap, afterMap]) {
-    map.addSource('outline', { type: 'geojson', data: outline(HUE) });
+    map.addSource('outline', { type: 'geojson', data: outline(null) });
     map.addLayer({
       id: 'outline',
       type: 'line',
       source: 'outline',
-      paint: { 'line-color': '#0284c7', 'line-width': 2 }
+      paint: { 'line-color': OWN_COLOUR, 'line-width': 2 }
     });
   }
 });
 
-function setOutline(polygon: Polygon) {
-  for (const map of [beforeMap, afterMap]) map.getSource<GeoJSONSource>('outline')?.setData(outline(polygon));
+const exampleButtons = [...document.querySelectorAll<HTMLButtonElement>('.examples .presets button')];
+let examplesShown = true;
+const showNumbers = addNumbers(beforeMap, EXAMPLES, (i) => exampleButtons[i].click());
+
+void mapsReady.then(() => {
+  const features = EXAMPLES.map(({ area }, example): FeatureCollection['features'][number] => ({
+    type: 'Feature',
+    properties: { example },
+    geometry: area
+  }));
+  beforeMap.addSource('examples', { type: 'geojson', data: { type: 'FeatureCollection', features } });
+  beforeMap.addLayer({
+    id: 'examples',
+    type: 'fill',
+    source: 'examples',
+    paint: { 'fill-color': EXAMPLE_COLOUR, 'fill-opacity': 0.15 }
+  });
+  beforeMap.addLayer({
+    id: 'examples-line',
+    type: 'line',
+    source: 'examples',
+    paint: { 'line-color': EXAMPLE_COLOUR, 'line-width': 2 }
+  });
+  showExamples(examplesShown);
+  beforeMap.on('click', 'examples', ({ features: found }) => {
+    if (found?.length) exampleButtons[Number(found[0].properties.example)].click();
+  });
+});
+
+/** The examples are only marked while no area is open or being drawn. */
+function showExamples(visible: boolean) {
+  examplesShown = visible;
+  showNumbers(visible);
+  for (const layer of ['examples', 'examples-line']) {
+    if (beforeMap.getLayer(layer)) beforeMap.setLayoutProperty(layer, 'visibility', visible ? 'visible' : 'none');
+  }
+}
+
+function setOutline(polygon: Polygon | null, colour = OWN_COLOUR) {
+  showExamples(!polygon);
+  for (const map of [beforeMap, afterMap]) {
+    map.getSource<GeoJSONSource>('outline')?.setData(outline(polygon));
+    if (map.getLayer('outline')) map.setPaintProperty('outline', 'line-color', colour);
+  }
 }
 
 type Corners = [[number, number], [number, number], [number, number], [number, number]];
@@ -143,13 +205,15 @@ function removeImages() {
 // ---------------------------------------------------------------- area
 
 const stopDrawing = setUpDrawing(beforeMap, {
-  maxKm2: MAX_AREA_KM2,
+  maxHa: MAX_AREA_HA,
   startHint: START_HINT,
   onReady: () => {
-    for (const button of ui.presets.querySelectorAll('button')) button.disabled = false;
+    for (const button of document.querySelectorAll<HTMLButtonElement>('.presets button')) button.disabled = false;
+    ui.openFile.disabled = false;
   },
   onStart: () => {
     reset();
+    showExamples(false);
     ui.clear.disabled = false;
   },
   onArea: (polygon) => void openArea(polygon, 'Drawn area')
@@ -166,13 +230,16 @@ function reset() {
   stopDrawing();
   clearError();
   removeImages();
-  setOutline(HUE);
+  setOutline(null);
   ui.root.dataset.stage = 'start';
+  for (const button of ui.plots.children) button.setAttribute('aria-pressed', 'false');
   ui.clear.disabled = true;
   ui.run.disabled = true;
 }
 
-async function openArea(polygon: Polygon, name: string) {
+type AreaOptions = { search?: Polygon; note?: HTMLElement; colour?: string };
+
+async function openArea(polygon: Polygon, name: string, { search = polygon, note, colour }: AreaOptions = {}) {
   reset();
   const { signal } = work;
   ui.clear.disabled = false;
@@ -182,18 +249,57 @@ async function openArea(polygon: Polygon, name: string) {
   const zone = Math.min(60, Math.floor(((west + east) / 2 + 180) / 6) + 1);
   const epsg = ((south + north) / 2 >= 0 ? 32600 : 32700) + zone;
   const grid = makeGrid(polygon, epsg, 20, MAX_PIXELS);
-  area = { polygon, name, grid, pointsIn: gridPointsIn(grid) };
-  setOutline(polygon);
+  area = { polygon, search, name, note, grid, pointsIn: gridPointsIn(grid) };
+  setOutline(polygon, colour);
   foldCredits(beforeMap);
   fitMap(beforeMap, polygon);
   void run();
+}
+
+/** Open a plot from a file. Only the box around it is sent to the image search, not its outline. */
+function openPlot({ polygon, name }: Plot, button: HTMLButtonElement, note: HTMLElement) {
+  void openArea(polygon, name, { search: box(...ringBounds(polygon.coordinates[0])), note });
+  button.setAttribute('aria-pressed', 'true');
+}
+
+async function openFile(file: File) {
+  clearError();
+  try {
+    if (file.size > MAX_FILE_BYTES) throw new Error(`The file is larger than ${MAX_FILE_BYTES / 1_000_000} MB.`);
+    const { plots, skipped } = readPlots(await file.text(), MAX_AREA_HA);
+    if (!plots.length) {
+      throw new Error(skipped.size ? `No plot can be checked: ${describeSkipped(skipped)}.` : 'The file has no plots.');
+    }
+    reset();
+    const buttons = plots.map((plot) => {
+      const button = document.createElement('button');
+      const name = document.createElement('strong');
+      const note = document.createElement('span');
+      button.type = 'button';
+      name.textContent = plot.name;
+      note.textContent = 'Not checked yet';
+      button.append(name, note);
+      button.addEventListener('click', () => openPlot(plot, button, note));
+      return button;
+    });
+    ui.plots.replaceChildren(...buttons);
+    element('plots-skipped').textContent = skipped.size ? `Left out: ${describeSkipped(skipped)}.` : '';
+    element('plots-section').hidden = false;
+    if (buttons.length === 1) buttons[0].click();
+    else {
+      setStatus(`${plots.length} plots found. Choose one to check.`);
+      buttons[0].focus();
+    }
+  } catch (error) {
+    showError(errorMessage(error));
+  }
 }
 
 // ---------------------------------------------------------------- comparison
 
 async function run() {
   if (!area) return;
-  const { polygon, grid, pointsIn } = area;
+  const { search, grid, pointsIn } = area;
   const years = [Number(ui.before.value), Number(ui.after.value)];
   const season = SEASONS[Number(ui.season.value)];
   work.abort();
@@ -210,7 +316,7 @@ async function run() {
     const known = finished.get(key);
     const built =
       known ??
-      (await buildComposite(polygon, grid, pointsIn, year, season, signal, (share) => {
+      (await buildComposite(search, grid, pointsIn, year, season, signal, (share) => {
         progress[position] = share;
         const total = Math.floor(((progress[0] + progress[1]) / 2) * 100);
         if (!signal.aborted) setStatus(`Building cloud-free images: ${total}%`, true);
@@ -226,7 +332,7 @@ async function run() {
     const [before, after, trees] = await Promise.all([
       composite(0),
       composite(1),
-      treeMaps.get(treeYear) ?? readTrees(polygon, grid, pointsIn, treeYear, signal)
+      treeMaps.get(treeYear) ?? readTrees(search, grid, pointsIn, treeYear, signal)
     ]);
     signal.throwIfAborted();
     treeMaps.set(treeYear, trees);
@@ -299,6 +405,11 @@ function updateLoss() {
     ? `${percent(lossHa / change.treeHa)} of the ${hectares(change.treeHa)} of trees compared, in ${patches.toLocaleString('en-GB')} ${patches === 1 ? 'patch' : 'patches'}`
     : 'The tree-cover map shows no trees here.';
   element('loss-title').textContent = `Possible tree loss, ${before.year} to ${after.year}`;
+  if (area.note) area.note.textContent = `${hectares(lossHa)} of possible loss, ${before.year} to ${after.year}`;
+  const finding = eudrFinding(change, lossHa, before.year, grid.resolution, threshold);
+  element('eudr-finding').dataset.kind = finding.kind;
+  element('eudr-title').textContent = finding.title;
+  element('eudr-text').textContent = finding.text;
   element('legend-low').textContent = `NBR fell by ${threshold.toFixed(2)}`;
   element('legend-high').textContent = `${RAMP_END.toFixed(2)} or more`;
 }
@@ -342,10 +453,23 @@ function renderDetails() {
 
 // ---------------------------------------------------------------- controls
 
-for (const [i, button] of ui.presets.querySelectorAll('button').entries()) {
-  const { area: polygon, label } = PRESETS[i];
-  button.addEventListener('click', () => void openArea(polygon, label));
+for (const [i, button] of exampleButtons.entries()) {
+  const { area: polygon, label, lastYear } = EXAMPLES[i];
+  button.addEventListener('click', () => {
+    ui.season.value = '0';
+    ui.before.value = String(CUT_OFF_YEAR);
+    fillYears();
+    ui.after.value = String(lastYear);
+    ui.threshold.value = ui.threshold.defaultValue;
+    void openArea(polygon, `${i + 1}. ${label.split(',')[0]}`, { colour: EXAMPLE_COLOUR });
+  });
 }
+ui.openFile.addEventListener('click', () => ui.file.click());
+ui.file.addEventListener('change', () => {
+  const file = ui.file.files?.[0];
+  // Empty the field, so the same file can be opened again after a correction.
+  if (file) void openFile(file).finally(() => (ui.file.value = ''));
+});
 
 function fillYears() {
   // The current year only counts once the chosen season is over.
@@ -373,7 +497,7 @@ ui.run.addEventListener('click', () => void run());
 ui.clear.addEventListener('click', () => {
   reset();
   setStatus(START_HINT);
-  fitMap(beforeMap, HUE);
+  showStart(600);
 });
 ui.highlight.addEventListener('change', updateHighlight);
 ui.threshold.addEventListener('input', updateLoss);
