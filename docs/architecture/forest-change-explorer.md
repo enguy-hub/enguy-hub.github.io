@@ -127,7 +127,8 @@ and point to their place with a line, so all six can be read from the start.
 
 The format is GeoJSON. The browser reads it without an extra library, and the
 [EUDR Information System](https://eudr.webcloud.ec.europa.eu/tracesnt/help/eudr-documentation/operator/geojson-description.html)
-uses it too. Shapefiles and GeoPackages would need a library of their own.
+uses it too. Shapefiles and GeoPackages would need a library of their own. Visitors without a file find a short guide to
+geojson.io in the panel. It is only a link, and its steps were checked in December 2026.
 
 - A file may be 5 MB and hold 100 plots, each from 1 to 40,000 ha and at most 100 km long. Holes are respected, and each part
   of a multipolygon becomes its own plot. Points and other shapes are left out, and the page says so.

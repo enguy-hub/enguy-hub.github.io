@@ -17,7 +17,8 @@ Added, Changed, Fixed, Removed.
 - Three example plots near Pleiku in Vietnam's Central Highlands show coffee, rubber and tea, with and without loss after
   2020.
 - Visitors can open a GeoJSON file with up to 100 of their own plots. The file stays in the browser, and only the box
-  around the chosen plot is sent to the image search.
+  around the chosen plot is sent to the image search. A short guide shows how to make such a file with geojson.io.
+- A note says that the example sites only show how the tool works and were not checked on the ground.
 
 **Changed**
 

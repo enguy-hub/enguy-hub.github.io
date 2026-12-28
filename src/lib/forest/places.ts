@@ -12,7 +12,7 @@ export const EUDR_EXAMPLES: Preset[] = [
   {
     id: 'eudr-coffee',
     label: 'Coffee area in Ia Grai, no loss found',
-    note: 'Small farms west of Pleiku that kept their tree cover',
+    note: 'Small farms west of Pleiku that kept their tree cover. The crop on this plot is not confirmed',
     area: box(107.8815, 13.9914, 107.8859, 13.9958),
     lastYear: 2026
   },

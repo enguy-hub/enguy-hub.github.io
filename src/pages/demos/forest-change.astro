@@ -124,6 +124,25 @@ import '../../styles/forest-change.css';
             <li><strong>Draw rectangle</strong> or <strong>Draw polygon</strong> to mark it on the map.</li>
             <li><strong>Open GeoJSON</strong> to use your own file, with up to 100 plots.</li>
           </ul>
+          <details class="guide">
+            <summary>No GeoJSON file? Make one with geojson.io</summary>
+            <ol>
+              <li>Open <a href="https://geojson.io/">geojson.io</a>, a free website by Mapbox, and find your site on the map.</li>
+              <li>
+                Choose the <strong>Polygon</strong> tool at the top. Click each corner of your plot, then the first corner again
+                to finish. Repeat for more plots.
+              </li>
+              <li>
+                To name a plot, select it. In the <strong>Feature Editor</strong>, add a property called <strong>name</strong> with
+                the name as its value.
+              </li>
+              <li>
+                Click <strong>Export</strong>, keep <strong>GeoJSON</strong> as the file format and click
+                <strong>Export</strong> again.
+              </li>
+              <li>Come back here, click <strong>Open GeoJSON</strong> and choose the file.</li>
+            </ol>
+          </details>
           <div id="plots-section" class="own-plots" hidden>
             <h4>Your plots</h4>
             <div id="plots" class="presets"></div>
@@ -184,6 +203,10 @@ import '../../styles/forest-change.css';
         <section class="examples">
           <h2>Explore an example site</h2>
           <p>Pick one from the list, or click its number on the map.</p>
+          <p class="disclaimer">
+            <strong>These sites only show how the tool works.</strong> The results and descriptions may contain mistakes, and
+            nobody has checked them on the ground. To know the real state of a place, someone needs to visit it.
+          </p>
           <h3>Crops near Pleiku, Central Highlands</h3>
           <p>
             These plots show what an EUDR check can look like. Most of Vietnam’s coffee grows in the Central Highlands, next to
@@ -227,7 +250,8 @@ import '../../styles/forest-change.css';
             Dams may be one reason why the Tả Trạch river (number 6) grew wider. In 2024, one commune <a href="https://cand.vn/noi-lo-sat-lo-dat-doi-khe-suoi-o-mien-nui-thua-thien-hue-post752219.html">blamed
             bank erosion</a> on releases from the Thượng Nhật dam and high water from the Tả Trạch reservoir. In 2025, another
             <a href="https://cand.vn/bat-an-khi-sat-lo-lam-sap-cong-trinh-nha-dan-vung-ven-song-ven-bien-o-tp-hue-post790046.html">named
-            sediment</a> that pushed the river against its banks. The images show the change, not its cause.
+            sediment</a> that pushed the river against its banks. These are news reports, not
+            scientific studies. The images show the change, not its cause.
           </p>
         </section>
       </aside>
