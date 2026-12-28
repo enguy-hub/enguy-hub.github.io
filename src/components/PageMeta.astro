@@ -1,5 +1,7 @@
 ---
-/** Title, description and link preview tags. Every page's <head> includes this. */
+import { contentSecurityPolicy } from '../utils/contentSecurityPolicy';
+
+/** Security policy, title, description and link preview tags. Every page's <head> includes this. */
 interface Props {
   title: string;
   description: string;
@@ -16,6 +18,8 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(image, Astro.site);
 ---
 
+{/* The dev server needs inline scripts, so only the built site has the policy. */}
+{import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={contentSecurityPolicy} />}
 <title>{title}</title>
 <meta name="description" content={description} />
 {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={pageUrl} />}

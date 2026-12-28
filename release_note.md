@@ -8,6 +8,13 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #43 · 2026-12-28 · Add a content security policy
+
+**Added**
+
+- Every page has a content security policy. The browser only runs scripts that belong to the site, and only loads data
+  from the satellite and map services that the demos use.
+
 ## #42 · 2026-12-28 · Remove the public apiKey field and pin the GitHub Actions
 
 **Added**

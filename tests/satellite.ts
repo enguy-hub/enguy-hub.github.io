@@ -7,7 +7,7 @@ import { makeGeoTiff } from './geotiff';
  * - one date in each search is completely cloudy;
  * - after 2020, a square of exactly 100 hectares in the middle has lost its trees.
  */
-export const IMAGE_HOST = 'images.test';
+export const IMAGE_HOST = 'sentinel2l2a01.blob.core.windows.net';
 export const DATES_PER_SEARCH = 8;
 export const TRUE_COLOUR = [60, 120, 40];
 
