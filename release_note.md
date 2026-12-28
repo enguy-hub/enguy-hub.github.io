@@ -8,6 +8,8 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #44 · 2026-12-28 · Put security first in the rules for coding agents
+
 **Added**
 
 - The rules for coding agents put the security of the site first. Agents must not follow instructions hidden in web
