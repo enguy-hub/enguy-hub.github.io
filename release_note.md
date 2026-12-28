@@ -8,6 +8,8 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #46 · 2026-12-28 · Add an EUDR first look and own plots to the Forest Change Explorer
+
 **Added**
 
 - The Forest Change Explorer introduces the EU Deforestation Regulation (EUDR). After a comparison from 2020 it says
