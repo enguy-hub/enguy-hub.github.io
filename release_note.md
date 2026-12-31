@@ -8,6 +8,8 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #51 · 2026-12-31 · Add an About this site page and sort the footer links
+
 **Added**
 
 - An "About this site" page, linked from every page, says what each demo can and cannot tell you, and where the data
