@@ -1,6 +1,9 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 
+// A click during a zoom stops it halfway, which slow computers run into. Without motion, the map jumps to its place.
+test.use({ contextOptions: { reducedMotion: 'reduce' } });
+
 const DEMO = '/demos/munich-nye-fireworks/';
 const popup = (page: Page) => page.locator('.maplibregl-popup-content');
 
@@ -25,8 +28,6 @@ test('the fireworks map shows, hides and explains its zones', async ({ page }) =
 });
 
 test('the old town has the rules of two zones, and the edge of the map has none', async ({ page }) => {
-  // A click during the zoom would stop it halfway, so let the map jump.
-  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(DEMO);
   await page.getByRole('button', { name: 'Zoom to zone 1' }).click();
   const pin = page.locator('.zone-pin[data-zone="old-town"]');
