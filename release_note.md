@@ -8,6 +8,8 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #49 · 2026-12-31 · Make the fireworks map tests reliable on slow computers
+
 **Fixed**
 
 - The tests of the Munich NYE Fireworks Map no longer fail on slow computers. They ran into the map's zoom animation, and now
