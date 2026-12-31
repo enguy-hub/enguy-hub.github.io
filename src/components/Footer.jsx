@@ -22,6 +22,9 @@ export default function Footer() {
           .
         </p>
         <ul className="links">
+          <li>
+            <a href="/privacy/">Privacy</a>
+          </li>
           {profiles.map(({ href, label }) => (
             <li key={href}>
               <a href={href} target="_blank" rel="noreferrer">
