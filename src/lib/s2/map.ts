@@ -3,6 +3,7 @@ import {
   AttributionControl,
   Map as MapLibreMap,
   NavigationControl,
+  type RasterSourceSpecification,
   setWorkerUrl,
   type StyleSpecification
 } from 'maplibre-gl';
@@ -10,6 +11,16 @@ import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&ur
 import { ringBounds } from './geo';
 
 setWorkerUrl(maplibreWorkerUrl);
+
+/** Satellite and aerial images from Esri, as a background. */
+export const satelliteBackground: RasterSourceSpecification = {
+  type: 'raster',
+  tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+  tileSize: 256,
+  maxzoom: 19,
+  attribution:
+    '© Esri — Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community · <a href="https://goto.arcgisonline.com/maps/World_Imagery" target="_blank" rel="noreferrer">Terms of use</a>'
+};
 
 export function createBaseMap(
   center: [number, number],

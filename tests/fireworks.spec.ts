@@ -38,6 +38,8 @@ test('the old town has the rules of two zones, and the edge of the map has none'
   await page.goto(DEMO);
   await page.getByRole('button', { name: 'Zoom to zone 1' }).click();
   const pin = page.locator('.zone-pin[data-zone="old-town"]');
+  // The mouse can only click what is on the screen.
+  await page.locator('#map').scrollIntoViewIfNeeded();
   await expect(async () => {
     const box = (await pin.boundingBox())!;
     await page.mouse.click(box.x + box.width / 2, box.y + box.height + 3);
@@ -100,6 +102,29 @@ test('a district is found by its name or a part of it', async ({ page }) => {
 
   await searchFor(page, 'Leopoldstraße 50');
   await expect(result(page)).toContainText('Streets cannot be searched');
+});
+
+test('satellite images are only loaded when chosen', async ({ page }) => {
+  const images: string[] = [];
+  page.on('request', (request) => {
+    if (new URL(request.url()).hostname === 'server.arcgisonline.com') images.push(request.url());
+  });
+  await page.goto(DEMO);
+  await expect(page.getByLabel('Landmarks')).toBeChecked();
+  await page.getByRole('button', { name: 'Show on the map: zone 3' }).click();
+  await expect(async () => {
+    await page.locator('#map canvas').click();
+    await expect(popup(page)).toContainText('3 · Around Hellabrunn Zoo', { timeout: 1000 });
+  }).toPass();
+  expect(images).toEqual([]);
+  await page.getByRole('button', { name: 'Close popup' }).click();
+
+  await page.getByLabel('Satellite').check();
+  await expect.poll(() => images.length).toBeGreaterThan(0);
+  await expect(page.locator('.maplibregl-ctrl-attrib')).toContainText('Esri');
+  await checkOnBothScreens(page);
+  await page.getByLabel('Landmarks').check();
+  await expect(page.locator('.maplibregl-ctrl-attrib')).not.toContainText('Esri');
 });
 
 test('a spot just outside a zone gets a warning', async ({ page }) => {

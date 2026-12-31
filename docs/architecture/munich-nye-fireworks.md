@@ -8,7 +8,7 @@ Shows in English where Munich restricts fireworks on New Year's Eve 2026/27, and
 ## Overview
 
 The zones were drawn once, by hand, and are part of the page. The background map is loaded
-from another site. The search for districts and postcodes runs in the browser.
+from other sites: streets and landmarks from OpenFreeMap or, when the visitor chooses them, satellite images from Esri. The search for districts and postcodes runs in the browser.
 
 ```mermaid
 flowchart TB
@@ -31,7 +31,7 @@ flowchart TB
   subgraph browser["In the visitor's browser"]
     page["List of rules"]
     map["MapLibre map"]
-    tiles["OpenFreeMap background"]
+    tiles["Background: OpenFreeMap with landmarks,<br/>or Esri satellite images"]
     search["Search box"]
     search --> map
     tiles --> map
@@ -95,10 +95,13 @@ flowchart TB
 - **One list of rules.** The page and the popups both read `rules.ts`, so they cannot differ.
 - **What visitors type stays in the browser.** Where someone lives is personal data. An address search would need an
   outside service that receives it, so the search only knows districts and postcodes, from a file of the site.
+- **Two backgrounds in one map style.** The satellite images are a hidden layer under the street names, and are only
+  requested once the visitor chooses them. Landmarks are shown earlier than in the original style, and only with a name.
 - **Zones overlap.** The old town lies inside the ring, so a click there shows both sets of rules.
 
 ## Known limits
 
+- Landmarks come from OpenStreetMap and only appear when zoomed in. Some are missing, and some are out of date.
 - The outlines are redrawn, not official data. The old town and zoo maps matched the buildings in OpenStreetMap to within
   a few metres. The ring was compared with a city map at 1:50,000, where the lines were typically about 15 metres apart and
   up to about 70.
