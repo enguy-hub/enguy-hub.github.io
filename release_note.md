@@ -6,6 +6,8 @@ Every pull request adds its entry under **Unreleased**. Once the pull request ha
 `## #<number> · <YYYY-MM-DD> · <title>` and leave a new, empty **Unreleased** above it. Use only the groups that apply:
 Added, Changed, Fixed, Removed.
 
+## Unreleased
+
 ## #48 · 2026-12-31 · Add a map of Munich's New Year's Eve fireworks zones
 
 **Added**
