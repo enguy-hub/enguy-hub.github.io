@@ -8,6 +8,15 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #50 · 2026-12-31 · Add a private search to the fireworks map, and a privacy page
+
+**Added**
+
+- The Munich NYE Fireworks Map has a search box for the districts and postcodes of the city. It shows which rules apply
+  there. The search runs in the browser, so what a visitor types is not sent anywhere.
+- A privacy page, linked from every page, says which services receive data when someone visits the site or opens a map.
+- Clicking a spot just outside a zone now shows a warning, because the outlines are not exact.
+
 ## #49 · 2026-12-31 · Make the fireworks map tests reliable on slow computers
 
 **Fixed**

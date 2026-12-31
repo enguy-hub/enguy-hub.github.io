@@ -92,6 +92,10 @@ test('the sitemap lists every page that search engines may show', () => {
   expect(listed.sort()).toEqual(allowed.map(({ path }) => path).sort());
 });
 
+test('every page links to the privacy page', () => {
+  for (const { file, html } of pages) expect.soft(html, file).toContain('href="/privacy/"');
+});
+
 test('the file for Google Search Console holds only its own line', () => {
   expect(readFileSync(`dist/${GOOGLE_FILE}`, 'utf8')).toBe(`google-site-verification: ${GOOGLE_FILE}`);
 });

@@ -1,10 +1,10 @@
-import type { Feature, FeatureCollection, Polygon } from 'geojson';
-import { LngLatBounds, type Map as MapLibreMap, Marker, Popup } from 'maplibre-gl';
+import type { Feature, FeatureCollection, MultiPolygon, Polygon } from 'geojson';
+import { type GeoJSONSource, LngLatBounds, type Map as MapLibreMap, Marker, Popup } from 'maplibre-gl';
 import { createBaseMap, foldCredits } from '../s2/map';
-import { type Zone, type ZoneId, zones } from './rules';
-import data from './zones.json';
+import { type ZoneId, zones } from './rules';
+import { type Answer, areas, rulesAt } from './search';
 
-const areas = data as FeatureCollection<Polygon, { id: ZoneId }>;
+const NOTHING: FeatureCollection = { type: 'FeatureCollection', features: [] };
 const CENTER: [number, number] = [11.568, 48.138];
 const CREDITS =
   'Zones: <a href="https://stadt.muenchen.de/dam/jcr:12ecc44f-b2b0-4306-a1ff-f2d58367b9dc/Amtsblatt_34_online.pdf" target="_blank" rel="noreferrer">City of Munich, Amtsblatt 34/2026</a>, redrawn';
@@ -18,31 +18,34 @@ function areaOf(id: ZoneId): Feature<Polygon> {
   return area;
 }
 
-function boundsOf(ids: ZoneId[]) {
+function boundsOf(outlines: (Polygon | MultiPolygon)[]) {
   const bounds = new LngLatBounds();
-  for (const id of ids) {
-    for (const [lng, lat] of areaOf(id).geometry.coordinates[0]) bounds.extend([lng, lat]);
+  for (const outline of outlines) {
+    for (const [lng, lat] of outline.coordinates.flat(outline.type === 'Polygon' ? 1 : 2) as number[][]) bounds.extend([lng, lat]);
   }
   return bounds;
 }
 
-/** What applies at a spot. Zone 1 lies inside zone 2, so there can be two answers. */
-function describe(found: Zone[]) {
+/** The rules as text, for a popup or a search. Zone 1 lies inside zone 2, so there can be two answers. */
+export function describe({ title, outline, found, notes }: Answer) {
   const box = document.createElement('div');
-  const add = (tag: 'strong' | 'p', text: string) => {
+  const add = (tag: 'strong' | 'p', text: string, className = '') => {
     const element = document.createElement(tag);
     element.textContent = text;
+    element.className = className;
     box.append(element);
   };
-  for (const zone of found) {
-    add('strong', `${zone.number} · ${zone.name}`);
+  if (title) add('p', title, 'place');
+  for (const { zone, part } of found) {
+    add('strong', `${zone.number} · ${zone.name}${part ? ' (part of this area)' : ''}`);
     add('p', `Banned: ${zone.banned}`);
     add('p', zone.when);
   }
   if (!found.length) {
-    add('strong', 'Outside the three zones');
+    add('strong', outline ? 'No part is in the three zones' : 'Outside the three zones');
     add('p', 'The general rules still apply. Keep away from churches, hospitals, care homes and buildings that burn easily.');
   }
+  for (const note of notes) add('p', note, 'note');
   return box;
 }
 
@@ -50,6 +53,10 @@ export interface FireworksMap {
   /** Move to one zone, or to all of them. */
   show: (id?: ZoneId) => void;
   setVisible: (id: ZoneId, visible: boolean) => void;
+  /** Outline a district or postcode area and move there, or remove the mark. */
+  mark: (answer?: Answer) => void;
+  /** Fit all zones again, after the size of the map has changed. */
+  refit: () => void;
 }
 
 /** Calls back once the zones are drawn, so the controls only appear when they work. */
@@ -57,15 +64,20 @@ export function showMap(ready: (controls: FireworksMap) => void) {
   const map: MapLibreMap = createBaseMap(CENTER, 11, CREDITS);
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pins = new Map<ZoneId, HTMLElement>();
-  const everything = boundsOf(zones.map(({ id }) => id));
+  const everything = boundsOf(areas.features.map(({ geometry }) => geometry));
   const narrow = map.getContainer().clientWidth < 720;
   // On phones the list of zones covers the top of the map.
   const padding = narrow ? { top: 140, right: 24, bottom: 24, left: 24 } : 40;
 
   const show = (id?: ZoneId) =>
-    map.fitBounds(id ? boundsOf([id]) : everything, { padding, maxZoom: 16, duration: calm ? 0 : 700 });
+    map.fitBounds(id ? boundsOf([areaOf(id).geometry]) : everything, { padding, maxZoom: 16, duration: calm ? 0 : 700 });
 
-  map.fitBounds(everything, { padding, duration: 0 });
+  const refit = () => {
+    map.resize();
+    map.fitBounds(everything, { padding, duration: 0 });
+  };
+
+  refit();
   // On phones the credits and the legend need the same corner.
   if (narrow) map.once('load', () => foldCredits(map));
 
@@ -94,18 +106,36 @@ export function showMap(ready: (controls: FireworksMap) => void) {
       pins.set(zone.id, pin);
     }
 
-    map.on('click', (event) => {
-      const layers = zones.map(({ id }) => fillId(id));
-      const hits = new Set(map.queryRenderedFeatures(event.point, { layers }).map(({ properties }) => properties.id));
+    map.addSource('place', { type: 'geojson', data: NOTHING });
+    map.addLayer({
+      id: 'place-line',
+      source: 'place',
+      type: 'line',
+      paint: { 'line-color': '#111418', 'line-width': 2, 'line-dasharray': [2, 1.5] }
+    });
+
+    const isVisible = (id: ZoneId) => map.getLayoutProperty(fillId(id), 'visibility') !== 'none';
+    const place = map.getSource<GeoJSONSource>('place')!;
+
+    map.on('click', ({ lngLat }) => {
       new Popup({ maxWidth: '290px' })
-        .setLngLat(event.lngLat)
-        .setDOMContent(describe(zones.filter(({ id }) => hits.has(id))))
+        .setLngLat(lngLat)
+        .setDOMContent(describe(rulesAt([lngLat.lng, lngLat.lat], isVisible)))
         .addTo(map);
     });
+
+    const mark = (answer?: Answer) => {
+      place.setData(answer?.outline ? { type: 'Feature', properties: {}, geometry: answer.outline } : NOTHING);
+      // The answer above the map may have changed its size.
+      map.resize();
+      if (answer?.outline) map.fitBounds(boundsOf([answer.outline]), { padding, maxZoom: 15, duration: calm ? 0 : 700 });
+    };
     map.getCanvas().style.cursor = 'pointer';
 
     ready({
       show,
+      mark,
+      refit,
       setVisible(id, visible) {
         const visibility = visible ? 'visible' : 'none';
         map.setLayoutProperty(fillId(id), 'visibility', visibility);

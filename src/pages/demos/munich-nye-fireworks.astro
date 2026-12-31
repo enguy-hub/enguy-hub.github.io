@@ -1,10 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import places from '../../lib/fireworks/places.json';
 import { zones } from '../../lib/fireworks/rules';
 import '../../styles/munich-nye-fireworks.css';
 
 const ORDER = 'https://stadt.muenchen.de/dam/jcr:12ecc44f-b2b0-4306-a1ff-f2d58367b9dc/Amtsblatt_34_online.pdf';
 const CITY = 'https://www.muenchen.de/veranstaltungen/feuerwerk-silvester-2026-2027-regeln-boeller-verbot';
+const districts = places.features.map(({ properties }) => properties.name).filter((name) => /^\D/.test(name));
 ---
 
 <BaseLayout
@@ -31,6 +33,18 @@ const CITY = 'https://www.muenchen.de/veranstaltungen/feuerwerk-silvester-2026-2
 
     <div class="overview">
       <section class="map-card" aria-label="Map of the zones">
+        <form id="place-search" class="place-search" role="search" hidden>
+          <label for="place">District or postcode in Munich</label>
+          <div class="place-row">
+            <input id="place" name="place" type="search" maxlength="100" autocomplete="off" required list="districts" placeholder="Haidhausen, or 80802" aria-describedby="place-note" />
+            <button type="submit">Search</button>
+          </div>
+          <datalist id="districts">
+            {districts.map((name) => <option value={name} />)}
+          </datalist>
+          <p id="place-note">The search runs in your browser. What you type is not sent anywhere.</p>
+          <div id="place-result" class="place-result" role="status"></div>
+        </form>
         <div class="map-wrap">
           <div id="map" role="region" aria-label="Map of Munich with the three fireworks zones"></div>
           <fieldset id="zone-switch" class="zone-switch" hidden>
@@ -100,6 +114,10 @@ const CITY = 'https://www.muenchen.de/veranstaltungen/feuerwerk-silvester-2026-2
         <li>
           At Viktualienmarkt the sources differ. The city’s summary says the market is part of zone 1, but the map in the
           order ends at Viktualienmarkt 2, on its northern edge. To be safe, treat the whole market as banned.
+        </li>
+        <li>
+          The search covers the 25 districts and the postcodes of the city of Munich, from OpenStreetMap. It shows if all,
+          part or none of an area is in a zone.
         </li>
         <li>The order for zone 2 does not say whether the Mittlerer Ring road itself is included.</li>
         <li>At the edge of a zone, do not rely on this map. Move further away or check the order.</li>
