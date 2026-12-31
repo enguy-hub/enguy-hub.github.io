@@ -1,0 +1,90 @@
+---
+title: "Where can you light fireworks in Munich this New Year’s Eve?"
+summary: "Munich has three fireworks zones on New Year’s Eve 2026/27, each with different rules. Here they are in English, with a map."
+category: "City Maps"
+previewProject: "munich-nye-fireworks"
+publishedAt: "2026-12-31"
+tags:
+  - Munich
+  - maps
+  - New Year’s Eve
+---
+
+import { Image } from 'astro:assets';
+import screenshot from '../../assets/projects/munich-nye-fireworks.jpg';
+
+Munich does not ban all fireworks on New Year’s Eve. It has three zones, and each one bans something different. In one you
+may not even carry a rocket. In another, rockets are fine but bangers are not.
+
+The official rules are in German, in three separate orders. Hien put them on one map, in English.
+
+<p><a class="btn btn-primary" href="/demos/munich-nye-fireworks/">Open the Munich NYE Fireworks Map</a></p>
+
+<Image
+  class="shot"
+  src={screenshot}
+  widths={[480, 800, 1200, 1600]}
+  sizes="(max-width: 60rem) 100vw, 740px"
+  alt="Map of Munich with a large zone inside the Mittlerer Ring, a small one in the old town and one around Hellabrunn Zoo, next to the rules for each"
+/>
+
+## The three zones
+
+### 1. Old town pedestrian zone
+
+**No carrying or lighting fireworks, from 21:00 on 31 December to 02:00 on 1 January.** The fine is up to €1,000.
+
+The zone runs from Karlsplatz (Stachus) along Neuhauser Straße and Kaufingerstraße to Marienplatz. It also covers parts of
+Rosenstraße, Rindermarkt, Weinstraße and Dienerstraße. Sparklers are allowed. People who live there may carry fireworks to
+or from their home.
+
+### 2. Inside the Mittlerer Ring
+
+**No bangers, all day on 31 December and 1 January.** The fine is up to €50,000.
+
+This is the same area as the city’s low-emission zone. The ban is on fireworks that only make a bang (*Böller*). Rockets,
+batteries and fountains are allowed, but not in the old town zone.
+
+### 3. Around Hellabrunn Zoo
+
+**No bangers, rockets, batteries or fountains, all day on 31 December and 1 January.** The fine is up to €50,000.
+
+The zone covers the zoo and the area around it, with part of the Isar and some streets to the east.
+
+## Rules for the whole city
+
+- Do not light fireworks right next to churches, hospitals, children’s homes, homes for older people, or buildings that
+  burn easily.
+- Do not give rockets, bangers or other category F2 fireworks to anyone under 18.
+- From 2 January, lighting them needs a permit again.
+
+The city also [asks people](https://www.muenchen.de/veranstaltungen/feuerwerk-silvester-2026-2027-regeln-boeller-verbot) not
+to use fireworks in the Englischer Garten, because of the risk of fire.
+
+## A detail at Viktualienmarkt
+
+The city’s [summary](https://ru.muenchen.de/2026/243/Feuerwerk-zum-Jahreswechsel-Diese-Regeln-gelten-in-Muenchen-127537)
+says that the old town ban includes Viktualienmarkt. The map in the order itself ends at the house Viktualienmarkt 2, at the
+northern edge of the market. The map here follows the order, but the safe choice is to keep fireworks away from the whole
+market.
+
+## How the map was made
+
+The city prints a map with each order. The zones for the old town and the zoo were traced from these maps, then lined up
+with the buildings in OpenStreetMap. The zone inside the ring comes straight from OpenStreetMap, which already has the
+low-emission zone, and was compared with the city’s map.
+
+The lines are good enough to plan your evening, but not to decide which side of a street is allowed. The order for zone 2
+also does not say whether the ring road itself is included. If you are close to an edge, move further away.
+
+## Sources
+
+This is an unofficial guide, checked on 31 December 2026. The rules come from the
+[city’s official gazette, Amtsblatt 34/2026](https://stadt.muenchen.de/dam/jcr:12ecc44f-b2b0-4306-a1ff-f2d58367b9dc/Amtsblatt_34_online.pdf),
+pages 852 to 858 (in German). If anything here differs from it, the gazette is right.
+
+The idea for the map came from an
+[article in the Süddeutsche Zeitung](https://www.sueddeutsche.de/muenchen/silvester-muenchen-boellerverbot-feuerwerk-2026-li.3597337)
+(in German).
+
+[Open the map](/demos/munich-nye-fireworks/), or read [how it is built](/architecture/munich-nye-fireworks/).
