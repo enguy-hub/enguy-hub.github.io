@@ -141,18 +141,36 @@
   font-size: var(--text-sm);
 }
 
+.fireworks .background-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-md);
+  margin: 0;
+  padding: var(--space-xs) var(--space-md);
+  border: 0;
+  border-bottom: 1px solid var(--color-rule);
+  font-size: var(--text-sm);
+}
+
 .fireworks [hidden] {
   display: none;
 }
 
-.fireworks .zone-switch legend {
+.fireworks :is(.zone-switch, .background-switch) legend {
   float: left;
-  width: 100%;
   padding: 0;
   font-weight: 600;
 }
 
-.fireworks .zone-switch label {
+.fireworks .zone-switch legend {
+  width: 100%;
+}
+
+.fireworks .background-switch legend {
+  line-height: 26px;
+}
+
+.fireworks :is(.zone-switch, .background-switch) label {
   display: flex;
   clear: both;
   min-height: 26px;
@@ -161,7 +179,7 @@
   cursor: pointer;
 }
 
-.fireworks .zone-switch input {
+.fireworks :is(.zone-switch, .background-switch) input {
   width: auto;
   margin: 0;
   accent-color: var(--color-accent);

@@ -1,6 +1,6 @@
 import type { Feature, Polygon } from 'geojson';
 import { Marker, Popup, type StyleSpecification } from 'maplibre-gl';
-import { createBaseMap, foldCredits } from '../s2/map';
+import { createBaseMap, foldCredits, satelliteBackground } from '../s2/map';
 
 /** Centre of the mapped works area, not a verified Factory 56 rooftop position. */
 const SITE: [number, number] = [8.9893654, 48.6980728];
@@ -9,14 +9,7 @@ const OSM_CREDIT = '<a href="https://www.openstreetmap.org/copyright" target="_b
 const mapStyle = (boundary?: Feature<Polygon>): StyleSpecification => ({
   version: 8,
   sources: {
-    satellite: {
-      type: 'raster',
-      tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
-      tileSize: 256,
-      maxzoom: 19,
-      attribution:
-        '© Esri — Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community · <a href="https://goto.arcgisonline.com/maps/World_Imagery" target="_blank" rel="noreferrer">Terms of use</a>'
-    },
+    satellite: satelliteBackground,
     streets: {
       type: 'raster',
       tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],

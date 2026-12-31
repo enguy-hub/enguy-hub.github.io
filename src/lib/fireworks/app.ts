@@ -1,20 +1,26 @@
-import { describe, showMap } from './map';
+import { type Background, describe, showMap } from './map';
 import type { ZoneId } from './rules';
 import { NoPlace, search } from './search';
 
 const status = document.getElementById('map-status') as HTMLElement;
 const layers = document.getElementById('zone-switch') as HTMLFieldSetElement;
+const backgrounds = document.getElementById('background-switch') as HTMLFieldSetElement;
 const form = document.getElementById('place-search') as HTMLFormElement;
 const input = document.getElementById('place') as HTMLInputElement;
 const result = document.getElementById('place-result') as HTMLElement;
 
 try {
-  showMap(({ show, setVisible, mark, refit }) => {
+  showMap(({ show, setVisible, setBackground, mark, refit }) => {
     layers.addEventListener('change', (event) => {
       const box = event.target as HTMLInputElement;
       setVisible(box.value as ZoneId, box.checked);
     });
     layers.hidden = false;
+
+    backgrounds.addEventListener('change', (event) => setBackground((event.target as HTMLInputElement).value as Background));
+    // Browsers can keep an earlier choice when the page is loaded again.
+    setBackground(backgrounds.querySelector<HTMLInputElement>(':checked')?.value as Background);
+    backgrounds.hidden = false;
 
     const reveal = (id: string) => {
       const box = layers.querySelector<HTMLInputElement>(`[value="${id}"]`);

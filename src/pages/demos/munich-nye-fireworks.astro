@@ -45,6 +45,11 @@ const districts = places.features.map(({ properties }) => properties.name).filte
           <p id="place-note">The search runs in your browser. What you type is not sent anywhere.</p>
           <div id="place-result" class="place-result" role="status"></div>
         </form>
+        <fieldset id="background-switch" class="background-switch" hidden>
+          <legend>Background</legend>
+          <label><input type="radio" name="background" value="landmarks" checked /> Landmarks</label>
+          <label><input type="radio" name="background" value="satellite" /> Satellite</label>
+        </fieldset>
         <div class="map-wrap">
           <div id="map" role="region" aria-label="Map of Munich with the three fireworks zones"></div>
           <fieldset id="zone-switch" class="zone-switch" hidden>
