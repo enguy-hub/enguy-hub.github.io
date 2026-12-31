@@ -8,6 +8,11 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+**Fixed**
+
+- The tests of the Munich NYE Fireworks Map no longer fail on slow computers. They ran into the map's zoom animation, and now
+  run without it. The site itself does not change.
+
 ## #48 · 2026-12-31 · Add a map of Munich's New Year's Eve fireworks zones
 
 **Added**
