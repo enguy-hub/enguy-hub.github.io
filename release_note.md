@@ -8,6 +8,8 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #52 · 2026-12-31 · Add landmarks and a satellite background to the fireworks map
+
 **Added**
 
 - The Munich NYE Fireworks Map has a satellite background to choose. Its images are only loaded from Esri once a visitor
