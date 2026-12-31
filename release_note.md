@@ -2,11 +2,18 @@
 
 What changed in each pull request, newest first. Dates are merge dates.
 
-Every pull request adds its entry under **Unreleased**. Once the pull request has a number, turn that heading into
-`## #<number> · <YYYY-MM-DD> · <title>` and leave a new, empty **Unreleased** above it. Use only the groups that apply:
-Added, Changed, Fixed, Removed.
+Every pull request adds its entry below an empty **Unreleased**, with the heading `## #<number> · <YYYY-MM-DD> · <title>`.
+The number is one more than the newest issue or pull request, so it can be written before the first push. Use only the
+groups that apply: Added, Changed, Fixed, Removed.
 
 ## Unreleased
+
+## #53 · 2026-12-31 · Number release notes before opening a pull request
+
+**Changed**
+
+- The rules for coding agents now ask to number the release note before the first push. A pull request then opens with one
+  commit, and GitHub no longer cancels its first check.
 
 ## #52 · 2026-12-31 · Add landmarks and a satellite background to the fireworks map
 
