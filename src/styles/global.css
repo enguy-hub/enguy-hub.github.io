@@ -129,7 +129,10 @@ main {
   border-top: var(--rule-bar) solid var(--color-rule-2);
 }
 
+/* The site's own pages stand with the copyright line, apart from the profiles on other sites. */
 .site-footer .colophon {
+  display: grid;
+  gap: var(--space-xs);
   color: var(--color-muted);
 }
 

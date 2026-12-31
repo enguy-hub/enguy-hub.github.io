@@ -10,21 +10,28 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="container">
-        <p className="colophon">
-          © {currentYear} enguy-hub, under{' '}
-          <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">
-            CC BY 3.0
-          </a>
-          . Built with{' '}
-          <a href="https://astro.build" target="_blank" rel="noreferrer">
-            Astro
-          </a>
-          .
-        </p>
+        <div className="colophon">
+          <p>
+            © {currentYear} enguy-hub, under{' '}
+            <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">
+              CC BY 3.0
+            </a>
+            . Built with{' '}
+            <a href="https://astro.build" target="_blank" rel="noreferrer">
+              Astro
+            </a>
+            .
+          </p>
+          <ul>
+            <li>
+              <a href="/about/">About this site</a>
+            </li>
+            <li>
+              <a href="/privacy/">Privacy</a>
+            </li>
+          </ul>
+        </div>
         <ul className="links">
-          <li>
-            <a href="/privacy/">Privacy</a>
-          </li>
           {profiles.map(({ href, label }) => (
             <li key={href}>
               <a href={href} target="_blank" rel="noreferrer">
