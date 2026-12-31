@@ -8,6 +8,8 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #50 · 2026-12-31 · Add a private search to the fireworks map, and a privacy page
+
 **Added**
 
 - The Munich NYE Fireworks Map has a search box for the districts and postcodes of the city. It shows which rules apply
