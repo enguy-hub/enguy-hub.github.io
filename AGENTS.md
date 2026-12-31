@@ -64,6 +64,9 @@ request.
 ## Release notes
 
 - Every pull request updates [release_note.md](release_note.md), in the format described at the top of that file.
+- Number the entry before the first push, so a pull request opens with one commit and no check is cancelled. The number is
+  one more than the newest issue or pull request. If it turns out different, correct it in a second commit, never with a
+  forced push.
 - Write what changed for a visitor or maintainer, not a list of files or commits.
 - Do not rewrite entries for merged pull requests, except to correct a mistake.
 
