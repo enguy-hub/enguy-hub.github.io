@@ -1,0 +1,279 @@
+@import 'maplibre-gl/dist/maplibre-gl.css';
+
+/* Everything sits under .fireworks, so nothing here changes the shared header and footer. */
+.fireworks {
+  min-width: 0;
+  line-height: 1.5;
+}
+
+.fireworks h1 {
+  margin: 0;
+  font-size: var(--text-display-s);
+}
+
+.fireworks h2 {
+  max-width: none;
+  margin: 0;
+  font-size: var(--text-lg);
+  line-height: 1.3;
+}
+
+.fireworks .intro {
+  margin-bottom: var(--space-lg);
+}
+
+.fireworks .intro p {
+  max-width: none;
+  margin: var(--space-sm) 0 0;
+}
+
+.fireworks a {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.fireworks .overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(300px, 1fr);
+  gap: var(--space-md);
+}
+
+.fireworks .map-card,
+.fireworks .zones li {
+  border: 1px solid var(--color-rule);
+  background: var(--color-sheet);
+}
+
+.fireworks .map-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.fireworks .map-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 600px;
+  background: var(--color-paper-3);
+}
+
+.fireworks #map {
+  position: absolute;
+  inset: 0;
+}
+
+.fireworks .zone-switch {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 10px;
+  max-width: calc(100% - 64px);
+  margin: 0;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-rule);
+  background: var(--color-sheet);
+  font-size: var(--text-sm);
+}
+
+.fireworks [hidden] {
+  display: none;
+}
+
+.fireworks .zone-switch legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  font-weight: 600;
+}
+
+.fireworks .zone-switch label {
+  display: flex;
+  clear: both;
+  min-height: 26px;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.fireworks .zone-switch input {
+  width: auto;
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+.fireworks .zone-key {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--zone);
+  background: color-mix(in srgb, var(--zone) 30%, transparent);
+}
+
+.fireworks .map-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-md);
+  min-height: 52px;
+  padding: var(--space-xs) var(--space-md);
+  border-top: 1px solid var(--color-rule);
+  font-size: var(--text-sm);
+}
+
+.fireworks .zones {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fireworks .zones li {
+  margin: 0;
+  padding: var(--space-md);
+  border-top: 4px solid var(--zone);
+}
+
+.fireworks .zones h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.fireworks .zone-number {
+  display: inline-grid;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--zone);
+  color: white;
+  font: 600 14px/1 var(--font-display);
+}
+
+/* The colours in src/lib/fireworks/rules.ts. */
+.fireworks .zone-pin {
+  padding: 0;
+  border: 2px solid white;
+  cursor: pointer;
+}
+
+.fireworks .zone-pin[data-zone='old-town'] {
+  z-index: 1;
+  background: #a3126f;
+}
+
+.fireworks .zone-pin[data-zone='ring'] {
+  background: #1f5fa8;
+}
+
+.fireworks .zone-pin[data-zone='zoo'] {
+  background: #8f4a00;
+}
+
+.fireworks dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 5px var(--space-sm);
+  margin: var(--space-sm) 0;
+  font-size: var(--text-sm);
+}
+
+.fireworks dt {
+  color: var(--color-muted);
+}
+
+.fireworks dd {
+  margin: 0;
+}
+
+.fireworks button[data-show] {
+  min-height: 34px;
+  padding: 5px 12px;
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink);
+  font: 600 var(--text-sm) / 1.3 var(--font-display);
+  cursor: pointer;
+}
+
+.fireworks button[data-show]:hover {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.fireworks :is(button, input, a):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.fireworks .notes {
+  margin-top: var(--space-xl);
+}
+
+.fireworks .notes :is(ul, p) {
+  max-width: none;
+}
+
+.fireworks .notes ul {
+  margin: var(--space-sm) 0 0;
+  padding-left: 1.2em;
+}
+
+.fireworks .notes li + li {
+  margin-top: var(--space-2xs);
+}
+
+.fireworks .sources {
+  margin: var(--space-md) 0 0;
+  font-size: var(--text-sm);
+}
+
+/* Opened credits go over the other map controls. */
+.fireworks .maplibregl-ctrl-bottom-right {
+  z-index: 3;
+}
+
+.fireworks .maplibregl-ctrl-attrib,
+.fireworks .maplibregl-ctrl-attrib a {
+  color: var(--color-ink);
+  font-size: 12px;
+}
+
+.fireworks .maplibregl-popup {
+  z-index: 4;
+}
+
+.fireworks .maplibregl-popup-content {
+  padding: 12px 30px 12px 14px;
+  background: var(--color-sheet);
+  font: var(--text-sm) / 1.45 var(--font-body);
+}
+
+.fireworks .maplibregl-popup-content p {
+  margin: 4px 0;
+}
+
+.fireworks .maplibregl-popup-content p + strong {
+  display: block;
+  margin-top: 10px;
+}
+
+.fireworks .maplibregl-popup-close-button {
+  width: 28px;
+  height: 28px;
+  color: var(--color-ink);
+  font-size: 18px;
+}
+
+@media (max-width: 970px) {
+  .fireworks .overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fireworks .map-wrap {
+    min-height: 460px;
+  }
+}

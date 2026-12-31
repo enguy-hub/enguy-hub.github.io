@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { zones } from '../../lib/fireworks/rules';
+import '../../styles/munich-nye-fireworks.css';
+
+const ORDER = 'https://stadt.muenchen.de/dam/jcr:12ecc44f-b2b0-4306-a1ff-f2d58367b9dc/Amtsblatt_34_online.pdf';
+const CITY = 'https://www.muenchen.de/veranstaltungen/feuerwerk-silvester-2026-2027-regeln-boeller-verbot';
+---
+
+<BaseLayout
+  title="Munich NYE Fireworks Map – New Year’s Eve 2026/27 ban zones"
+  ogImage="/og/munich-nye-fireworks.jpg"
+  ogImageAlt="Munich NYE Fireworks Map, screenshot"
+  description="An English map of the three zones where Munich restricts fireworks on New Year’s Eve 2026/27: what is banned, when, and the fines."
+  breadcrumbs={{
+    parents: [
+      { href: '/projects/', label: 'Projects' },
+      { href: '/projects/munich-nye-fireworks/', label: 'Munich NYE Fireworks Map' }
+    ],
+    current: 'Demo'
+  }}
+>
+  <div class="fireworks">
+    <section class="intro">
+      <h1>Where are fireworks banned in Munich?</h1>
+      <p>
+        On New Year’s Eve 2026/27 the city restricts fireworks in three zones, each with its own rules. This map is an
+        unofficial guide. The <a href={ORDER}>city’s orders</a> (PDF, in German) decide.
+      </p>
+    </section>
+
+    <div class="overview">
+      <section class="map-card" aria-label="Map of the zones">
+        <div class="map-wrap">
+          <div id="map" role="region" aria-label="Map of Munich with the three fireworks zones"></div>
+          <fieldset id="zone-switch" class="zone-switch" hidden>
+            <legend>New Year’s Eve 2026–2027</legend>
+            {
+              zones.map(({ id, number, name, color }) => (
+                <label>
+                  <input type="checkbox" value={id} checked />
+                  <i class="zone-key" style={`--zone: ${color}`} />
+                  {number} · {name}
+                </label>
+              ))
+            }
+          </fieldset>
+        </div>
+        <div class="map-foot">
+          <span id="map-status" role="status">Loading the map…</span>
+          <button type="button" data-show="all" hidden>Show all zones</button>
+        </div>
+      </section>
+
+      <ol class="zones">
+        {
+          zones.map(({ id, number, name, color, banned, when, allowed, fine }) => (
+            <li style={`--zone: ${color}`}>
+              <h2>
+                <span class="zone-number">{number}</span> {name}
+              </h2>
+              <dl>
+                <dt>Banned</dt>
+                <dd>{banned}</dd>
+                <dt>When</dt>
+                <dd>{when}</dd>
+                <dt>Allowed</dt>
+                <dd>{allowed}</dd>
+                <dt>Fine</dt>
+                <dd>{fine}</dd>
+              </dl>
+              <button type="button" data-show={id} aria-label={`Show on the map: zone ${number}`} hidden>
+                Show on the map
+              </button>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <section class="notes" aria-labelledby="general">
+      <h2 id="general">Everywhere in the city</h2>
+      <ul>
+        <li>
+          Fireworks are banned right next to churches, hospitals, children’s homes, homes for older people, and buildings
+          or sites that burn easily.
+        </li>
+        <li>Category F2 fireworks, such as rockets and bangers, must not be given to anyone under 18.</li>
+        <li>From 2 January to 30 December, lighting category F2 fireworks needs a permit.</li>
+      </ul>
+    </section>
+
+    <section class="notes" aria-labelledby="limits">
+      <h2 id="limits">How exact is the map?</h2>
+      <ul>
+        <li>
+          Zones 1 and 3 were traced from the maps in the city’s orders and lined up with OpenStreetMap. Zone 2 is the
+          outline of the low-emission zone in OpenStreetMap, which the order names as its area.
+        </li>
+        <li>
+          At Viktualienmarkt the sources differ. The city’s summary says the market is part of zone 1, but the map in the
+          order ends at Viktualienmarkt 2, on its northern edge. To be safe, treat the whole market as banned.
+        </li>
+        <li>The order for zone 2 does not say whether the Mittlerer Ring road itself is included.</li>
+        <li>At the edge of a zone, do not rely on this map. Move further away or check the order.</li>
+      </ul>
+      <p class="sources">
+        Sources, in German: <a href={ORDER}>Amtsblatt 34/2026, pages 852 to 858</a> · <a href={CITY}>City of Munich, rules
+        for New Year’s Eve</a> · <a href="https://www.openstreetmap.org/relation/4016166">OpenStreetMap, low-emission
+        zone</a>. Checked on 31 December 2026.
+      </p>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import '../../lib/fireworks/app';
+</script>

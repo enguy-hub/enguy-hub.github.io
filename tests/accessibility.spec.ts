@@ -10,6 +10,7 @@ test.use({ viewport: PHONE });
 async function waitUntilDrawn(page: Page, path: string) {
   if (path.startsWith('/architecture/')) await expect(page.locator('code.language-mermaid')).toHaveCount(0);
   if (path === '/demos/factory-56-solar-yield/') await expect(page.locator('#layer-switch')).toBeVisible();
+  if (path === '/demos/munich-nye-fireworks/') await expect(page.locator('#zone-switch')).toBeVisible();
 }
 
 for (const { path } of pages) {

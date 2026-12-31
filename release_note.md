@@ -8,6 +8,15 @@ Added, Changed, Fixed, Removed.
 
 ## Unreleased
 
+## #48 · 2026-12-31 · Add a map of Munich's New Year's Eve fireworks zones
+
+**Added**
+
+- The Munich NYE Fireworks Map shows in English where the city restricts fireworks on New Year's Eve 2026/27. A click on the
+  map lists the rules for that spot. The rules can also be read without the map.
+- A blog post explains the three zones, the rules for the whole city and how the map was made.
+- An architecture page describes where the outlines come from and how exact they are.
+
 ## #47 · 2026-12-28 · Make the site easier to find and share
 
 **Added**
