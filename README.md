@@ -96,6 +96,7 @@ See [docs/architecture](docs/architecture/README.md) for diagrams and design not
 - **Blogs**: drop MDX files in `src/content/blogs`. Use `category` for grouping and `publishedAt` for sorting. Set `previewProject` to the file name of a project, without `.mdx`, to show its picture when someone shares the post. Set `draft: true` to keep a post hidden. Links to the Blogs page appear, and search engines may list it, once a post is published.
 - **Papers**: add MDX entries in `src/content/papers`. Provide `title`, `summary`, `category`, `venue`, `publishedAt`, `authors` (in the order of the publication), and optional `doi`, `volume`, `issue`, `pages`, `link`, `figure` (an image in `src/assets/papers` with `alt`, `caption`, `credit`, `source`, `license` and `licenseUrl`; only use figures whose licence allows sharing). Use drafts for WIP.
 - **Other sites**: the built pages may only load data from the hosts in `src/utils/contentSecurityPolicy.ts`. When a demo needs a new one, add it there and describe it in `src/pages/privacy.astro`. The dev server does not apply this, so check with `npm run build` and `npm run preview`.
+- **About this site**: when you add or change a demo, update its limits and data sources in `src/pages/about.astro`.
 - **Assets**: static files placed in `public/` are copied as-is and available under the same path at runtime.
 
 ## Configuration

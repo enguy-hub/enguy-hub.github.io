@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About this site – Hien"
+  description="What the demo tools on this website can and cannot tell you, where their data comes from, and how to report a problem."
+>
+  <header class="page-head">
+    <h1>About this site</h1>
+    <p class="lead">What to keep in mind when you use the demo tools, and where their data comes from.</p>
+  </header>
+
+  <article class="article">
+    <h2>The demo tools</h2>
+    <p>
+      The tools are free demos. They can contain mistakes, be out of date or stop working. Do not use them as the only basis
+      for a decision about safety, law, money or land.
+    </p>
+    <ul>
+      <li>
+        <strong><a href="/demos/munich-nye-fireworks/">Munich NYE Fireworks Map</a></strong>: an unofficial guide for New
+        Year’s Eve 2026/27 only. The outlines are not exact. The orders of the city of Munich decide, and instructions from
+        the police come first.
+      </li>
+      <li>
+        <strong><a href="/demos/s2-explorer/">Sentinel-2 Explorer</a></strong>: values calculated from satellite images. Some
+        clouds can be missed and change the result.
+      </li>
+      <li>
+        <strong><a href="/demos/forest-change/">Forest Change Explorer</a></strong>: an estimate from satellite images, not a
+        check on the ground. It shows a change, not its cause, and does not prove that anyone did something wrong.
+      </li>
+      <li>
+        <strong><a href="/demos/factory-56-solar-yield/">Factory 56 Solar Yield Explorer</a></strong>: modeled energy for a
+        hypothetical solar system, not measured output of the factory. The names Mercedes-Benz and Factory 56 only say which
+        site is meant.
+      </li>
+    </ul>
+
+    <h2>Links to other websites</h2>
+    <p>
+      Other websites are the responsibility of the people who run them. If a link here leads to something unlawful, please
+      <a href="/privacy/">get in touch</a> and I will remove it.
+    </p>
+
+    <h2>Copyright and data sources</h2>
+    <p>
+      Unless something else is stated, the content of this website is under
+      <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Maps, satellite images, data and figures from
+      others keep their own terms:
+    </p>
+    <ul>
+      <li>Map data: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</li>
+      <li>Sentinel-2 images: contains modified Copernicus Sentinel data, via Microsoft Planetary Computer.</li>
+      <li>Land cover in the Forest Change Explorer: ESA WorldCover, CC BY 4.0, via Microsoft Planetary Computer.</li>
+      <li>
+        Satellite background of the Factory 56 Solar Yield Explorer: © Esri. Its sources are named on the map.
+      </li>
+      <li>Figures from papers: the credit and licence are on the page of each paper.</li>
+    </ul>
+    <p>If you think that something here infringes your rights, please get in touch.</p>
+
+    <h2>Privacy and contact</h2>
+    <p>The <a href="/privacy/">privacy page</a> says what happens to your data and how to get in touch.</p>
+  </article>
+</BaseLayout>
